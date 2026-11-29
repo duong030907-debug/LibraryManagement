@@ -185,7 +185,7 @@
 												</c:otherwise>
 											</c:choose></td>
 										<td class="align-right"><form
-												action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete" method="post"><button class="icon-button danger" type="submit" title="Xóa phiếu"><i class="bi bi-trash"></i></button></form><form action="${pageContext.request.contextPath}/borrow/return/${r.id}"
+												action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete" method="post"><button class="icon-button danger" type="submit" title="Xóa phiếu"><i class="bi bi-trash"></i></button></form><a class="text-button" href="${pageContext.request.contextPath}/admin/borrowing?editBorrow=${r.id}">Sửa</a><form action="${pageContext.request.contextPath}/borrow/return/${r.id}"
 												method="post"
 												onsubmit="return confirm('Xác nhận đã nhận lại sách?')">
 												<button class="button primary" type="submit">Xác
@@ -249,8 +249,7 @@
 												</c:choose>
 											</c:if>
 											<c:if test="${r.fineAmount le 0}">—</c:if></td>
-										<td><a class="text-button"
-											href="${pageContext.request.contextPath}/admin/borrowing?editBorrow=${r.id}">Sửa</a><a class="text-button" href="${pageContext.request.contextPath}/borrow/detail/${r.id}">Xem</a><form style="display:inline" method="post" action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete"><button class="text-button danger" type="submit">Xóa</button></form>
+										<td><c:if test="${r.status eq 'ACTIVE'}">${''}<a class="text-button" href="${pageContext.request.contextPath}/admin/borrowing?editBorrow=${r.id}">Sửa</a></c:if><a class="text-button" href="${pageContext.request.contextPath}/borrow/detail/${r.id}">Xem</a><form style="display:inline" method="post" action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete"><button class="text-button danger" type="submit">Xóa</button></form>
 										<c:if test="${r.fineAmount gt 0 and not r.finePaid}">
 												<form style="display: inline" method="post"
 													action="${pageContext.request.contextPath}/borrow/pay-fine/${r.id}">
