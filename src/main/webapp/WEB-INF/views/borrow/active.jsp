@@ -130,7 +130,7 @@
 								<c:when test="${r.book.hasCover}">
 									<img
 										src="${pageContext.request.contextPath}/books/${r.book.id}/cover"
-										class="small-cover-img" alt="<c:out value='${r.book.title}'/>" />
+										class="small-cover-img" alt="${fn:escapeXml(r.book.title)}" />
 								</c:when>
 								<c:otherwise>
 									<div class="book-cover ${coverStyle} small-cover">
