@@ -54,7 +54,7 @@
 						<c:when test="${sessionScope.currentUser != null}">
 							<button type="button" class="account-button"
 								onclick="toggleDropdown('accountDropdown', event)">
-								<span class="avatar">${fn:substring(sessionScope.currentUser.fullName,0,2)}</span><span
+								<span class="avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></span><span
 									class="account-info"><strong>${sessionScope.currentUser.fullName}</strong><small>${sessionScope.currentUser.role}</small></span><i
 									class="bi bi-chevron-down"></i>
 							</button>

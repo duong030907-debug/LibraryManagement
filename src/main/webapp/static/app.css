@@ -33,7 +33,7 @@
     .dropdown{position:relative}
     .account{margin-left:auto;display:flex;align-items:center;gap:10px}
     .account-button{display:flex;align-items:center;gap:11px;padding:0;color:#263b5b}
-    .avatar{display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px;border-radius:50%;background:#eef0ff;color:#6765b7;font-weight:600;font-size:12px;flex-shrink:0;border:3px solid white;box-shadow:0 0 0 1px #e7e9f2;text-transform:uppercase}
+    .avatar{display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px;max-width:37px;overflow:hidden;white-space:nowrap;border-radius:50%;background:#eef0ff;color:#6765b7;font-weight:600;font-size:12px;flex-shrink:0;border:3px solid white;box-shadow:0 0 0 1px #e7e9f2;text-transform:uppercase}
     .avatar.pale{background:#f0f4ff;color:#4c74b9}
     .account-info{text-align:left;display:flex;flex-direction:column;gap:4px;white-space:nowrap}
     .account-info strong{font-size:11px;font-weight:600}
