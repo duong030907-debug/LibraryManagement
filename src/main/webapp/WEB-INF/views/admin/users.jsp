@@ -172,7 +172,7 @@
 										<td><span class="pill ${u.active ? 'green' : 'gray'}">${u.active ? 'Hoạt động' : 'Đã khóa'}</span></td>
 										<td class="align-right"><div class="admin-actions">
 												<a class="text-button"
-													href="${pageContext.request.contextPath}/admin/users/${u.id}/history">Lịch
+													href="${pageContext.request.contextPath}/admin/users?editUser=${u.id}">Sửa</a><a class="text-button" href="${pageContext.request.contextPath}/admin/users/${u.id}/history">Lịch
 													sử</a>
 												<c:if test="${account.admin and u.role eq 'STUDENT'}">
 													<form method="post"
