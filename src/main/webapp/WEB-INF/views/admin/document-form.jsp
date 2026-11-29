@@ -115,102 +115,12 @@
 				<div class="admin-content-top">
 					<div>
 						<span class="eyebrow">LIBRARY CONTROL CENTER</span>
-						<h1>${empty editBook ? 'Thêm sách mới' : 'Chỉnh sửa sách'}</h1>
+						<h1>Tài Liệu Số</h1>
 						<p>${empty editBook ? 'Nhập thông tin để thêm đầu sách vào thư viện.' : 'Cập nhật thông tin đầu sách trong thư viện.'}</p>
 					</div>
 					<span class="pill blue"><i class="bi bi-shield-check"></i> ${account.role}</span>
 				</div>
-				<section class="admin-section">
-					<div class="admin-section-head">
-						<div><div class="eyebrow">THÔNG TIN SÁCH</div><h2>Thông tin đầu sách</h2></div>
-						<a class="button secondary" href="${pageContext.request.contextPath}/admin/books"><i class="bi bi-arrow-left"></i> Về danh mục</a>
-					</div>
-					<div class="admin-panel" style="max-width:900px">
-						<form action="${pageContext.request.contextPath}${empty editBook ? '/admin/books/create' : '/admin/books/'.concat(editBook.id).concat('/update')}" method="post" class="edit-form">
-							<div class="admin-form-grid">
-								<label class="wide">Tên sách *<input name="title" required value="${fn:escapeXml(editBook.title)}" placeholder="Tên sách" /></label>
-								<label>Tác giả *<input name="author" required value="${fn:escapeXml(editBook.author)}" placeholder="Tác giả" /></label>
-								<label>Thể loại<input name="category" value="${fn:escapeXml(editBook.category)}" placeholder="Thể loại" /></label>
-								<label>Nhà xuất bản<input name="publisher" value="${fn:escapeXml(editBook.publisher)}" /></label>
-								<label>Năm xuất bản<input type="number" name="publishYear" value="${editBook.publishYear}" /></label>
-								<label>Số lượng bản *<input type="number" name="totalCopies" min="1" required value="${empty editBook.totalCopies ? 1 : editBook.totalCopies}" /></label>
-								<label class="wide">Đường dẫn ảnh bìa<input type="url" name="imagePath" value="${fn:escapeXml(editBook.imagePath)}" placeholder="https://example.com/book-cover.jpg" /><small class="field-help">Để trống để dùng bìa mặc định.</small></label>
-								<label class="wide">Mô tả<textarea name="description" rows="4"><c:out value="${editBook.description}" /></textarea></label>
-							</div>
-							<div class="form-actions">
-								<a class="button secondary" href="${pageContext.request.contextPath}/admin/books">Hủy</a>
-								<button class="button primary" type="submit"><i class="bi bi-check-lg"></i> ${empty editBook ? 'Thêm sách' : 'Lưu thay đổi'}</button>
-							</div>
-						</form>
-						<c:if test="${not empty editBook}">
-							<hr style="border:0;border-top:1px solid var(--border);margin:24px 0" />
-							<h3>Ảnh bìa: <c:out value="${editBook.title}" /></h3>
-							<form action="${pageContext.request.contextPath}/books/${editBook.id}/cover" method="post" enctype="multipart/form-data" class="edit-form">
-								<label>Chọn ảnh bìa<input type="file" name="file" accept="image/*" required /></label>
-								<button class="button secondary" type="submit"><i class="bi bi-image"></i> Tải ảnh bìa lên</button>
-							</form>
-						</c:if>
-					</div>
-				</section>
-			</div>
-			</div>
-		</main>
-		<footer class="footer">
-			<div>
-				<span><i class="bi bi-book-half"></i> Thư Viện Sách</span>
-				<p>Kết nối tri thức. Nuôi dưỡng tương lai.</p>
-			</div>
-			<p>
-				Created by <strong>Ngô Đức Hải</strong><span
-					class="footer-separator"> · </span>24211TT2856
-			</p>
-			<span class="footer-year">© 2026 Thư Viện Sách</span>
-		</footer>
-	</div>
-	<script src="${pageContext.request.contextPath}/static/app.js"></script>
-</body>
-</html><section class="admin-section"><div class="admin-section-head"><div><div class="eyebrow">TÀI NGUYÊN SỐ</div><h2>${empty editDocument ? 'Upload tài liệu mới' : 'Sửa tài liệu'}</h2></div><a class="button secondary" href="${pageContext.request.contextPath}/admin/documents">Quay lại danh sách</a></div><c:choose><c:when test="${not empty editDocument}">
-								<div class="admin-panel" style="margin-bottom:16px">
-									<h3>Sửa tài liệu</h3>
-									<form action="${pageContext.request.contextPath}/admin/documents/${editDocument.id}/update" method="post" enctype="multipart/form-data" class="edit-form">
-										<label>Tiêu đề *<input name="title" required value="${fn:escapeXml(editDocument.title)}" /></label>
-										<div class="form-row"><label>Tác giả<input name="author" value="${fn:escapeXml(editDocument.author)}" /></label>
-											<label>Loại tài liệu<select name="documentType">
-												<option value="TEXTBOOK" ${editDocument.documentType eq 'TEXTBOOK' ? 'selected' : ''}>Giáo trình</option>
-												<option value="THESIS" ${editDocument.documentType eq 'THESIS' ? 'selected' : ''}>Luận văn / Báo cáo</option>
-												<option value="OTHER" ${editDocument.documentType eq 'OTHER' ? 'selected' : ''}>Khác</option>
-											</select></label></div>
-										<label>Mô tả<textarea name="description" rows="3"><c:out value="${editDocument.description}" /></textarea></label>
-										<label>Thay file (không bắt buộc)<input type="file" name="file" accept=".pdf,.doc,.docx" /><small>Để trống để giữ file hiện tại: <c:out value="${editDocument.fileName}" /></small></label>
-										<div class="form-actions"><a class="button secondary" href="${pageContext.request.contextPath}/admin/documents">Hủy</a><button class="button primary" type="submit">Lưu tài liệu</button></div>
-									</form>
-								</div>
-							
-
-					</c:when><c:otherwise><div class="admin-panel">
-							<h3>Upload tài liệu mới</h3>
-							<form
-								action="${pageContext.request.contextPath}/documents/upload"
-								method="post" enctype="multipart/form-data" class="edit-form">
-								<label>File tài liệu *<input type="file" name="file"
-									accept=".pdf,.doc,.docx" required /><small>PDF, DOC,
-										DOCX — tối đa 50 MB</small></label> <label>Tiêu đề *<input
-									name="title" required placeholder="Tên tài liệu" /></label>
-								<div class="form-row">
-									<label>Tác giả<input name="author" /></label><label>Loại
-										tài liệu<select name="documentType"><option
-												value="TEXTBOOK">Giáo trình</option>
-											<option value="THESIS">Luận văn / Báo cáo</option>
-											<option value="OTHER">Khác</option></select>
-									</label>
-								</div>
-								<label>Mô tả<textarea name="description" rows="3"></textarea></label>
-								<button class="button primary" type="submit">
-									<i class="bi bi-cloud-upload"></i> Upload tài liệu
-								</button>
-							</form>
-						</div>
-						</c:otherwise></c:choose></section>
+				<section class="admin-section"><div class="admin-section-head"><div><div class="eyebrow">TÀI NGUYÊN SỐ</div><h2>${empty editDocument ? 'Upload tài liệu mới' : 'Sửa tài liệu'}</h2></div><a class="button secondary" href="${pageContext.request.contextPath}/admin/documents">Quay lại danh sách</a></div><div class="admin-panel" style="max-width:900px"><c:choose><c:when test="${not empty editDocument}"><form action="${pageContext.request.contextPath}/admin/documents/${editDocument.id}/update" method="post" enctype="multipart/form-data" class="edit-form"><label>Tiêu đề *<input name="title" required value="${fn:escapeXml(editDocument.title)}" /></label><div class="form-row"><label>Tác giả<input name="author" value="${fn:escapeXml(editDocument.author)}" /></label><label>Loại tài liệu<select name="documentType"><option value="TEXTBOOK" ${editDocument.documentType eq 'TEXTBOOK' ? 'selected' : ''}>Giáo trình</option><option value="THESIS" ${editDocument.documentType eq 'THESIS' ? 'selected' : ''}>Luận văn / Báo cáo</option><option value="OTHER" ${editDocument.documentType eq 'OTHER' ? 'selected' : ''}>Khác</option></select></label></div><label>Mô tả<textarea name="description" rows="3"><c:out value="${editDocument.description}" /></textarea></label><label>Thay file (không bắt buộc)<input type="file" name="file" accept=".pdf,.doc,.docx" /><small>Để trống để giữ file hiện tại: <c:out value="${editDocument.fileName}" /></small></label><button class="button primary" type="submit">Lưu tài liệu</button></form></c:when><c:otherwise><form action="${pageContext.request.contextPath}/documents/upload" method="post" enctype="multipart/form-data" class="edit-form"><label>File tài liệu *<input type="file" name="file" accept=".pdf,.doc,.docx" required /><small>PDF, DOC, DOCX — tối đa 50 MB</small></label><label>Tiêu đề *<input name="title" required placeholder="Tên tài liệu" /></label><div class="form-row"><label>Tác giả<input name="author" /></label><label>Loại tài liệu<select name="documentType"><option value="TEXTBOOK">Giáo trình</option><option value="THESIS">Luận văn / Báo cáo</option><option value="OTHER">Khác</option></select></label></div><label>Mô tả<textarea name="description" rows="3"></textarea></label><button class="button primary" type="submit"><i class="bi bi-cloud-upload"></i> Upload tài liệu</button></form></c:otherwise></c:choose></div></section>
 			</div>
 			</div>
 		</main>
