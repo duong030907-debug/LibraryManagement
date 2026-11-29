@@ -128,6 +128,24 @@
 						</div>
 						<span class="pill blue">${fn:length(documents)} tài liệu</span>
 					</div>
+							<c:if test="${not empty editDocument}">
+								<div class="admin-panel" style="margin-bottom:16px">
+									<h3>Sửa tài liệu</h3>
+									<form action="${pageContext.request.contextPath}/admin/documents/${editDocument.id}/update" method="post" enctype="multipart/form-data" class="edit-form">
+										<label>Tiêu đề *<input name="title" required value="${fn:escapeXml(editDocument.title)}" /></label>
+										<div class="form-row"><label>Tác giả<input name="author" value="${fn:escapeXml(editDocument.author)}" /></label>
+											<label>Loại tài liệu<select name="documentType">
+												<option value="TEXTBOOK" ${editDocument.documentType eq 'TEXTBOOK' ? 'selected' : ''}>Giáo trình</option>
+												<option value="THESIS" ${editDocument.documentType eq 'THESIS' ? 'selected' : ''}>Luận văn / Báo cáo</option>
+												<option value="OTHER" ${editDocument.documentType eq 'OTHER' ? 'selected' : ''}>Khác</option>
+											</select></label></div>
+										<label>Mô tả<textarea name="description" rows="3"><c:out value="${editDocument.description}" /></textarea></label>
+										<label>Thay file (không bắt buộc)<input type="file" name="file" accept=".pdf,.doc,.docx" /><small>Để trống để giữ file hiện tại: <c:out value="${editDocument.fileName}" /></small></label>
+										<div class="form-actions"><a class="button secondary" href="${pageContext.request.contextPath}/admin/documents">Hủy</a><button class="button primary" type="submit">Lưu tài liệu</button></div>
+									</form>
+								</div>
+							</c:if>
+
 					<div class="admin-two-col">
 						<div class="admin-panel">
 							<h3>Upload tài liệu mới</h3>
@@ -174,7 +192,7 @@
 											<td>${d.downloadCount}</td>
 											<td><div class="admin-actions">
 													<a class="text-button"
-														href="${pageContext.request.contextPath}/documents/download/${d.id}"
+														href="${pageContext.request.contextPath}/admin/documents?editDocument=${d.id}">Sửa</a><a class="text-button" href="${pageContext.request.contextPath}/documents/download/${d.id}"
 														target="_blank">Mở</a>
 													<form method="post"
 														action="${pageContext.request.contextPath}/documents/delete/${d.id}"
