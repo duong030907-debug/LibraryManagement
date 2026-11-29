@@ -128,49 +128,7 @@
 						</div>
 						<span class="pill blue">${fn:length(documents)} tài liệu</span>
 					</div>
-							<c:if test="${not empty editDocument}">
-								<div class="admin-panel" style="margin-bottom:16px">
-									<h3>Sửa tài liệu</h3>
-									<form action="${pageContext.request.contextPath}/admin/documents/${editDocument.id}/update" method="post" enctype="multipart/form-data" class="edit-form">
-										<label>Tiêu đề *<input name="title" required value="${fn:escapeXml(editDocument.title)}" /></label>
-										<div class="form-row"><label>Tác giả<input name="author" value="${fn:escapeXml(editDocument.author)}" /></label>
-											<label>Loại tài liệu<select name="documentType">
-												<option value="TEXTBOOK" ${editDocument.documentType eq 'TEXTBOOK' ? 'selected' : ''}>Giáo trình</option>
-												<option value="THESIS" ${editDocument.documentType eq 'THESIS' ? 'selected' : ''}>Luận văn / Báo cáo</option>
-												<option value="OTHER" ${editDocument.documentType eq 'OTHER' ? 'selected' : ''}>Khác</option>
-											</select></label></div>
-										<label>Mô tả<textarea name="description" rows="3"><c:out value="${editDocument.description}" /></textarea></label>
-										<label>Thay file (không bắt buộc)<input type="file" name="file" accept=".pdf,.doc,.docx" /><small>Để trống để giữ file hiện tại: <c:out value="${editDocument.fileName}" /></small></label>
-										<div class="form-actions"><a class="button secondary" href="${pageContext.request.contextPath}/admin/documents">Hủy</a><button class="button primary" type="submit">Lưu tài liệu</button></div>
-									</form>
-								</div>
-							</c:if>
-
-					<div class="admin-two-col">
-						<div class="admin-panel">
-							<h3>Upload tài liệu mới</h3>
-							<form
-								action="${pageContext.request.contextPath}/documents/upload"
-								method="post" enctype="multipart/form-data" class="edit-form">
-								<label>File tài liệu *<input type="file" name="file"
-									accept=".pdf,.doc,.docx" required /><small>PDF, DOC,
-										DOCX — tối đa 50 MB</small></label> <label>Tiêu đề *<input
-									name="title" required placeholder="Tên tài liệu" /></label>
-								<div class="form-row">
-									<label>Tác giả<input name="author" /></label><label>Loại
-										tài liệu<select name="documentType"><option
-												value="TEXTBOOK">Giáo trình</option>
-											<option value="THESIS">Luận văn / Báo cáo</option>
-											<option value="OTHER">Khác</option></select>
-									</label>
-								</div>
-								<label>Mô tả<textarea name="description" rows="3"></textarea></label>
-								<button class="button primary" type="submit">
-									<i class="bi bi-cloud-upload"></i> Upload tài liệu
-								</button>
-							</form>
-						</div>
-						<div class="admin-panel admin-table-wrap">
+							<div class="admin-actions" style="margin-bottom:16px"><a class="button primary" href="${pageContext.request.contextPath}/admin/documents/new">Upload tài liệu</a></div><div class="admin-panel admin-table-wrap">
 							<h3>Tài liệu đã đăng</h3>
 							<table>
 								<thead>
@@ -192,7 +150,7 @@
 											<td>${d.downloadCount}</td>
 											<td><div class="admin-actions">
 													<a class="text-button"
-														href="${pageContext.request.contextPath}/admin/documents?editDocument=${d.id}">Sửa</a><a class="text-button" href="${pageContext.request.contextPath}/documents/download/${d.id}"
+														href="${pageContext.request.contextPath}/admin/documents/${d.id}/edit">Sửa</a><a class="text-button" href="${pageContext.request.contextPath}/documents/download/${d.id}"
 														target="_blank">Mở</a>
 													<form method="post"
 														action="${pageContext.request.contextPath}/documents/delete/${d.id}"
@@ -212,7 +170,7 @@
 								</tbody>
 							</table>
 						</div>
-					</div>
+					
 				</section>
 			</div>
 		</main>
