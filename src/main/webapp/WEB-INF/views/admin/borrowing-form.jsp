@@ -115,82 +115,12 @@
 				<div class="admin-content-top">
 					<div>
 						<span class="eyebrow">LIBRARY CONTROL CENTER</span>
-						<h1>${empty editBook ? 'Thêm sách mới' : 'Chỉnh sửa sách'}</h1>
+						<h1>Phiếu Mượn</h1>
 						<p>${empty editBook ? 'Nhập thông tin để thêm đầu sách vào thư viện.' : 'Cập nhật thông tin đầu sách trong thư viện.'}</p>
 					</div>
 					<span class="pill blue"><i class="bi bi-shield-check"></i> ${account.role}</span>
 				</div>
-				<section class="admin-section">
-					<div class="admin-section-head">
-						<div><div class="eyebrow">THÔNG TIN SÁCH</div><h2>Thông tin đầu sách</h2></div>
-						<a class="button secondary" href="${pageContext.request.contextPath}/admin/books"><i class="bi bi-arrow-left"></i> Về danh mục</a>
-					</div>
-					<div class="admin-panel" style="max-width:900px">
-						<form action="${pageContext.request.contextPath}${empty editBook ? '/admin/books/create' : '/admin/books/'.concat(editBook.id).concat('/update')}" method="post" class="edit-form">
-							<div class="admin-form-grid">
-								<label class="wide">Tên sách *<input name="title" required value="${fn:escapeXml(editBook.title)}" placeholder="Tên sách" /></label>
-								<label>Tác giả *<input name="author" required value="${fn:escapeXml(editBook.author)}" placeholder="Tác giả" /></label>
-								<label>Thể loại<input name="category" value="${fn:escapeXml(editBook.category)}" placeholder="Thể loại" /></label>
-								<label>Nhà xuất bản<input name="publisher" value="${fn:escapeXml(editBook.publisher)}" /></label>
-								<label>Năm xuất bản<input type="number" name="publishYear" value="${editBook.publishYear}" /></label>
-								<label>Số lượng bản *<input type="number" name="totalCopies" min="1" required value="${empty editBook.totalCopies ? 1 : editBook.totalCopies}" /></label>
-								<label class="wide">Đường dẫn ảnh bìa<input type="url" name="imagePath" value="${fn:escapeXml(editBook.imagePath)}" placeholder="https://example.com/book-cover.jpg" /><small class="field-help">Để trống để dùng bìa mặc định.</small></label>
-								<label class="wide">Mô tả<textarea name="description" rows="4"><c:out value="${editBook.description}" /></textarea></label>
-							</div>
-							<div class="form-actions">
-								<a class="button secondary" href="${pageContext.request.contextPath}/admin/books">Hủy</a>
-								<button class="button primary" type="submit"><i class="bi bi-check-lg"></i> ${empty editBook ? 'Thêm sách' : 'Lưu thay đổi'}</button>
-							</div>
-						</form>
-						<c:if test="${not empty editBook}">
-							<hr style="border:0;border-top:1px solid var(--border);margin:24px 0" />
-							<h3>Ảnh bìa: <c:out value="${editBook.title}" /></h3>
-							<form action="${pageContext.request.contextPath}/books/${editBook.id}/cover" method="post" enctype="multipart/form-data" class="edit-form">
-								<label>Chọn ảnh bìa<input type="file" name="file" accept="image/*" required /></label>
-								<button class="button secondary" type="submit"><i class="bi bi-image"></i> Tải ảnh bìa lên</button>
-							</form>
-						</c:if>
-					</div>
-				</section>
-			</div>
-			</div>
-		</main>
-		<footer class="footer">
-			<div>
-				<span><i class="bi bi-book-half"></i> Thư Viện Sách</span>
-				<p>Kết nối tri thức. Nuôi dưỡng tương lai.</p>
-			</div>
-			<p>
-				Created by <strong>Ngô Đức Hải</strong><span
-					class="footer-separator"> · </span>24211TT2856
-			</p>
-			<span class="footer-year">© 2026 Thư Viện Sách</span>
-		</footer>
-	</div>
-	<script src="${pageContext.request.contextPath}/static/app.js"></script>
-</body>
-</html><section class="admin-section"><div class="admin-section-head"><div><div class="eyebrow">LƯU HÀNH SÁCH</div><h2>${empty editBorrow ? 'Tạo phiếu mượn' : 'Sửa phiếu mượn #'.concat(editBorrow.id)}</h2></div><a class="button secondary" href="${pageContext.request.contextPath}/admin/borrowing">Quay lại danh sách</a></div><div class="admin-panel" style="margin-bottom:16px">
-						<h3>Tạo phiếu mượn thủ công</h3>
-						<form action="${pageContext.request.contextPath}/admin/borrowing/create" method="post" class="edit-form">
-							<div class="admin-form-grid">
-								<label>Người mượn<select name="accountId" required><c:forEach var="u" items="${users}"><c:if test="${u.active and not u.admin}"><option value="${u.id}"><c:out value="${u.fullName}" /> (@<c:out value="${u.username}" />)</option></c:if></c:forEach></select></label>
-								<label>Sách<select name="bookId" required><c:forEach var="b" items="${books}"><c:if test="${b.availableCopies gt 0}"><option value="${b.id}"><c:out value="${b.title}" /> — còn ${b.availableCopies}</option></c:if></c:forEach></select></label>
-								<label class="wide">Ghi chú<input name="notes" /></label>
-							</div><button class="button primary" type="submit">Tạo phiếu mượn</button>
-						</form>
-					</div>
-					<c:if test="${not empty editBorrow}">
-						<div class="admin-panel" style="margin-bottom:16px">
-							<h3>Sửa phiếu mượn #${editBorrow.id}</h3>
-							<form action="${pageContext.request.contextPath}/admin/borrowing/${editBorrow.id}/update" method="post" class="edit-form">
-								<label>Hạn trả<input type="date" name="dueDate" required value="${editBorrow.dueDate}" /></label>
-								<label>Ghi chú<input name="notes" value="${fn:escapeXml(editBorrow.notes)}" /></label>
-								<div class="form-actions"><a class="button secondary" href="${pageContext.request.contextPath}/admin/borrowing">Hủy</a><button class="button primary" type="submit">Lưu</button></div>
-							</form>
-						</div>
-					
-
-					</c:if></section>
+				<section class="admin-section"><div class="admin-section-head"><div><div class="eyebrow">LƯU HÀNH SÁCH</div><h2>${empty editBorrow ? 'Tạo phiếu mượn' : 'Sửa phiếu mượn #'.concat(editBorrow.id)}</h2></div><a class="button secondary" href="${pageContext.request.contextPath}/admin/borrowing">Quay lại danh sách</a></div><div class="admin-panel"><c:if test="${empty editBorrow}"><form action="${pageContext.request.contextPath}/admin/borrowing/create" method="post" class="edit-form"><div class="admin-form-grid"><label>Người mượn<select name="accountId" required><c:forEach var="u" items="${users}"><c:if test="${u.active and not u.admin}"><option value="${u.id}"><c:out value="${u.fullName}" /> (@<c:out value="${u.username}" />)</option></c:if></c:forEach></select></label><label>Sách<select name="bookId" required><c:forEach var="b" items="${books}"><c:if test="${b.availableCopies gt 0}"><option value="${b.id}"><c:out value="${b.title}" /> — còn ${b.availableCopies}</option></c:if></c:forEach></select></label><label class="wide">Ghi chú<input name="notes" /></label></div><button class="button primary" type="submit">Tạo phiếu mượn</button></form></c:if><c:if test="${not empty editBorrow}"><form action="${pageContext.request.contextPath}/admin/borrowing/${editBorrow.id}/update" method="post" class="edit-form"><label>Hạn trả<input type="date" name="dueDate" required value="${editBorrow.dueDate}" /></label><label>Ghi chú<input name="notes" value="${fn:escapeXml(editBorrow.notes)}" /></label><div class="form-actions"><button class="button primary" type="submit">Lưu thay đổi</button></div></form></c:if></div></section>
 			</div>
 			</div>
 		</main>
