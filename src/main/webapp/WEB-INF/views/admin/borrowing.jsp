@@ -5,7 +5,7 @@
 <c:set var="pageTitle" value="Quản Lý Mượn Trả" scope="request"/>
 <c:set var="activeAdminPage" value="borrowing" scope="request"/>
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-bs-theme="light">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${pageTitle} — Thư Viện Sách</title>
