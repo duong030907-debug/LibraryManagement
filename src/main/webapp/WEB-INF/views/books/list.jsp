@@ -224,16 +224,16 @@
 							data-year="${fn:escapeXml(book.publishYear)}"
 							data-description="${fn:escapeXml(empty book.description ? 'Chưa có mô tả cho cuốn sách này.' : book.description)}"
 							data-available="${book.availableCopies}"
-							data-total="${book.totalCopies}" data-hascover="${book.hasCover}"
+							data-total="${book.totalCopies}" data-hascover="${book.hasCover}" data-hasimage="${book.hasImage}" data-imagepath="${fn:escapeXml(book.imagePath)}"
 							data-coverstyle="${coverStyle}" data-borrowed="${isBorrowed}">
 
 							<button type="button" class="cover-button"
 								onclick="openBookDetail(this.closest('.book-card'))"
 								aria-label="Xem ${fn:escapeXml(book.title)}">
 								<c:choose>
-									<c:when test="${book.hasCover}">
+									<c:when test="${book.hasImage}">
 										<img
-											src="${pageContext.request.contextPath}/books/${book.id}/cover"
+											src="${not empty book.imagePath ? fn:escapeXml(book.imagePath) : pageContext.request.contextPath.concat('/books/').concat(book.id).concat('/cover')}"
 											class="book-cover-img" alt="${fn:escapeXml(book.title)}" />
 									</c:when>
 									<c:otherwise>
@@ -442,6 +442,8 @@
     var available = parseInt(card.getAttribute('data-available') || '0', 10);
     var total = parseInt(card.getAttribute('data-total') || '0', 10);
     var hasCover = card.getAttribute('data-hascover') === 'true';
+    var hasImage = card.getAttribute('data-hasimage') === 'true';
+    var imagePath = card.getAttribute('data-imagepath') || '';
     var coverStyle = card.getAttribute('data-coverstyle') || 'forest';
     var borrowed = card.getAttribute('data-borrowed') === 'true';
 
@@ -458,7 +460,7 @@
     coverContainer.innerHTML = '';
     if (hasCover) {
       var img = document.createElement('img');
-      img.src = ctxPath + '/books/' + id + '/cover';
+      img.src = imagePath || (ctxPath + '/books/' + id + '/cover');
       img.className = 'book-cover-img';
       img.style.height = '100%';
       img.style.minHeight = '420px';
