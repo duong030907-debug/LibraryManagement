@@ -185,7 +185,7 @@
 												</c:otherwise>
 											</c:choose></td>
 										<td class="align-right"><form
-												action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete"><button class="icon-button danger" type="submit" title="Xóa phiếu"><i class="bi bi-trash"></i></button></form><form action="${pageContext.request.contextPath}/borrow/return/${r.id}"
+												action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete" method="post"><button class="icon-button danger" type="submit" title="Xóa phiếu"><i class="bi bi-trash"></i></button></form><form action="${pageContext.request.contextPath}/borrow/return/${r.id}"
 												method="post"
 												onsubmit="return confirm('Xác nhận đã nhận lại sách?')">
 												<button class="button primary" type="submit">Xác
