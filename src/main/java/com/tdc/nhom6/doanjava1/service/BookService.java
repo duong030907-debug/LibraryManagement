@@ -15,7 +15,7 @@ public class BookService {
 	private volatile BorrowService borrowService;
 
 	public BookService() {
-		seed("Đắc Nhân Tâm", "Dale Carnegie", "Kỹ năng", "Những nguyên tắc giao tiếp và xây dựng quan hệ.", 8);
+		seed("Dark Nhân Tâm", "Dale Carnegie", "Kỹ năng", "Những nguyên tắc giao tiếp và xây dựng quan hệ.", 8);
 		seed("Nhà Giả Kim", "Paulo Coelho", "Tiểu thuyết", "Hành trình theo đuổi ước mơ.", 6);
 		seed("Clean Code", "Robert C. Martin", "Lập trình", "A handbook of agile software craftsmanship.", 4);
 		seed("Lược Sử Thời Gian", "Stephen Hawking", "Khoa học", "Khám phá vũ trụ và thời gian.", 3);
