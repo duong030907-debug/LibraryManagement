@@ -1,32 +1,190 @@
-<%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<c:set var="pageTitle" value="Báo Cáo" scope="request"/>
-<c:set var="activeAdminPage" value="reports" scope="request"/>
+<%@ page contentType="text/html;charset=UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+<c:set var="pageTitle" value="Báo Cáo" scope="request" />
+<c:set var="activeAdminPage" value="reports" scope="request" />
 <!DOCTYPE html>
 <html lang="vi" data-bs-theme="light">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${pageTitle} — Thư Viện Sách</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/static/app.css">
-</head><body><div class="app">
-<header class="header"><div class="nav-container"><a class="brand" href="${pageContext.request.contextPath}/books"><span class="brand-icon"><i class="bi bi-book-half"></i></span><span>Thư Viện<span class="brand-light"> Sách</span></span></a><button class="mobile-toggle" type="button" aria-label="Mở điều hướng" onclick="toggleMobileNav()"><i class="bi bi-list"></i></button><nav class="main-nav" id="mainNav"><a href="${pageContext.request.contextPath}/books" class="nav-link"><i class="bi bi-journals"></i>Sách</a><a href="${pageContext.request.contextPath}/documents" class="nav-link"><i class="bi bi-file-earmark-text"></i>Tài liệu số</a><c:if test="${sessionScope.currentUser != null}"><a href="${pageContext.request.contextPath}/borrow/active" class="nav-link"><i class="bi bi-bookmark-check"></i>Đang mượn</a><a href="${pageContext.request.contextPath}/borrow/history" class="nav-link"><i class="bi bi-clock-history"></i>Lịch sử</a><c:if test="${sessionScope.currentUser.canManage()}"><a href="${pageContext.request.contextPath}/admin" class="nav-link"><i class="bi bi-grid"></i>Trung tâm quản trị</a></c:if></c:if></nav><div class="account dropdown"><c:choose><c:when test="${sessionScope.currentUser != null}"><button type="button" class="account-button" onclick="toggleDropdown('accountDropdown', event)"><span class="avatar">${fn:substring(sessionScope.currentUser.fullName,0,2)}</span><span class="account-info"><strong>${sessionScope.currentUser.fullName}</strong><small>${sessionScope.currentUser.role}</small></span><i class="bi bi-chevron-down"></i></button><div class="dropdown-menu right" id="accountDropdown"><a href="${pageContext.request.contextPath}/profile"><i class="bi bi-person"></i>Tài khoản</a><a href="${pageContext.request.contextPath}/logout"><i class="bi bi-box-arrow-right"></i>Đăng xuất</a></div></c:when><c:otherwise><a href="${pageContext.request.contextPath}/login" class="button light">Đăng nhập</a><a href="${pageContext.request.contextPath}/register" class="button primary">Đăng ký</a></c:otherwise></c:choose></div></div></header>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${pageTitle}— Thư Viện Sách</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+	href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/static/app.css">
+</head>
+<body>
+	<div class="app">
+		<header class="header">
+			<div class="nav-container">
+				<a class="brand" href="${pageContext.request.contextPath}/books"><span
+					class="brand-icon"><i class="bi bi-book-half"></i></span><span>Thư
+						Viện<span class="brand-light"> Sách</span>
+				</span></a>
+				<button class="mobile-toggle" type="button"
+					aria-label="Mở điều hướng" onclick="toggleMobileNav()">
+					<i class="bi bi-list"></i>
+				</button>
+				<nav class="main-nav" id="mainNav">
+					<a href="${pageContext.request.contextPath}/books" class="nav-link"><i
+						class="bi bi-journals"></i>Sách</a><a
+						href="${pageContext.request.contextPath}/documents"
+						class="nav-link"><i class="bi bi-file-earmark-text"></i>Tài
+						liệu số</a>
+					<c:if test="${sessionScope.currentUser != null}">
+						<a href="${pageContext.request.contextPath}/borrow/active"
+							class="nav-link"><i class="bi bi-bookmark-check"></i>Đang
+							mượn</a>
+						<a href="${pageContext.request.contextPath}/borrow/history"
+							class="nav-link"><i class="bi bi-clock-history"></i>Lịch sử</a>
+						<c:if test="${sessionScope.currentUser.canManage()}">
+							<a href="${pageContext.request.contextPath}/admin"
+								class="nav-link"><i class="bi bi-grid"></i>Trung tâm quản
+								trị</a>
+						</c:if>
+					</c:if>
+				</nav>
+				<div class="account dropdown">
+					<c:choose>
+						<c:when test="${sessionScope.currentUser != null}">
+							<button type="button" class="account-button"
+								onclick="toggleDropdown('accountDropdown', event)">
+								<span class="avatar">${fn:substring(sessionScope.currentUser.fullName,0,2)}</span><span
+									class="account-info"><strong>${sessionScope.currentUser.fullName}</strong><small>${sessionScope.currentUser.role}</small></span><i
+									class="bi bi-chevron-down"></i>
+							</button>
+							<div class="dropdown-menu right" id="accountDropdown">
+								<a href="${pageContext.request.contextPath}/profile"><i
+									class="bi bi-person"></i>Tài khoản</a><a
+									href="${pageContext.request.contextPath}/logout"><i
+									class="bi bi-box-arrow-right"></i>Đăng xuất</a>
+							</div>
+						</c:when>
+						<c:otherwise>
+							<a href="${pageContext.request.contextPath}/login"
+								class="button light">Đăng nhập</a>
+							<a href="${pageContext.request.contextPath}/register"
+								class="button primary">Đăng ký</a>
+						</c:otherwise>
+					</c:choose>
+				</div>
+			</div>
+		</header>
 
-<main class="admin-shell"><aside class="admin-sidebar"><div class="admin-sidebar-label">WORKSPACE</div><a class="admin-side-link ${activeAdminPage eq 'overview' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin"><i class="bi bi-grid-1x2"></i><span>Tổng quan</span></a><div class="admin-sidebar-label">QUẢN LÝ THƯ VIỆN</div><a class="admin-side-link ${activeAdminPage eq 'books' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/books"><i class="bi bi-book"></i><span>Kho sách</span></a><a class="admin-side-link ${activeAdminPage eq 'borrowing' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/borrowing"><i class="bi bi-arrow-left-right"></i><span>Mượn và trả</span></a><a class="admin-side-link ${activeAdminPage eq 'users' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/users"><i class="bi bi-people"></i><span>Người dùng</span></a><a class="admin-side-link ${activeAdminPage eq 'documents' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/documents"><i class="bi bi-file-earmark-text"></i><span>Tài liệu số</span></a><div class="admin-sidebar-label">PHÂN TÍCH</div><a class="admin-side-link ${activeAdminPage eq 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/reports"><i class="bi bi-graph-up-arrow"></i><span>Báo cáo</span></a><div class="admin-sidebar-bottom"><a href="${pageContext.request.contextPath}/books"><i class="bi bi-arrow-left"></i> Về trang thư viện</a></div></aside><div class="admin-content"><div class="admin-content-top"><div><span class="eyebrow">LIBRARY CONTROL CENTER</span><h1>Báo cáo</h1><p>Quản lý và theo dõi hoạt động thư viện.</p></div><span class="pill blue"><i class="bi bi-shield-check"></i> ${account.role}</span></div><section id="reports" class="admin-section">
-  <div class="admin-section-head"><div><div class="eyebrow">BÁO CÁO</div><h2>Thống kê và hiệu suất</h2><p>Số liệu tính trực tiếp từ dữ liệu hiện tại.</p></div></div>
-  <div class="admin-kpis">
-   <div class="admin-kpi"><small>Lượt mượn tháng này</small><strong>${monthly['totalBorrows']}</strong></div>
-   <div class="admin-kpi"><small>Lượt trả tháng này</small><strong>${monthly['totalReturns']}</strong></div>
-   <div class="admin-kpi"><small>Phiếu quá hạn</small><strong>${monthly['currentOverdue']}</strong></div>
-   <div class="admin-kpi"><small>Tiền phạt đã thu</small><strong style="font-size:21px"><fmt:formatNumber value="${revenue['totalFinesCollected']}" maxFractionDigits="0"/> ₫</strong></div>
-  </div>
-  <div class="admin-panel admin-table-wrap" style="margin-top:16px"><h3>Top sách được mượn nhiều</h3><table><thead><tr><th>#</th><th>Tên sách</th><th>Tác giả</th><th>Lượt mượn</th></tr></thead><tbody>
-   <c:forEach var="stat" items="${mostBorrowed}" varStatus="i"><tr><td>${i.count}</td><td><strong><c:out value="${stat['title']}"/></strong></td><td><c:out value="${stat['author']}"/></td><td>${stat['borrowCount']}</td></tr></c:forEach>
-   <c:if test="${empty mostBorrowed}"><tr><td colspan="4" class="admin-empty">Chưa có dữ liệu.</td></tr></c:if>
-  </tbody></table></div>
- </section></div></main>
-<footer class="footer"><div><span><i class="bi bi-book-half"></i> Thư Viện Sách</span><p>Kết nối tri thức. Nuôi dưỡng tương lai.</p></div><p>Created by <strong>Ngô Đức Hải</strong><span class="footer-separator"> · </span>24211TT2856</p><span class="footer-year">© 2026 Thư Viện Sách</span></footer></div><script src="${pageContext.request.contextPath}/static/app.js"></script></body></html>
+		<main class="admin-shell">
+			<aside class="admin-sidebar">
+				<div class="admin-sidebar-label">WORKSPACE</div>
+				<a
+					class="admin-side-link ${activeAdminPage eq 'overview' ? 'active' : ''}"
+					href="${pageContext.request.contextPath}/admin"><i
+					class="bi bi-grid-1x2"></i><span>Tổng quan</span></a>
+				<div class="admin-sidebar-label">QUẢN LÝ THƯ VIỆN</div>
+				<a
+					class="admin-side-link ${activeAdminPage eq 'books' ? 'active' : ''}"
+					href="${pageContext.request.contextPath}/admin/books"><i
+					class="bi bi-book"></i><span>Kho sách</span></a><a
+					class="admin-side-link ${activeAdminPage eq 'borrowing' ? 'active' : ''}"
+					href="${pageContext.request.contextPath}/admin/borrowing"><i
+					class="bi bi-arrow-left-right"></i><span>Mượn và trả</span></a><a
+					class="admin-side-link ${activeAdminPage eq 'users' ? 'active' : ''}"
+					href="${pageContext.request.contextPath}/admin/users"><i
+					class="bi bi-people"></i><span>Người dùng</span></a><a
+					class="admin-side-link ${activeAdminPage eq 'documents' ? 'active' : ''}"
+					href="${pageContext.request.contextPath}/admin/documents"><i
+					class="bi bi-file-earmark-text"></i><span>Tài liệu số</span></a>
+				<div class="admin-sidebar-label">PHÂN TÍCH</div>
+				<a
+					class="admin-side-link ${activeAdminPage eq 'reports' ? 'active' : ''}"
+					href="${pageContext.request.contextPath}/admin/reports"><i
+					class="bi bi-graph-up-arrow"></i><span>Báo cáo</span></a>
+				<div class="admin-sidebar-bottom">
+					<a href="${pageContext.request.contextPath}/books"><i
+						class="bi bi-arrow-left"></i> Về trang thư viện</a>
+				</div>
+			</aside>
+			<div class="admin-content">
+				<div class="admin-content-top">
+					<div>
+						<span class="eyebrow">LIBRARY CONTROL CENTER</span>
+						<h1>Báo cáo</h1>
+						<p>Quản lý và theo dõi hoạt động thư viện.</p>
+					</div>
+					<span class="pill blue"><i class="bi bi-shield-check"></i>
+						${account.role}</span>
+				</div>
+				<section id="reports" class="admin-section">
+					<div class="admin-section-head">
+						<div>
+							<div class="eyebrow">BÁO CÁO</div>
+							<h2>Thống kê và hiệu suất</h2>
+							<p>Số liệu tính trực tiếp từ dữ liệu hiện tại.</p>
+						</div>
+					</div>
+					<div class="admin-kpis">
+						<div class="admin-kpi">
+							<small>Lượt mượn tháng này</small><strong>${monthly['totalBorrows']}</strong>
+						</div>
+						<div class="admin-kpi">
+							<small>Lượt trả tháng này</small><strong>${monthly['totalReturns']}</strong>
+						</div>
+						<div class="admin-kpi">
+							<small>Phiếu quá hạn</small><strong>${monthly['currentOverdue']}</strong>
+						</div>
+						<div class="admin-kpi">
+							<small>Tiền phạt đã thu</small><strong style="font-size: 21px"><fmt:formatNumber
+									value="${revenue['totalFinesCollected']}" maxFractionDigits="0" />
+								₫</strong>
+						</div>
+					</div>
+					<div class="admin-panel admin-table-wrap" style="margin-top: 16px">
+						<h3>Top sách được mượn nhiều</h3>
+						<table>
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>Tên sách</th>
+									<th>Tác giả</th>
+									<th>Lượt mượn</th>
+								</tr>
+							</thead>
+							<tbody>
+								<c:forEach var="stat" items="${mostBorrowed}" varStatus="i">
+									<tr>
+										<td>${i.count}</td>
+										<td><strong><c:out value="${stat['title']}" /></strong></td>
+										<td><c:out value="${stat['author']}" /></td>
+										<td>${stat['borrowCount']}</td>
+									</tr>
+								</c:forEach>
+								<c:if test="${empty mostBorrowed}">
+									<tr>
+										<td colspan="4" class="admin-empty">Chưa có dữ liệu.</td>
+									</tr>
+								</c:if>
+							</tbody>
+						</table>
+					</div>
+				</section>
+			</div>
+		</main>
+		<footer class="footer">
+			<div>
+				<span><i class="bi bi-book-half"></i> Thư Viện Sách</span>
+				<p>Kết nối tri thức. Nuôi dưỡng tương lai.</p>
+			</div>
+			<p>
+				Created by <strong>Ngô Đức Hải</strong><span
+					class="footer-separator"> · </span>24211TT2856
+			</p>
+			<span class="footer-year">© 2026 Thư Viện Sách</span>
+		</footer>
+	</div>
+	<script src="${pageContext.request.contextPath}/static/app.js"></script>
+</body>
+</html>
