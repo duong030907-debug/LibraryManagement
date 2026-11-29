@@ -115,77 +115,12 @@
 				<div class="admin-content-top">
 					<div>
 						<span class="eyebrow">LIBRARY CONTROL CENTER</span>
-						<h1>${empty editBook ? 'Thêm sách mới' : 'Chỉnh sửa sách'}</h1>
+						<h1>Tài Khoản Người Dùng</h1>
 						<p>${empty editBook ? 'Nhập thông tin để thêm đầu sách vào thư viện.' : 'Cập nhật thông tin đầu sách trong thư viện.'}</p>
 					</div>
 					<span class="pill blue"><i class="bi bi-shield-check"></i> ${account.role}</span>
 				</div>
-				<section class="admin-section">
-					<div class="admin-section-head">
-						<div><div class="eyebrow">THÔNG TIN SÁCH</div><h2>Thông tin đầu sách</h2></div>
-						<a class="button secondary" href="${pageContext.request.contextPath}/admin/books"><i class="bi bi-arrow-left"></i> Về danh mục</a>
-					</div>
-					<div class="admin-panel" style="max-width:900px">
-						<form action="${pageContext.request.contextPath}${empty editBook ? '/admin/books/create' : '/admin/books/'.concat(editBook.id).concat('/update')}" method="post" class="edit-form">
-							<div class="admin-form-grid">
-								<label class="wide">Tên sách *<input name="title" required value="${fn:escapeXml(editBook.title)}" placeholder="Tên sách" /></label>
-								<label>Tác giả *<input name="author" required value="${fn:escapeXml(editBook.author)}" placeholder="Tác giả" /></label>
-								<label>Thể loại<input name="category" value="${fn:escapeXml(editBook.category)}" placeholder="Thể loại" /></label>
-								<label>Nhà xuất bản<input name="publisher" value="${fn:escapeXml(editBook.publisher)}" /></label>
-								<label>Năm xuất bản<input type="number" name="publishYear" value="${editBook.publishYear}" /></label>
-								<label>Số lượng bản *<input type="number" name="totalCopies" min="1" required value="${empty editBook.totalCopies ? 1 : editBook.totalCopies}" /></label>
-								<label class="wide">Đường dẫn ảnh bìa<input type="url" name="imagePath" value="${fn:escapeXml(editBook.imagePath)}" placeholder="https://example.com/book-cover.jpg" /><small class="field-help">Để trống để dùng bìa mặc định.</small></label>
-								<label class="wide">Mô tả<textarea name="description" rows="4"><c:out value="${editBook.description}" /></textarea></label>
-							</div>
-							<div class="form-actions">
-								<a class="button secondary" href="${pageContext.request.contextPath}/admin/books">Hủy</a>
-								<button class="button primary" type="submit"><i class="bi bi-check-lg"></i> ${empty editBook ? 'Thêm sách' : 'Lưu thay đổi'}</button>
-							</div>
-						</form>
-						<c:if test="${not empty editBook}">
-							<hr style="border:0;border-top:1px solid var(--border);margin:24px 0" />
-							<h3>Ảnh bìa: <c:out value="${editBook.title}" /></h3>
-							<form action="${pageContext.request.contextPath}/books/${editBook.id}/cover" method="post" enctype="multipart/form-data" class="edit-form">
-								<label>Chọn ảnh bìa<input type="file" name="file" accept="image/*" required /></label>
-								<button class="button secondary" type="submit"><i class="bi bi-image"></i> Tải ảnh bìa lên</button>
-							</form>
-						</c:if>
-					</div>
-				</section>
-			</div>
-			</div>
-		</main>
-		<footer class="footer">
-			<div>
-				<span><i class="bi bi-book-half"></i> Thư Viện Sách</span>
-				<p>Kết nối tri thức. Nuôi dưỡng tương lai.</p>
-			</div>
-			<p>
-				Created by <strong>Ngô Đức Hải</strong><span
-					class="footer-separator"> · </span>24211TT2856
-			</p>
-			<span class="footer-year">© 2026 Thư Viện Sách</span>
-		</footer>
-	</div>
-	<script src="${pageContext.request.contextPath}/static/app.js"></script>
-</body>
-</html><section class="admin-section"><div class="admin-section-head"><div><div class="eyebrow">TÀI KHOẢN & PHÂN QUYỀN</div><h2>${empty editUser ? 'Tạo tài khoản' : 'Sửa tài khoản'}</h2></div><a class="button secondary" href="${pageContext.request.contextPath}/admin/users">Quay lại danh sách</a></div><c:if test="${account.admin}">
-						<div class="admin-panel" style="margin-bottom:16px">
-							<h3>${empty editUser ? 'Tạo tài khoản' : 'Sửa tài khoản'}</h3>
-							<form method="post" class="edit-form" action="${pageContext.request.contextPath}${empty editUser ? '/admin/users/create' : '/admin/users/'.concat(editUser.id).concat('/update')}">
-								<div class="admin-form-grid">
-									<label>Tên đăng nhập<input name="username" required minlength="3" maxlength="50" ${not empty editUser ? 'readonly' : ''} value="${fn:escapeXml(editUser.username)}" /></label>
-									<label>Họ tên<input name="fullName" required value="${fn:escapeXml(editUser.fullName)}" /></label>
-									<label>Email<input type="email" name="email" value="${fn:escapeXml(editUser.email)}" /></label>
-									<label>Mật khẩu<input type="password" name="password" ${empty editUser ? 'required minlength="6"' : 'minlength="6"'} placeholder="${empty editUser ? 'Ít nhất 6 ký tự' : 'Để trống nếu giữ nguyên'}" /></label>
-									<label>Vai trò<select name="role"><option value="STUDENT" ${empty editUser or editUser.role eq 'STUDENT' ? 'selected' : ''}>Thành viên</option><option value="LIBRARIAN" ${editUser.role eq 'LIBRARIAN' ? 'selected' : ''}>Thủ thư</option><option value="ADMIN" ${editUser.role eq 'ADMIN' ? 'selected' : ''}>Quản trị viên</option></select></label>
-								</div>
-								<div class="form-actions"><c:if test="${not empty editUser}"><a class="button secondary" href="${pageContext.request.contextPath}/admin/users">Hủy</a></c:if><button class="button primary" type="submit">${empty editUser ? 'Tạo tài khoản' : 'Lưu thay đổi'}</button></div>
-							</form>
-						</div>
-					</c:if>
-
-					</section>
+				<section class="admin-section"><div class="admin-section-head"><div><div class="eyebrow">TÀI KHOẢN & PHÂN QUYỀN</div><h2>${empty editUser ? 'Tạo tài khoản' : 'Sửa tài khoản'}</h2></div><a class="button secondary" href="${pageContext.request.contextPath}/admin/users">Quay lại danh sách</a></div><div class="admin-panel" style="max-width:900px"><form method="post" class="edit-form" action="${pageContext.request.contextPath}${empty editUser ? '/admin/users/create' : '/admin/users/'.concat(editUser.id).concat('/update')}"><div class="admin-form-grid"><label>Tên đăng nhập<input name="username" required minlength="3" maxlength="50" ${not empty editUser ? 'readonly' : ''} value="${fn:escapeXml(editUser.username)}" /></label><label>Họ tên<input name="fullName" required value="${fn:escapeXml(editUser.fullName)}" /></label><label>Email<input type="email" name="email" value="${fn:escapeXml(editUser.email)}" /></label><label>Mật khẩu<input type="password" name="password" ${empty editUser ? 'required minlength="6"' : 'minlength="6"'} placeholder="${empty editUser ? 'Ít nhất 6 ký tự' : 'Để trống nếu giữ nguyên'}" /></label><label>Vai trò<select name="role"><option value="STUDENT" ${empty editUser or editUser.role eq 'STUDENT' ? 'selected' : ''}>Thành viên</option><option value="LIBRARIAN" ${editUser.role eq 'LIBRARIAN' ? 'selected' : ''}>Thủ thư</option><option value="ADMIN" ${editUser.role eq 'ADMIN' ? 'selected' : ''}>Quản trị viên</option></select></label></div><div class="form-actions"><button class="button primary" type="submit">${empty editUser ? 'Tạo tài khoản' : 'Lưu thay đổi'}</button></div></form></div></section>
 			</div>
 			</div>
 		</main>
