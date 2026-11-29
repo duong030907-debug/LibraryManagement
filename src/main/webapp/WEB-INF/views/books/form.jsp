@@ -126,6 +126,12 @@
 							</label>
 						</div>
 
+						<label> Đường dẫn ảnh bìa <input type="url" name="imagePath"
+							value="${fn:escapeXml(book.imagePath)}"
+							placeholder="https://example.com/book-cover.jpg" />
+							<small class="field-help">Để trống để sử dụng bìa mặc định hiển thị tên sách và tác giả.</small>
+						</label>
+
 						<div class="form-row">
 							<label> Nhà xuất bản <input type="text" name="publisher"
 								value="${fn:escapeXml(book.publisher)}"
