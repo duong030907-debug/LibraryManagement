@@ -126,20 +126,20 @@ public class AdminController {
         if(current(s)==null||!current(s).isAdmin()) return "redirect:/admin";
         try { accounts.promote(id); ra.addFlashAttribute("success","Đã thăng cấp thành Thủ thư."); }
         catch(RuntimeException e) { ra.addFlashAttribute("error",e.getMessage()); }
-        return "redirect:/admin#users";
+        return "redirect:/admin/users";
     }
     @PostMapping("/users/{id}/demote")
     public String demote(@PathVariable Long id,HttpSession s,RedirectAttributes ra) {
         if(current(s)==null||!current(s).isAdmin()) return "redirect:/admin";
         try { accounts.demote(id); ra.addFlashAttribute("success","Đã hạ cấp thành Thành viên."); }
         catch(RuntimeException e) { ra.addFlashAttribute("error",e.getMessage()); }
-        return "redirect:/admin#users";
+        return "redirect:/admin/users";
     }
     @PostMapping("/users/{id}/delete")
     public String disable(@PathVariable Long id,HttpSession s,RedirectAttributes ra) {
         if(current(s)==null||!current(s).isAdmin()) return "redirect:/admin";
         try { accounts.delete(id); ra.addFlashAttribute("success","Đã vô hiệu hóa tài khoản."); }
         catch(RuntimeException e) { ra.addFlashAttribute("error",e.getMessage()); }
-        return "redirect:/admin#users";
+        return "redirect:/admin/users";
     }
 }
