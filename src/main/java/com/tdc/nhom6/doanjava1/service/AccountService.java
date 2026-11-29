@@ -91,6 +91,7 @@ public class AccountService {
 
 
 	public synchronized Account createByAdmin(String username, String password, String fullName, String email, String role) {
+		if (!Arrays.asList("STUDENT", "LIBRARIAN", "ADMIN").contains(role)) throw new IllegalArgumentException("Vai trò không hợp lệ");
 		Account a = register(username, password, fullName, email);
 		setRole(a, role);
 		return a;
