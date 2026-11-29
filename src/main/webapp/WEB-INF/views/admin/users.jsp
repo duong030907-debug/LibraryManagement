@@ -131,23 +131,7 @@
 						</div>
 						<span class="pill blue">${fn:length(users)} tài khoản</span>
 					</div>
-					<c:if test="${account.admin}">
-						<div class="admin-panel" style="margin-bottom:16px">
-							<h3>${empty editUser ? 'Tạo tài khoản' : 'Sửa tài khoản'}</h3>
-							<form method="post" class="edit-form" action="${pageContext.request.contextPath}${empty editUser ? '/admin/users/create' : '/admin/users/'.concat(editUser.id).concat('/update')}">
-								<div class="admin-form-grid">
-									<label>Tên đăng nhập<input name="username" required minlength="3" maxlength="50" ${not empty editUser ? 'readonly' : ''} value="${fn:escapeXml(editUser.username)}" /></label>
-									<label>Họ tên<input name="fullName" required value="${fn:escapeXml(editUser.fullName)}" /></label>
-									<label>Email<input type="email" name="email" value="${fn:escapeXml(editUser.email)}" /></label>
-									<label>Mật khẩu<input type="password" name="password" ${empty editUser ? 'required minlength="6"' : 'minlength="6"'} placeholder="${empty editUser ? 'Ít nhất 6 ký tự' : 'Để trống nếu giữ nguyên'}" /></label>
-									<label>Vai trò<select name="role"><option value="STUDENT" ${empty editUser or editUser.role eq 'STUDENT' ? 'selected' : ''}>Thành viên</option><option value="LIBRARIAN" ${editUser.role eq 'LIBRARIAN' ? 'selected' : ''}>Thủ thư</option><option value="ADMIN" ${editUser.role eq 'ADMIN' ? 'selected' : ''}>Quản trị viên</option></select></label>
-								</div>
-								<div class="form-actions"><c:if test="${not empty editUser}"><a class="button secondary" href="${pageContext.request.contextPath}/admin/users">Hủy</a></c:if><button class="button primary" type="submit">${empty editUser ? 'Tạo tài khoản' : 'Lưu thay đổi'}</button></div>
-							</form>
-						</div>
-					</c:if>
-
-					<div class="admin-panel admin-table-wrap">
+					<c:if test="${account.admin}"><div class="admin-actions" style="margin-bottom:16px"><a class="button primary" href="${pageContext.request.contextPath}/admin/users/new">Tạo tài khoản</a></div></c:if><div class="admin-panel admin-table-wrap">
 						<table>
 							<thead>
 								<tr>
@@ -172,7 +156,7 @@
 										<td><span class="pill ${u.active ? 'green' : 'gray'}">${u.active ? 'Hoạt động' : 'Đã khóa'}</span></td>
 										<td class="align-right"><div class="admin-actions">
 												<a class="text-button"
-													href="${pageContext.request.contextPath}/admin/users?editUser=${u.id}">Sửa</a><a class="text-button" href="${pageContext.request.contextPath}/admin/users/${u.id}/history">Lịch
+													href="${pageContext.request.contextPath}/admin/users/${u.id}/edit">Sửa</a><a class="text-button" href="${pageContext.request.contextPath}/admin/users/${u.id}/history">Lịch
 													sử</a>
 												<c:if test="${account.admin and u.role eq 'STUDENT'}">
 													<form method="post"
