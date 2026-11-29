@@ -1,4 +1,6 @@
-:root{font-family:'Be Vietnam Pro',sans-serif;color:#25334b;background:#f7f9fc;font-synthesis:none;font-size:14px;--primary:#2563eb;--border:#e7ebf2;--muted:#8690a2;--navy:#182d51}
+@import url("https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css");
+
+:root{color-scheme:light;font-family:'Be Vietnam Pro',sans-serif;color:#25334b;background:#f7f9fc;font-synthesis:none;font-size:14px;--primary:#2563eb;--border:#e7ebf2;--muted:#8690a2;--navy:#182d51}
     *{box-sizing:border-box}
     body{margin:0;font-family:'Be Vietnam Pro',sans-serif;color:#25334b;background:#f7f9fc}
     button,input,select,textarea{font:inherit}
