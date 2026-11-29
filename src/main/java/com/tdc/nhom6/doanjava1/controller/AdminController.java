@@ -174,7 +174,7 @@ public class AdminController {
 	@GetMapping("/documents/{id}/edit")
 	public String editDocumentPage(@PathVariable Long id, HttpSession s, Model m) {
 		if (!requireAdmin(s)) return "redirect:/login";
-		Document document = documents.findById(id);
+		DigitalDocument document = documents.findById(id);
 		if (document == null) return "redirect:/admin/documents";
 		loadAdminData(current(s), m);
 		m.addAttribute("editDocument", document);
