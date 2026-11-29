@@ -129,30 +129,8 @@
 							<p>Danh sách phiếu đang mở, quá hạn và toàn bộ lịch sử mượn
 								trả.</p>
 						</div>
-						<span class="pill ${overdueCount gt 0 ? 'red' : 'green'}">${overdueCount}
-							quá hạn</span>
+						<div class="admin-actions"><span class="pill ${overdueCount gt 0 ? 'red' : 'green'}">${overdueCount} quá hạn</span><a class="button primary" href="${pageContext.request.contextPath}/admin/borrowing/new">Tạo phiếu mượn</a></div>
 					</div>
-					<div class="admin-panel" style="margin-bottom:16px">
-						<h3>Tạo phiếu mượn thủ công</h3>
-						<form action="${pageContext.request.contextPath}/admin/borrowing/create" method="post" class="edit-form">
-							<div class="admin-form-grid">
-								<label>Người mượn<select name="accountId" required><c:forEach var="u" items="${users}"><c:if test="${u.active and not u.admin}"><option value="${u.id}"><c:out value="${u.fullName}" /> (@<c:out value="${u.username}" />)</option></c:if></c:forEach></select></label>
-								<label>Sách<select name="bookId" required><c:forEach var="b" items="${books}"><c:if test="${b.availableCopies gt 0}"><option value="${b.id}"><c:out value="${b.title}" /> — còn ${b.availableCopies}</option></c:if></c:forEach></select></label>
-								<label class="wide">Ghi chú<input name="notes" /></label>
-							</div><button class="button primary" type="submit">Tạo phiếu mượn</button>
-						</form>
-					</div>
-					<c:if test="${not empty editBorrow}">
-						<div class="admin-panel" style="margin-bottom:16px">
-							<h3>Sửa phiếu mượn #${editBorrow.id}</h3>
-							<form action="${pageContext.request.contextPath}/admin/borrowing/${editBorrow.id}/update" method="post" class="edit-form">
-								<label>Hạn trả<input type="date" name="dueDate" required value="${editBorrow.dueDate}" /></label>
-								<label>Ghi chú<input name="notes" value="${fn:escapeXml(editBorrow.notes)}" /></label>
-								<div class="form-actions"><a class="button secondary" href="${pageContext.request.contextPath}/admin/borrowing">Hủy</a><button class="button primary" type="submit">Lưu</button></div>
-							</form>
-						</div>
-					</c:if>
-
 					<div class="admin-panel admin-table-wrap">
 						<h3>Phiếu đang mượn / quá hạn</h3>
 						<table>
@@ -185,7 +163,7 @@
 												</c:otherwise>
 											</c:choose></td>
 										<td class="align-right"><form
-												action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete" method="post"><button class="icon-button danger" type="submit" title="Xóa phiếu"><i class="bi bi-trash"></i></button></form><a class="text-button" href="${pageContext.request.contextPath}/admin/borrowing?editBorrow=${r.id}">Sửa</a><form action="${pageContext.request.contextPath}/borrow/return/${r.id}"
+												action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete" method="post"><button class="icon-button danger" type="submit" title="Xóa phiếu"><i class="bi bi-trash"></i></button></form><a class="text-button" href="${pageContext.request.contextPath}/admin/borrowing/${r.id}/edit">Sửa</a><form action="${pageContext.request.contextPath}/borrow/return/${r.id}"
 												method="post"
 												onsubmit="return confirm('Xác nhận đã nhận lại sách?')">
 												<button class="button primary" type="submit">Xác
@@ -249,7 +227,7 @@
 												</c:choose>
 											</c:if>
 											<c:if test="${r.fineAmount le 0}">—</c:if></td>
-										<td><c:if test="${r.status eq 'ACTIVE'}">${''}<a class="text-button" href="${pageContext.request.contextPath}/admin/borrowing?editBorrow=${r.id}">Sửa</a></c:if><a class="text-button" href="${pageContext.request.contextPath}/borrow/detail/${r.id}">Xem</a><form style="display:inline" method="post" action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete"><button class="text-button danger" type="submit">Xóa</button></form>
+										<td><c:if test="${r.status eq 'ACTIVE'}">${''}<a class="text-button" href="${pageContext.request.contextPath}/admin/borrowing/${r.id}/edit">Sửa</a></c:if><a class="text-button" href="${pageContext.request.contextPath}/borrow/detail/${r.id}">Xem</a><form style="display:inline" method="post" action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete"><button class="text-button danger" type="submit">Xóa</button></form>
 										<c:if test="${r.fineAmount gt 0 and not r.finePaid}">
 												<form style="display: inline" method="post"
 													action="${pageContext.request.contextPath}/borrow/pay-fine/${r.id}">
