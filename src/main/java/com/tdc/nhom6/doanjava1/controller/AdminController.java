@@ -23,10 +23,7 @@ public class AdminController {
     private Account current(HttpSession s) { return (Account)s.getAttribute("currentUser"); }
     private boolean allowed(HttpSession s) { Account a=current(s); return a!=null && a.canManage(); }
 
-    @GetMapping({"", "/"})
-    public String dashboard(@RequestParam(required=false) Long editBook, HttpSession s, Model m) {
-        Account a=current(s);
-        if(a==null || !a.canManage()) return "redirect:/login";
+    private void loadAdminData(Account a, Model m) {
         List<Book> allBooks=books.findAll();
         int total=allBooks.stream().mapToInt(b -> b.getTotalCopies()==null?0:b.getTotalCopies()).sum();
         int available=allBooks.stream().mapToInt(b -> b.getAvailableCopies()==null?0:b.getAvailableCopies()).sum();
@@ -39,11 +36,9 @@ public class AdminController {
         monthly.put("totalReturns",borrows.countReturnedThisMonth());
         monthly.put("currentOverdue",borrows.findOverdue().size());
         Map<String,Object> revenue=new HashMap<>(); revenue.put("totalFinesCollected",borrows.finesCollected());
-
         m.addAttribute("account",a);
         m.addAttribute("users",accounts.findAll());
         m.addAttribute("books",allBooks);
-        m.addAttribute("editBook",editBook==null?null:books.findById(editBook));
         m.addAttribute("activeRecords",borrows.findActive());
         m.addAttribute("allRecords",borrows.findAll());
         m.addAttribute("overdueRecords",borrows.findOverdue());
@@ -51,27 +46,77 @@ public class AdminController {
         m.addAttribute("inventory",inventory); m.addAttribute("monthly",monthly);
         m.addAttribute("revenue",revenue); m.addAttribute("overdueCount",borrows.findOverdue().size());
         m.addAttribute("mostBorrowed",borrows.mostBorrowed(10));
+    }
+
+    private boolean requireAdmin(HttpSession s) {
+        return allowed(s);
+    }
+
+    @GetMapping({"", "/"})
+    public String dashboard(HttpSession s, Model m) {
+        if(!requireAdmin(s)) return "redirect:/login";
+        loadAdminData(current(s),m);
+        m.addAttribute("activeAdminPage","overview");
         return "admin/dashboard";
     }
 
-    // Backward-compatible routes now land on the unified administration page.
+    @GetMapping("/books")
+    public String booksPage(@RequestParam(required=false) Long editBook,HttpSession s,Model m) {
+        if(!requireAdmin(s)) return "redirect:/login";
+        loadAdminData(current(s),m);
+        m.addAttribute("editBook",editBook==null?null:books.findById(editBook));
+        m.addAttribute("activeAdminPage","books");
+        return "admin/books";
+    }
+
+    @GetMapping("/borrowing")
+    public String borrowingPage(HttpSession s,Model m) {
+        if(!requireAdmin(s)) return "redirect:/login";
+        loadAdminData(current(s),m);
+        m.addAttribute("activeAdminPage","borrowing");
+        return "admin/borrowing";
+    }
+
+    @GetMapping("/users")
+    public String usersPage(HttpSession s,Model m) {
+        if(!requireAdmin(s)) return "redirect:/login";
+        loadAdminData(current(s),m);
+        m.addAttribute("activeAdminPage","users");
+        return "admin/users";
+    }
+
+    @GetMapping("/documents")
+    public String documentsPage(HttpSession s,Model m) {
+        if(!requireAdmin(s)) return "redirect:/login";
+        loadAdminData(current(s),m);
+        m.addAttribute("activeAdminPage","documents");
+        return "admin/documents";
+    }
+
+    @GetMapping("/reports")
+    public String reportsPage(HttpSession s,Model m) {
+        if(!requireAdmin(s)) return "redirect:/login";
+        loadAdminData(current(s),m);
+        m.addAttribute("activeAdminPage","reports");
+        return "admin/reports";
+    }
 
     @PostMapping("/users/{id}/activate")
     public String activate(@PathVariable Long id,HttpSession s,RedirectAttributes ra) {
         if(current(s)==null||!current(s).isAdmin()) return "redirect:/admin";
         try { accounts.activate(id); ra.addFlashAttribute("success","Đã kích hoạt lại tài khoản."); }
         catch(RuntimeException e) { ra.addFlashAttribute("error",e.getMessage()); }
-        return "redirect:/admin#users";
+        return "redirect:/admin/users";
     }
 
-    @GetMapping("/stats") public String stats() { return "redirect:/admin#overview"; }
-    @GetMapping("/users") public String users() { return "redirect:/admin#users"; }
+    @GetMapping("/stats") public String stats() { return "redirect:/admin/reports"; }
+    
 
     @GetMapping("/users/{id}/history")
     public String userHistory(@PathVariable Long id,HttpSession s,Model m) {
         if(!allowed(s)) return "redirect:/login";
         Account target=accounts.findById(id);
-        if(target==null) return "redirect:/admin#users";
+        if(target==null) return "redirect:/admin/users";
         m.addAttribute("account",current(s)); m.addAttribute("targetUser",target);
         m.addAttribute("records",borrows.findByAccount(id));
         return "admin/user-history";
