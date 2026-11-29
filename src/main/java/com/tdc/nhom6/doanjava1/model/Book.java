@@ -2,7 +2,7 @@ package com.tdc.nhom6.doanjava1.model;
 
 public class Book {
 	private Long id;
-	private String title, author, category, publisher, description, coverType;
+	private String title, author, category, publisher, description, coverType, imagePath;
 	private Integer publishYear, totalCopies = 1, availableCopies = 1;
 	private byte[] coverImage;
 
@@ -25,6 +25,16 @@ public class Book {
 
 	public boolean isHasCover() {
 		return coverImage != null && coverImage.length > 0;
+	}
+
+	public boolean isHasImage() {
+		return (imagePath != null && !imagePath.isBlank()) || isHasCover();
+	}
+
+	public String getImagePath() { return imagePath; }
+
+	public void setImagePath(String imagePath) {
+		this.imagePath = imagePath == null ? "" : imagePath.trim();
 	}
 
 	public Long getId() {
