@@ -79,13 +79,32 @@ public class AdminController {
 	}
 
 	@GetMapping("/books")
-	public String booksPage(@RequestParam(required = false) Long editBook, HttpSession s, Model m) {
+	public String booksPage(HttpSession s, Model m) {
 		if (!requireAdmin(s))
 			return "redirect:/login";
 		loadAdminData(current(s), m);
-		m.addAttribute("editBook", editBook == null ? null : books.findById(editBook));
 		m.addAttribute("activeAdminPage", "books");
 		return "admin/books";
+	}
+
+	@GetMapping("/books/new")
+	public String newBookPage(HttpSession s, Model m) {
+		if (!requireAdmin(s)) return "redirect:/login";
+		loadAdminData(current(s), m);
+		m.addAttribute("editBook", null);
+		m.addAttribute("activeAdminPage", "books");
+		return "admin/book-form";
+	}
+
+	@GetMapping("/books/{id}/edit")
+	public String editBookPage(@PathVariable Long id, HttpSession s, Model m) {
+		if (!requireAdmin(s)) return "redirect:/login";
+		Book book = books.findById(id);
+		if (book == null) return "redirect:/admin/books";
+		loadAdminData(current(s), m);
+		m.addAttribute("editBook", book);
+		m.addAttribute("activeAdminPage", "books");
+		return "admin/book-form";
 	}
 
 	@GetMapping("/borrowing")
