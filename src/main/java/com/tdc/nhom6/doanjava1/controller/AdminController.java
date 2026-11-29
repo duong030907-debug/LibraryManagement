@@ -140,6 +140,30 @@ public class AdminController {
 		return "redirect:/admin/users";
 	}
 
+	@PostMapping("/books/create")
+	public String createBook(@ModelAttribute Book book, HttpSession s, RedirectAttributes ra) {
+		if (!allowed(s)) return "redirect:/login";
+		try { books.save(book); ra.addFlashAttribute("success", "Đã thêm sách."); }
+		catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
+		return "redirect:/admin/books";
+	}
+
+	@PostMapping("/books/{id}/update")
+	public String updateBook(@PathVariable Long id, @ModelAttribute Book book, HttpSession s, RedirectAttributes ra) {
+		if (!allowed(s)) return "redirect:/login";
+		try { books.update(id, book); ra.addFlashAttribute("success", "Đã cập nhật sách."); }
+		catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
+		return "redirect:/admin/books";
+	}
+
+	@PostMapping("/books/{id}/delete")
+	public String deleteBook(@PathVariable Long id, HttpSession s, RedirectAttributes ra) {
+		if (!allowed(s)) return "redirect:/login";
+		try { books.delete(id); ra.addFlashAttribute("success", "Đã xóa sách."); }
+		catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
+		return "redirect:/admin/books";
+	}
+
 	@PostMapping("/users/create")
 	public String createUser(@RequestParam String username, @RequestParam String password, @RequestParam String fullName,
 			@RequestParam(required = false) String email, @RequestParam(defaultValue = "STUDENT") String role,
