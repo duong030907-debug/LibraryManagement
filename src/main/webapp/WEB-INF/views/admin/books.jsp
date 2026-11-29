@@ -142,7 +142,7 @@
 										placeholder="Tên sách" /></label> <label>Tác giả *<input
 										name="author" required
 										value="${fn:escapeXml(editBook.author)}"
-										placeholder="Tác giả" /></label> <label>Thể loại<input
+										placeholder="Tác giả" /></label> <label class="wide">Đường dẫn ảnh bìa<input type="url" name="imagePath" value="${fn:escapeXml(editBook.imagePath)}" placeholder="https://example.com/book-cover.jpg" /><small class="field-help">Để trống để dùng bìa mặc định.</small></label> <label>Thể loại<input
 										name="category" value="${fn:escapeXml(editBook.category)}"
 										placeholder="Thể loại" /></label> <label>Nhà xuất bản<input
 										name="publisher"
