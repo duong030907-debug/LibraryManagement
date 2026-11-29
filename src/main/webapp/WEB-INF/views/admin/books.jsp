@@ -116,120 +116,46 @@
 					<div>
 						<span class="eyebrow">LIBRARY CONTROL CENTER</span>
 						<h1>Kho sách</h1>
-						<p>Quản lý và theo dõi hoạt động thư viện.</p>
+						<p>Quản lý danh mục sách trong thư viện.</p>
 					</div>
-					<span class="pill blue"><i class="bi bi-shield-check"></i>
-						${account.role}</span>
+					<div class="admin-actions">
+						<a class="button primary" href="${pageContext.request.contextPath}/admin/books/new"><i class="bi bi-plus-lg"></i> Thêm sách</a>
+						<span class="pill blue"><i class="bi bi-shield-check"></i> ${account.role}</span>
+					</div>
 				</div>
 				<section id="books" class="admin-section">
 					<div class="admin-section-head">
 						<div>
 							<div class="eyebrow">DANH MỤC SÁCH</div>
-							<h2>Quản lý kho sách</h2>
-							<p>Thêm, chỉnh sửa, thay ảnh bìa hoặc xóa đầu sách.</p>
+							<h2>Danh mục hiện có</h2>
+							<p>Toàn bộ đầu sách đang được quản lý trong hệ thống.</p>
 						</div>
 						<span class="pill blue">${fn:length(books)} đầu sách</span>
 					</div>
-					<div class="admin-two-col">
-						<div class="admin-panel">
-							<h3>${empty editBook ? 'Thêm sách mới' : 'Chỉnh sửa sách'}</h3>
-							<form
-								action="${pageContext.request.contextPath}${empty editBook ? '/admin/books/create' : '/admin/books/'.concat(editBook.id).concat('/update')}"
-								method="post" class="edit-form">
-								<div class="admin-form-grid">
-									<label class="wide">Tên sách *<input name="title"
-										required value="${fn:escapeXml(editBook.title)}"
-										placeholder="Tên sách" /></label> <label>Tác giả *<input
-										name="author" required
-										value="${fn:escapeXml(editBook.author)}"
-										placeholder="Tác giả" /></label> <label class="wide">Đường dẫn ảnh bìa<input type="url" name="imagePath" value="${fn:escapeXml(editBook.imagePath)}" placeholder="https://example.com/book-cover.jpg" /><small class="field-help">Để trống để dùng bìa mặc định.</small></label> <label>Thể loại<input
-										name="category" value="${fn:escapeXml(editBook.category)}"
-										placeholder="Thể loại" /></label> <label>Nhà xuất bản<input
-										name="publisher"
-										value="${fn:escapeXml(editBook.publisher)}" /></label> <label>Năm
-										xuất bản<input type="number" name="publishYear"
-										value="${editBook.publishYear}" />
-									</label> <label>Số lượng bản *<input type="number"
-										name="totalCopies" min="1" required
-										value="${empty editBook.totalCopies ? 1 : editBook.totalCopies}" /></label>
-									<label class="wide">Mô tả<textarea name="description"
-											rows="3"><c:out value="${editBook.description}" /></textarea></label>
-								</div>
-								<div class="form-actions">
-									<c:if test="${not empty editBook}">
-										<a class="button secondary"
-											href="${pageContext.request.contextPath}/admin/books">Hủy
-											sửa</a>
-									</c:if>
-									<button class="button primary" type="submit">
-										<i class="bi bi-check-lg"></i> ${empty editBook ? 'Thêm sách' : 'Lưu thay đổi'}
-									</button>
-								</div>
-							</form>
-							<c:if test="${not empty editBook}">
-								<hr
-									style="border: 0; border-top: 1px solid var(--border); margin: 20px 0" />
-								<h3>
-									Ảnh bìa:
-									<c:out value="${editBook.title}" />
-								</h3>
-								<form
-									action="${pageContext.request.contextPath}/books/${editBook.id}/cover"
-									method="post" enctype="multipart/form-data" class="edit-form">
-									<label>Chọn ảnh bìa<input type="file" name="file"
-										accept="image/*" required /></label>
-									<button class="button secondary" type="submit">
-										<i class="bi bi-image"></i> Tải ảnh bìa lên
-									</button>
-								</form>
-							</c:if>
-						</div>
-						<div class="admin-panel">
-							<h3>Danh mục hiện có</h3>
-							<div class="admin-table-wrap">
-								<table>
-									<thead>
+					<div class="admin-panel">
+						<div class="admin-table-wrap">
+							<table>
+								<thead><tr><th style="width:34%">Tên sách</th><th>Tác giả</th><th>Thể loại</th><th>Tồn kho</th><th class="align-right">Thao tác</th></tr></thead>
+								<tbody>
+									<c:forEach var="b" items="${books}">
 										<tr>
-											<th>Sách</th>
-											<th>Tồn</th>
-											<th></th>
-										</tr>
-									</thead>
-									<tbody>
-										<c:forEach var="b" items="${books}">
-											<tr>
-												<td><div class="admin-book-title">
-														<c:out value="${b.title}" />
-													</div>
-													<div class="admin-mini">
-														<c:out value="${b.author}" />
-													</div></td>
-												<td>${b.availableCopies}/${b.totalCopies}</td>
-												<td class="align-right"><div class="admin-actions">
-														<a class="text-button"
-															href="${pageContext.request.contextPath}/admin/books?editBook=${b.id}#books">Sửa</a>
-														<form
-															action="${pageContext.request.contextPath}/admin/books/${b.id}/delete"
-															method="post" onsubmit="return confirm('Xóa sách này?')">
-															<button class="icon-button danger" type="submit"
-																title="Xóa">
-																<i class="bi bi-trash"></i>
-															</button>
-														</form>
-													</div></td>
-											</tr>
-										</c:forEach>
-										<c:if test="${empty books}">
-											<tr>
-												<td colspan="3" class="admin-empty">Chưa có sách.</td>
-											</tr>
-										</c:if>
-									</tbody>
-								</table>
-							</div>
+										<td><div class="admin-book-title"><c:out value="${b.title}" /></div><div class="admin-mini">Mã sách #${b.id}</div></td>
+										<td><c:out value="${b.author}" /></td>
+										<td><c:out value="${empty b.category ? 'Chưa phân loại' : b.category}" /></td>
+										<td>${b.availableCopies}/${b.totalCopies}</td>
+										<td class="align-right"><div class="admin-actions">
+											<a class="text-button" href="${pageContext.request.contextPath}/admin/books/${b.id}/edit">Sửa</a>
+											<form action="${pageContext.request.contextPath}/admin/books/${b.id}/delete" method="post" onsubmit="return confirm('Xóa sách này?')"><button class="icon-button danger" type="submit" title="Xóa"><i class="bi bi-trash"></i></button></form>
+										</div></td>
+									</tr>
+									</c:forEach>
+									<c:if test="${empty books}"><tr><td colspan="5" class="admin-empty">Chưa có sách. Hãy thêm đầu sách đầu tiên.</td></tr></c:if>
+								</tbody>
+							</table>
 						</div>
 					</div>
 				</section>
+			</div>
 			</div>
 		</main>
 		<footer class="footer">
