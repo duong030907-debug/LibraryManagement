@@ -71,6 +71,21 @@ public class BorrowService {
 		returnBook(id);
 	}
 
+
+	public synchronized void updateDueDate(Long id, LocalDate dueDate, String notes) {
+		BorrowRecord r = require(id);
+		if (!"ACTIVE".equals(r.getStatus())) throw new IllegalStateException("Chỉ sửa được phiếu đang mượn");
+		if (dueDate == null || dueDate.isBefore(r.getBorrowDate())) throw new IllegalArgumentException("Hạn trả không hợp lệ");
+		r.setDueDate(dueDate);
+		r.setNotes(notes);
+	}
+
+	public synchronized void deleteRecord(Long id) {
+		BorrowRecord r = require(id);
+		if ("ACTIVE".equals(r.getStatus())) books.changeAvailableCopies(r.getBookId(), 1);
+		records.remove(r);
+	}
+
 	public synchronized void payFine(Long id) {
 		BorrowRecord r = require(id);
 		if (r.isFinePaid() || r.getFineAmount().signum() == 0)
