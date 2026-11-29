@@ -134,7 +134,7 @@
 					<i class="bi bi-search"></i> <input type="text" name="keyword"
 						aria-label="Tìm sách"
 						placeholder="Tìm theo tên sách hoặc tác giả..."
-						value="<c:out value='${keyword}'/>" />
+						value="${fn:escapeXml(keyword)}" />
 					<c:if test="${not empty keyword}">
 						<a href="${pageContext.request.contextPath}/books"
 							aria-label="Xóa tìm kiếm"
@@ -151,7 +151,7 @@
 					<i class="bi bi-funnel"></i> <input type="text" name="category"
 						aria-label="Lọc theo danh mục"
 						placeholder="Lọc theo thể loại (Enter)..."
-						value="<c:out value='${selectedCat}'/>" />
+						value="${fn:escapeXml(selectedCat)}" />
 				</form>
 
 				<div class="filter-divider"></div>
@@ -217,11 +217,11 @@
 							value="${borrowedIds != null and borrowedIds.contains(book.id)}" />
 
 						<article class="book-card" data-id="${book.id}"
-							data-title="<c:out value='${book.title}'/>"
-							data-author="<c:out value='${book.author}'/>"
+							data-title="${fn:escapeXml(book.title)}"
+							data-author="${fn:escapeXml(book.author)}"
 							data-category="<c:out value='${empty book.category ? \"Thư viện\" : book.category}'/>"
 							data-publisher="<c:out value='${empty book.publisher ? \"TỦ SÁCH TRI THỨC\" : book.publisher}'/>"
-							data-year="<c:out value='${book.publishYear}'/>"
+							data-year="${fn:escapeXml(book.publishYear)}"
 							data-description="<c:out value='${empty book.description ? \"Chưa có mô tả cho cuốn sách này.\" : book.description}'/>"
 							data-available="${book.availableCopies}"
 							data-total="${book.totalCopies}" data-hascover="${book.hasCover}"
@@ -229,12 +229,12 @@
 
 							<button type="button" class="cover-button"
 								onclick="openBookDetail(this.closest('.book-card'))"
-								aria-label="Xem <c:out value='${book.title}'/>">
+								aria-label="Xem ${fn:escapeXml(book.title)}">
 								<c:choose>
 									<c:when test="${book.hasCover}">
 										<img
 											src="${pageContext.request.contextPath}/books/${book.id}/cover"
-											class="book-cover-img" alt="<c:out value='${book.title}'/>" />
+											class="book-cover-img" alt="${fn:escapeXml(book.title)}" />
 									</c:when>
 									<c:otherwise>
 										<div class="book-cover ${coverStyle}">
