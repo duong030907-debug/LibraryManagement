@@ -2,13 +2,8 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<c:set var="pageTitle" value="Quản Lý Mượn và trả" scope="request"/>
+<c:set var="pageTitle" value="Quản Lý Mượn Trả" scope="request"/>
 <c:set var="activeAdminPage" value="borrowing" scope="request"/>
-<%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<c:set var="pageTitle" value="Trung Tâm Quản Trị" scope="request"/>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
