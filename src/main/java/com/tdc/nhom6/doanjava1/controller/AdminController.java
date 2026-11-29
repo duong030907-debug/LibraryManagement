@@ -89,10 +89,11 @@ public class AdminController {
 	}
 
 	@GetMapping("/borrowing")
-	public String borrowingPage(HttpSession s, Model m) {
+	public String borrowingPage(@RequestParam(required = false) Long editBorrow, HttpSession s, Model m) {
 		if (!requireAdmin(s))
 			return "redirect:/login";
 		loadAdminData(current(s), m);
+		m.addAttribute("editBorrow", editBorrow == null ? null : borrows.findById(editBorrow));
 		m.addAttribute("activeAdminPage", "borrowing");
 		return "admin/borrowing";
 	}
