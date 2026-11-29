@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <c:set var="pageTitle"
 	value="${empty book.id ? 'Thêm Sách Mới' : 'Cập Nhật Sách'}"
 	scope="request" />
@@ -108,16 +109,16 @@
 						value="${empty book.id ? pageContext.request.contextPath.concat('/books/add') : pageContext.request.contextPath.concat('/books/edit/').concat(book.id)}" />
 					<form action="${action}" method="post" class="edit-form">
 						<label> Tiêu đề <span>*</span> <input type="text"
-							name="title" required value="<c:out value='${book.title}'/>"
+							name="title" required value="${fn:escapeXml(book.title)}"
 							placeholder="Nhập tên sách" />
 						</label> <label> Tác giả <span>*</span> <input type="text"
-							name="author" required value="<c:out value='${book.author}'/>"
+							name="author" required value="${fn:escapeXml(book.author)}"
 							placeholder="Nhập tên tác giả" />
 						</label>
 
 						<div class="form-row">
 							<label> Thể loại / Danh mục <input type="text"
-								name="category" value="<c:out value='${book.category}'/>"
+								name="category" value="${fn:escapeXml(book.category)}"
 								placeholder="Văn học, Kỹ năng sống, CNTT..." />
 							</label> <label> Số lượng bản <span>*</span> <input type="number"
 								name="totalCopies" required min="1"
@@ -127,7 +128,7 @@
 
 						<div class="form-row">
 							<label> Nhà xuất bản <input type="text" name="publisher"
-								value="<c:out value='${book.publisher}'/>"
+								value="${fn:escapeXml(book.publisher)}"
 								placeholder="NXB Trẻ, NXB Tri Thức..." />
 							</label> <label> Năm xuất bản <input type="number"
 								name="publishYear" value="${book.publishYear}"
