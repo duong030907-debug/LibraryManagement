@@ -44,6 +44,30 @@ public class DocumentService {
 		return docs.get(id);
 	}
 
+
+	public synchronized DigitalDocument update(Long id, String title, String author, String description, String type,
+			MultipartFile replacement) throws java.io.IOException {
+		DigitalDocument d = docs.get(id);
+		if (d == null) throw new IllegalArgumentException("Không tìm thấy tài liệu");
+		if (title == null || title.isBlank()) throw new IllegalArgumentException("Tiêu đề không được để trống");
+		d.setTitle(title.trim());
+		d.setAuthor(author);
+		d.setDescription(description);
+		d.setDocumentType(type == null || type.isBlank() ? "OTHER" : type);
+		if (replacement != null && !replacement.isEmpty()) {
+			String name = replacement.getOriginalFilename() == null ? "document" : replacement.getOriginalFilename();
+			String low = name.toLowerCase();
+			if (!(low.endsWith(".pdf") || low.endsWith(".doc") || low.endsWith(".docx")))
+				throw new IllegalArgumentException("Chỉ hỗ trợ PDF, DOC, DOCX");
+			if (replacement.getSize() > 50L * 1024 * 1024) throw new IllegalArgumentException("File vượt quá 50MB");
+			d.setFileName(name);
+			d.setFileData(replacement.getBytes());
+			d.setContentType(replacement.getContentType());
+			d.setFileSize(replacement.getSize());
+		}
+		return d;
+	}
+
 	public synchronized void delete(Long id) {
 		docs.remove(id);
 	}
