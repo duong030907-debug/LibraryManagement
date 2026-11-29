@@ -138,15 +138,15 @@
 								method="post" class="edit-form">
 								<div class="admin-form-grid">
 									<label class="wide">Tên sách *<input name="title"
-										required value="<c:out value='${editBook.title}'/>"
+										required value="${fn:escapeXml(editBook.title)}"
 										placeholder="Tên sách" /></label> <label>Tác giả *<input
 										name="author" required
-										value="<c:out value='${editBook.author}'/>"
+										value="${fn:escapeXml(editBook.author)}"
 										placeholder="Tác giả" /></label> <label>Thể loại<input
-										name="category" value="<c:out value='${editBook.category}'/>"
+										name="category" value="${fn:escapeXml(editBook.category)}"
 										placeholder="Thể loại" /></label> <label>Nhà xuất bản<input
 										name="publisher"
-										value="<c:out value='${editBook.publisher}'/>" /></label> <label>Năm
+										value="${fn:escapeXml(editBook.publisher)}" /></label> <label>Năm
 										xuất bản<input type="number" name="publishYear"
 										value="${editBook.publishYear}" />
 									</label> <label>Số lượng bản *<input type="number"
