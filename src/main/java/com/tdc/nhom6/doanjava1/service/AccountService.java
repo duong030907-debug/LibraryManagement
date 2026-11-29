@@ -89,6 +89,36 @@ public class AccountService {
 		a.setActive(true);
 	}
 
+
+	public synchronized Account createByAdmin(String username, String password, String fullName, String email, String role) {
+		Account a = register(username, password, fullName, email);
+		setRole(a, role);
+		return a;
+	}
+
+	public synchronized Account updateByAdmin(Long id, String fullName, String email, String password, String role) {
+		Account a = require(id);
+		if (fullName == null || fullName.isBlank()) throw new IllegalArgumentException("Họ tên không được để trống");
+		if (email != null && !email.isBlank() && accounts.values().stream().anyMatch(x -> !x.getId().equals(id) && email.equalsIgnoreCase(x.getEmail())))
+			throw new IllegalArgumentException("Email đã được sử dụng");
+		if (password != null && !password.isBlank()) {
+			if (password.length() < 6) throw new IllegalArgumentException("Mật khẩu phải có ít nhất 6 ký tự");
+			a.setPasswordHash(encoder.encode(password));
+		}
+		a.setFullName(fullName.trim());
+		a.setEmail(email == null || email.isBlank() ? null : email.trim());
+		setRole(a, role);
+		return a;
+	}
+
+	private void setRole(Account a, String role) {
+		if (!Arrays.asList("STUDENT", "LIBRARIAN", "ADMIN").contains(role))
+			throw new IllegalArgumentException("Vai trò không hợp lệ");
+		if (a.isAdmin() && !"ADMIN".equals(role) && accounts.values().stream().filter(Account::isAdmin).count() <= 1)
+			throw new IllegalStateException("Không thể hạ cấp ADMIN cuối cùng");
+		a.setRole(role);
+	}
+
 	private Account require(Long id) {
 		Account a = findById(id);
 		if (a == null)
