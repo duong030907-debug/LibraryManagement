@@ -15,7 +15,7 @@
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet"
-	href="${pageContext.request.contextPath}/static/app.css?v=20261129-avatar-fix">
+	href="${pageContext.request.contextPath}/static/app.css?v=20261129-book-cover-url">
 </head>
 <body>
 	<div class="app">
@@ -441,7 +441,6 @@
     var description = card.getAttribute('data-description');
     var available = parseInt(card.getAttribute('data-available') || '0', 10);
     var total = parseInt(card.getAttribute('data-total') || '0', 10);
-    var hasCover = card.getAttribute('data-hascover') === 'true';
     var hasImage = card.getAttribute('data-hasimage') === 'true';
     var imagePath = card.getAttribute('data-imagepath') || '';
     var coverStyle = card.getAttribute('data-coverstyle') || 'forest';
@@ -458,7 +457,7 @@
 
     var coverContainer = document.getElementById('modalCoverContainer');
     coverContainer.innerHTML = '';
-    if (hasCover) {
+    if (hasImage) {
       var img = document.createElement('img');
       img.src = imagePath || (ctxPath + '/books/' + id + '/cover');
       img.className = 'book-cover-img';
