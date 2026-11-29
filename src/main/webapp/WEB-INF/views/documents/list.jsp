@@ -129,8 +129,8 @@
 						<c:set var="isPdf"
 							value="${doc.contentType eq 'application/pdf' or fn:endsWith(fn:toLowerCase(doc.fileName), '.pdf')}" />
 						<article class="document-card"
-							data-title="<c:out value='${fn:toLowerCase(doc.title)}'/> <c:out value='${fn:toLowerCase(doc.author)}'/>"
-							data-type="<c:out value='${doc.documentType}'/>">
+							data-title="${fn:escapeXml(fn:toLowerCase(doc.title))} ${fn:escapeXml(fn:toLowerCase(doc.author))}"
+							data-type="${fn:escapeXml(doc.documentType)}">
 							<div class="document-top">
 								<span class="file-icon ${isPdf ? 'pdf' : 'docx'}"> <i
 									class="bi ${isPdf ? 'bi-file-earmark-pdf' : 'bi-file-earmark-word'}"></i>
