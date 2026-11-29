@@ -108,33 +108,78 @@ public class AdminController {
 	}
 
 	@GetMapping("/borrowing")
-	public String borrowingPage(@RequestParam(required = false) Long editBorrow, HttpSession s, Model m) {
-		if (!requireAdmin(s))
-			return "redirect:/login";
+	public String borrowingPage(HttpSession s, Model m) {
+		if (!requireAdmin(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
-		m.addAttribute("editBorrow", editBorrow == null ? null : borrows.findById(editBorrow));
 		m.addAttribute("activeAdminPage", "borrowing");
 		return "admin/borrowing";
 	}
+	@GetMapping("/borrowing/new")
+	public String newBorrowPage(HttpSession s, Model m) {
+		if (!requireAdmin(s)) return "redirect:/login";
+		loadAdminData(current(s), m);
+		m.addAttribute("activeAdminPage", "borrowing");
+		return "admin/borrowing-form";
+	}
+	@GetMapping("/borrowing/{id}/edit")
+	public String editBorrowPage(@PathVariable Long id, HttpSession s, Model m) {
+		if (!requireAdmin(s)) return "redirect:/login";
+		BorrowRecord record = borrows.findById(id);
+		if (record == null) return "redirect:/admin/borrowing";
+		loadAdminData(current(s), m);
+		m.addAttribute("editBorrow", record);
+		m.addAttribute("activeAdminPage", "borrowing");
+		return "admin/borrowing-form";
+	}
 
 	@GetMapping("/users")
-	public String usersPage(@RequestParam(required = false) Long editUser, HttpSession s, Model m) {
-		if (!requireAdmin(s))
-			return "redirect:/login";
+	public String usersPage(HttpSession s, Model m) {
+		if (!requireAdmin(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
-		m.addAttribute("editUser", editUser == null ? null : accounts.findById(editUser));
 		m.addAttribute("activeAdminPage", "users");
 		return "admin/users";
 	}
+	@GetMapping("/users/new")
+	public String newUserPage(HttpSession s, Model m) {
+		if (current(s) == null || !current(s).isAdmin()) return "redirect:/login";
+		loadAdminData(current(s), m);
+		m.addAttribute("activeAdminPage", "users");
+		return "admin/user-form";
+	}
+	@GetMapping("/users/{id}/edit")
+	public String editUserPage(@PathVariable Long id, HttpSession s, Model m) {
+		if (current(s) == null || !current(s).isAdmin()) return "redirect:/login";
+		Account user = accounts.findById(id);
+		if (user == null) return "redirect:/admin/users";
+		loadAdminData(current(s), m);
+		m.addAttribute("editUser", user);
+		m.addAttribute("activeAdminPage", "users");
+		return "admin/user-form";
+	}
 
 	@GetMapping("/documents")
-	public String documentsPage(@RequestParam(required = false) Long editDocument, HttpSession s, Model m) {
-		if (!requireAdmin(s))
-			return "redirect:/login";
+	public String documentsPage(HttpSession s, Model m) {
+		if (!requireAdmin(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
-		m.addAttribute("editDocument", editDocument == null ? null : documents.findById(editDocument));
 		m.addAttribute("activeAdminPage", "documents");
 		return "admin/documents";
+	}
+	@GetMapping("/documents/new")
+	public String newDocumentPage(HttpSession s, Model m) {
+		if (!requireAdmin(s)) return "redirect:/login";
+		loadAdminData(current(s), m);
+		m.addAttribute("activeAdminPage", "documents");
+		return "admin/document-form";
+	}
+	@GetMapping("/documents/{id}/edit")
+	public String editDocumentPage(@PathVariable Long id, HttpSession s, Model m) {
+		if (!requireAdmin(s)) return "redirect:/login";
+		Document document = documents.findById(id);
+		if (document == null) return "redirect:/admin/documents";
+		loadAdminData(current(s), m);
+		m.addAttribute("editDocument", document);
+		m.addAttribute("activeAdminPage", "documents");
+		return "admin/document-form";
 	}
 
 	@GetMapping("/reports")
