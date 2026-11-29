@@ -219,10 +219,10 @@
 						<article class="book-card" data-id="${book.id}"
 							data-title="${fn:escapeXml(book.title)}"
 							data-author="${fn:escapeXml(book.author)}"
-							data-category="<c:out value='${empty book.category ? \"Thư viện\" : book.category}'/>"
-							data-publisher="<c:out value='${empty book.publisher ? \"TỦ SÁCH TRI THỨC\" : book.publisher}'/>"
+							data-category="${fn:escapeXml(empty book.category ? 'Thư viện' : book.category)}"
+							data-publisher="${fn:escapeXml(empty book.publisher ? 'TỦ SÁCH TRI THỨC' : book.publisher)}"
 							data-year="${fn:escapeXml(book.publishYear)}"
-							data-description="<c:out value='${empty book.description ? \"Chưa có mô tả cho cuốn sách này.\" : book.description}'/>"
+							data-description="${fn:escapeXml(empty book.description ? 'Chưa có mô tả cho cuốn sách này.' : book.description)}"
 							data-available="${book.availableCopies}"
 							data-total="${book.totalCopies}" data-hascover="${book.hasCover}"
 							data-coverstyle="${coverStyle}" data-borrowed="${isBorrowed}">
