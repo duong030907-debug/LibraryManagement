@@ -134,7 +134,7 @@
 						<div class="admin-panel">
 							<h3>${empty editBook ? 'Thêm sách mới' : 'Chỉnh sửa sách'}</h3>
 							<form
-								action="${pageContext.request.contextPath}${empty editBook ? '/books/add' : '/books/edit/'.concat(editBook.id)}"
+								action="${pageContext.request.contextPath}${empty editBook ? '/admin/books/create' : '/admin/books/'.concat(editBook.id).concat('/update')}"
 								method="post" class="edit-form">
 								<div class="admin-form-grid">
 									<label class="wide">Tên sách *<input name="title"
@@ -209,7 +209,7 @@
 														<a class="text-button"
 															href="${pageContext.request.contextPath}/admin/books?editBook=${b.id}#books">Sửa</a>
 														<form
-															action="${pageContext.request.contextPath}/books/delete/${b.id}"
+															action="${pageContext.request.contextPath}/admin/books/${b.id}/delete"
 															method="post" onsubmit="return confirm('Xóa sách này?')">
 															<button class="icon-button danger" type="submit"
 																title="Xóa">
