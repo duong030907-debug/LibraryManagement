@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.*;
+import java.time.LocalDate;
 
 @Controller
 @RequestMapping("/admin")
@@ -97,19 +98,21 @@ public class AdminController {
 	}
 
 	@GetMapping("/users")
-	public String usersPage(HttpSession s, Model m) {
+	public String usersPage(@RequestParam(required = false) Long editUser, HttpSession s, Model m) {
 		if (!requireAdmin(s))
 			return "redirect:/login";
 		loadAdminData(current(s), m);
+		m.addAttribute("editUser", editUser == null ? null : accounts.findById(editUser));
 		m.addAttribute("activeAdminPage", "users");
 		return "admin/users";
 	}
 
 	@GetMapping("/documents")
-	public String documentsPage(HttpSession s, Model m) {
+	public String documentsPage(@RequestParam(required = false) Long editDocument, HttpSession s, Model m) {
 		if (!requireAdmin(s))
 			return "redirect:/login";
 		loadAdminData(current(s), m);
+		m.addAttribute("editDocument", editDocument == null ? null : documents.findById(editDocument));
 		m.addAttribute("activeAdminPage", "documents");
 		return "admin/documents";
 	}
@@ -134,6 +137,64 @@ public class AdminController {
 			ra.addFlashAttribute("error", e.getMessage());
 		}
 		return "redirect:/admin/users";
+	}
+
+	@PostMapping("/users/create")
+	public String createUser(@RequestParam String username, @RequestParam String password, @RequestParam String fullName,
+			@RequestParam(required = false) String email, @RequestParam(defaultValue = "STUDENT") String role,
+			HttpSession s, RedirectAttributes ra) {
+		if (current(s) == null || !current(s).isAdmin()) return "redirect:/admin/users";
+		try { accounts.createByAdmin(username, password, fullName, email, role); ra.addFlashAttribute("success", "Đã tạo tài khoản."); }
+		catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
+		return "redirect:/admin/users";
+	}
+
+	@PostMapping("/users/{id}/update")
+	public String updateUser(@PathVariable Long id, @RequestParam String fullName, @RequestParam(required = false) String email,
+			@RequestParam(required = false) String password, @RequestParam String role, HttpSession s, RedirectAttributes ra) {
+		if (current(s) == null || !current(s).isAdmin()) return "redirect:/admin/users";
+		try {
+			Account updated = accounts.updateByAdmin(id, fullName, email, password, role);
+			if (current(s).getId().equals(id)) s.setAttribute("currentUser", updated);
+			ra.addFlashAttribute("success", "Đã cập nhật tài khoản.");
+		} catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
+		return "redirect:/admin/users";
+	}
+
+	@PostMapping("/documents/{id}/update")
+	public String updateDocument(@PathVariable Long id, @RequestParam String title, @RequestParam(required = false) String author,
+			@RequestParam(required = false) String description, @RequestParam(required = false) String documentType,
+			@RequestParam(required = false) org.springframework.web.multipart.MultipartFile file, HttpSession s, RedirectAttributes ra) {
+		if (!allowed(s)) return "redirect:/login";
+		try { documents.update(id, title, author, description, documentType, file); ra.addFlashAttribute("success", "Đã cập nhật tài liệu."); }
+		catch (Exception e) { ra.addFlashAttribute("error", e.getMessage()); }
+		return "redirect:/admin/documents";
+	}
+
+	@PostMapping("/borrowing/create")
+	public String createBorrow(@RequestParam Long accountId, @RequestParam Long bookId, @RequestParam(required = false) String notes,
+			HttpSession s, RedirectAttributes ra) {
+		if (!allowed(s)) return "redirect:/login";
+		try { borrows.requestBorrow(accountId, bookId, notes); ra.addFlashAttribute("success", "Đã tạo phiếu mượn."); }
+		catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
+		return "redirect:/admin/borrowing";
+	}
+
+	@PostMapping("/borrowing/{id}/update")
+	public String updateBorrow(@PathVariable Long id, @RequestParam String dueDate, @RequestParam(required = false) String notes,
+			HttpSession s, RedirectAttributes ra) {
+		if (!allowed(s)) return "redirect:/login";
+		try { borrows.updateDueDate(id, LocalDate.parse(dueDate), notes); ra.addFlashAttribute("success", "Đã cập nhật phiếu mượn."); }
+		catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
+		return "redirect:/admin/borrowing";
+	}
+
+	@PostMapping("/borrowing/{id}/delete")
+	public String deleteBorrow(@PathVariable Long id, HttpSession s, RedirectAttributes ra) {
+		if (!allowed(s)) return "redirect:/login";
+		try { borrows.deleteRecord(id); ra.addFlashAttribute("success", "Đã xóa phiếu mượn."); }
+		catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
+		return "redirect:/admin/borrowing";
 	}
 
 	@GetMapping("/stats")
