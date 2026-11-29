@@ -18,6 +18,10 @@ public class AccountService {
 				"ADMIN");
 		a.setEmail("admin@library.local");
 		accounts.put(a.getId(), a);
+		Account b = new Account(ids.incrementAndGet(), "user", encoder.encode("user123"), "User",
+				"USER");
+		a.setEmail("admin@library.local");
+		accounts.put(b.getId(), b);
 	}
 
 	public synchronized Account register(String u, String p, String n) {
