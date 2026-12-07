@@ -11,6 +11,29 @@ public class DocumentService {
 	private final Map<Long, DigitalDocument> docs = new LinkedHashMap<>();
 	private final AtomicLong ids = new AtomicLong();
 
+	public DocumentService() {
+		seedDocument("Hướng dẫn sử dụng thư viện", "Phòng Thư viện", "Quy định mượn, trả và sử dụng tài liệu.", "GUIDE");
+		seedDocument("Nội quy phòng đọc", "Ban quản lý thư viện", "Các quy định dành cho bạn đọc tại phòng đọc.", "POLICY");
+		seedDocument("Đề cương Java cơ bản", "Bộ môn Công nghệ thông tin", "Tài liệu tham khảo về Java, OOP và collections.", "STUDY");
+		seedDocument("Hướng dẫn cấu trúc dữ liệu", "Khoa Công nghệ thông tin", "Tổng quan danh sách, ngăn xếp, hàng đợi và cây.", "STUDY");
+	}
+
+	private void seedDocument(String title, String author, String description, String type) {
+		DigitalDocument document = new DigitalDocument();
+		document.setId(ids.incrementAndGet());
+		document.setTitle(title);
+		document.setAuthor(author);
+		document.setDescription(description);
+		document.setDocumentType(type);
+		document.setFileName("demo-" + document.getId() + ".pdf");
+		byte[] data = ("%PDF-1.1\\n% Demo document: " + title + "\\n%%EOF").getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+		document.setFileData(data);
+		document.setContentType("application/pdf");
+		document.setFileSize((long) data.length);
+		document.setDownloadCount(0L);
+		docs.put(document.getId(), document);
+	}
+
 	public synchronized DigitalDocument upload(MultipartFile f, String title, String author, String description,
 			String type, Long uploader) throws java.io.IOException {
 		if (f == null || f.isEmpty())
