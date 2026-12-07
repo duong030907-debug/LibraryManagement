@@ -26,12 +26,36 @@ public class DocumentService {
 		document.setDescription(description);
 		document.setDocumentType(type);
 		document.setFileName("demo-" + document.getId() + ".pdf");
-		byte[] data = ("%PDF-1.1\\n% Demo document: " + title + "\\n%%EOF").getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+		byte[] data = createDemoPdf(title, description);
 		document.setFileData(data);
 		document.setContentType("application/pdf");
 		document.setFileSize((long) data.length);
 		document.setDownloadCount(0L);
 		docs.put(document.getId(), document);
+	}
+
+	private byte[] createDemoPdf(String title, String description) {
+		String safeTitle = title.replace("\\\\", "\\\\\\\\").replace("(", "\\\\(").replace(")", "\\\\)");
+		String safeDescription = description.replace("\\\\", "\\\\\\\\").replace("(", "\\\\(").replace(")", "\\\\)");
+		String stream = "BT /F1 16 Tf 50 780 Td (" + safeTitle + ") Tj /F1 11 Tf 0 -28 Td (" + safeDescription + ") Tj ET";
+		String[] objects = {
+			"<< /Type /Catalog /Pages 2 0 R >>",
+			"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+			"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+			"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+			"<< /Length " + stream.length() + " >>\nstream\n" + stream + "\nendstream"
+		};
+		StringBuilder pdf = new StringBuilder("%PDF-1.4\n");
+		List<Integer> offsets = new ArrayList<>();
+		for (int i = 0; i < objects.length; i++) {
+			offsets.add(pdf.length());
+			pdf.append(i + 1).append(" 0 obj\n").append(objects[i]).append("\nendobj\n");
+		}
+		int xref = pdf.length();
+		pdf.append("xref\n0 ").append(objects.length + 1).append("\n0000000000 65535 f \n");
+		for (Integer offset : offsets) pdf.append(String.format(Locale.ROOT, "%010d 00000 n \n", offset));
+		pdf.append("trailer\n<< /Size ").append(objects.length + 1).append(" /Root 1 0 R >>\nstartxref\n").append(xref).append("\n%%EOF");
+		return pdf.toString().getBytes(java.nio.charset.StandardCharsets.US_ASCII);
 	}
 
 	public synchronized DigitalDocument upload(MultipartFile f, String title, String author, String description,
