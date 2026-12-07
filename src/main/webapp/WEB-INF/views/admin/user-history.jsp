@@ -2,6 +2,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+<c:set var="activeAdminPage" value="users" scope="request" />
 <c:set var="pageTitle" value="Lịch Sử Mượn — ${targetUser.fullName}"
 	scope="request" />
 <!DOCTYPE html>
@@ -79,32 +80,15 @@
 
 		<main class="admin-shell">
 			<aside class="admin-sidebar">
-				<div class="admin-sidebar-label">WORKSPACE</div>
-				<a class="admin-side-link"
-					href="${pageContext.request.contextPath}/admin"><i
-					class="bi bi-grid-1x2"></i><span>Tổng quan</span></a>
-				<div class="admin-sidebar-label">QUẢN LÝ THƯ VIỆN</div>
-				<a class="admin-side-link"
-					href="${pageContext.request.contextPath}/admin/books"><i
-					class="bi bi-book"></i><span>Kho sách</span></a><a
-					class="admin-side-link"
-					href="${pageContext.request.contextPath}/admin/borrowing"><i
-					class="bi bi-arrow-left-right"></i><span>Mượn và trả</span></a><a
-					class="admin-side-link active"
-					href="${pageContext.request.contextPath}/admin/users"><i
-					class="bi bi-people"></i><span>Người dùng</span></a><a
-					class="admin-side-link"
-					href="${pageContext.request.contextPath}/admin/documents"><i
-					class="bi bi-file-earmark-text"></i><span>Tài liệu số</span></a>
-				<div class="admin-sidebar-label">PHÂN TÍCH</div>
-				<a class="admin-side-link"
-					href="${pageContext.request.contextPath}/admin/reports"><i
-					class="bi bi-graph-up-arrow"></i><span>Báo cáo</span></a>
-				<div class="admin-sidebar-bottom">
-					<a href="${pageContext.request.contextPath}/books"><i
-						class="bi bi-arrow-left"></i> Về trang thư viện</a>
-				</div>
-			</aside>
+  <div class="admin-sidebar-label">WORKSPACE</div>
+  <a class="admin-side-link ${activeAdminPage eq 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/reports"><i class="bi bi-graph-up-arrow"></i><span>Thống kê &amp; Báo cáo</span></a>
+  <div class="admin-sidebar-label">QUẢN LÝ THƯ VIỆN</div>
+  <a class="admin-side-link ${activeAdminPage eq 'books' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/books"><i class="bi bi-book"></i><span>Kho sách</span></a>
+  <a class="admin-side-link ${activeAdminPage eq 'borrowing' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/borrowing"><i class="bi bi-arrow-left-right"></i><span>Mượn và trả</span><c:if test="${overdueCount gt 0}"><span class="admin-side-count">${overdueCount}</span></c:if></a>
+  <a class="admin-side-link ${activeAdminPage eq 'users' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/users"><i class="bi bi-people"></i><span>Người dùng</span></a>
+  <a class="admin-side-link ${activeAdminPage eq 'documents' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/documents"><i class="bi bi-file-earmark-text"></i><span>Tài liệu số</span></a>
+  <div class="admin-sidebar-bottom"><a href="${pageContext.request.contextPath}/books"><i class="bi bi-arrow-left"></i> Về trang thư viện</a></div>
+</aside>
 			<div class="admin-content">
 				<div class="breadcrumb">
 					<i class="bi bi-house-door"></i> <span>/</span> <a
