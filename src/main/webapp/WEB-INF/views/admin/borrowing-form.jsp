@@ -23,67 +23,7 @@
 	<div class="app">
 		<header class="header">
 			<div class="nav-container">
-				<a class="brand" href="${pageContext.request.contextPath}/books"><span
-					class="brand-icon"><i class="bi bi-book-half"></i></span><span>Thư
-						Viện<span class="brand-light"> Sách</span>
-				</span></a>
-				<button class="mobile-toggle" type="button"
-					aria-label="Mở điều hướng" onclick="toggleMobileNav()">
-					<i class="bi bi-list"></i>
-				</button>
-				<nav class="main-nav" id="mainNav">
-					<a href="${pageContext.request.contextPath}/books" class="nav-link"><i
-						class="bi bi-journals"></i>Sách</a><a
-						href="${pageContext.request.contextPath}/documents"
-						class="nav-link"><i class="bi bi-file-earmark-text"></i>Tài
-						liệu số</a>
-					<c:if test="${sessionScope.currentUser != null}">
-						<a href="${pageContext.request.contextPath}/borrow/active"
-							class="nav-link"><i class="bi bi-bookmark-check"></i>Đang
-							mượn</a>
-						<a href="${pageContext.request.contextPath}/borrow/history"
-							class="nav-link"><i class="bi bi-clock-history"></i>Lịch sử</a>
-						<c:if test="${sessionScope.currentUser.canManage()}">
-							<a href="${pageContext.request.contextPath}/admin"
-								class="nav-link"><i class="bi bi-grid"></i>Trung tâm quản
-								trị</a>
-						</c:if>
-					</c:if>
-				</nav>
-				<div class="account dropdown">
-					<c:choose>
-						<c:when test="${sessionScope.currentUser != null}">
-							<button type="button" class="account-button"
-								onclick="toggleDropdown('accountDropdown', event)">
-								<span class="avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></span><span
-									class="account-info"><strong>${sessionScope.currentUser.fullName}</strong><small>${sessionScope.currentUser.role}</small></span><i
-									class="bi bi-chevron-down"></i>
-							</button>
-							<div class="dropdown-menu right" id="accountDropdown">
-								<a href="${pageContext.request.contextPath}/profile"><i
-									class="bi bi-person"></i>Tài khoản</a><a
-									href="${pageContext.request.contextPath}/logout"><i
-									class="bi bi-box-arrow-right"></i>Đăng xuất</a>
-							</div>
-						</c:when>
-						<c:otherwise>
-							<a href="${pageContext.request.contextPath}/login"
-								class="button light">Đăng nhập</a>
-							<a href="${pageContext.request.contextPath}/register"
-								class="button primary">Đăng ký</a>
-						</c:otherwise>
-					</c:choose>
-				</div>
-			</div>
-		</header>
-
-		<main class="admin-shell">
-			<aside class="admin-sidebar">
-				<div class="admin-sidebar-label">WORKSPACE</div>
-				<a
-					class="admin-side-link ${activeAdminPage eq 'overview' ? 'active' : ''}"
-					href="${pageContext.request.contextPath}/admin"><i
-					class="bi bi-grid-1x2"></i><span>Tổng quan</span></a>
+				<a class="admin-side-link ${activeAdminPage eq 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/reports"><i class="bi bi-graph-up-arrow"></i><span>Thống kê &amp; Báo cáo</span></a>
 				<div class="admin-sidebar-label">QUẢN LÝ THƯ VIỆN</div>
 				<a
 					class="admin-side-link ${activeAdminPage eq 'books' ? 'active' : ''}"
