@@ -18,10 +18,20 @@ public class AccountService {
 				"ADMIN");
 		a.setEmail("admin@library.local");
 		accounts.put(a.getId(), a);
-		Account b = new Account(ids.incrementAndGet(), "user", encoder.encode("user123"), "User",
-				"USER");
-		a.setEmail("admin@library.local");
+		Account b = new Account(ids.incrementAndGet(), "user", encoder.encode("user123"), "Nguyễn Văn An", "STUDENT");
+		b.setEmail("user@library.local");
 		accounts.put(b.getId(), b);
+		seedAccount("librarian", "librarian123", "Trần Thị Bình", "librarian@library.local", "LIBRARIAN");
+		seedAccount("student01", "student123", "Lê Minh Anh", "minhanh@library.local", "STUDENT");
+		seedAccount("student02", "student123", "Phạm Quốc Bảo", "quocbao@library.local", "STUDENT");
+		seedAccount("student03", "student123", "Võ Thu Hà", "thuha@library.local", "STUDENT");
+		seedAccount("student04", "student123", "Đặng Hoàng Long", "hoanglong@library.local", "STUDENT");
+	}
+
+	private void seedAccount(String username, String password, String fullName, String email, String role) {
+		Account account = new Account(ids.incrementAndGet(), username, encoder.encode(password), fullName, role);
+		account.setEmail(email);
+		accounts.put(account.getId(), account);
 	}
 
 	public synchronized Account register(String u, String p, String n) {
