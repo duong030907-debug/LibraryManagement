@@ -38,11 +38,7 @@
 					class="admin-side-link ${activeAdminPage eq 'documents' ? 'active' : ''}"
 					href="${pageContext.request.contextPath}/admin/documents"><i
 					class="bi bi-file-earmark-text"></i><span>Tài liệu số</span></a>
-				<div class="admin-sidebar-label">PHÂN TÍCH</div>
-				<a
-					class="admin-side-link ${activeAdminPage eq 'reports' ? 'active' : ''}"
-					href="${pageContext.request.contextPath}/admin/reports"><i
-					class="bi bi-graph-up-arrow"></i><span>Báo cáo</span></a>
+				
 				<div class="admin-sidebar-bottom">
 					<a href="${pageContext.request.contextPath}/books"><i
 						class="bi bi-arrow-left"></i> Về trang thư viện</a>
