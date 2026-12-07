@@ -22,42 +22,52 @@
 <body>
 	<div class="app">
 		<header class="header">
-			<div class="nav-container">
-				<a class="admin-side-link ${activeAdminPage eq 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/reports"><i class="bi bi-graph-up-arrow"></i><span>Thống kê &amp; Báo cáo</span></a>
-				<div class="admin-sidebar-label">QUẢN LÝ THƯ VIỆN</div>
-				<a
-					class="admin-side-link ${activeAdminPage eq 'books' ? 'active' : ''}"
-					href="${pageContext.request.contextPath}/admin/documents"><i
-					class="bi bi-book"></i><span>Kho sách</span></a> <a
-					class="admin-side-link ${activeAdminPage eq 'borrowing' ? 'active' : ''}"
-					href="${pageContext.request.contextPath}/admin/borrowing"><i
-					class="bi bi-arrow-left-right"></i><span>Mượn và trả</span>
-				<c:if test="${overdueCount gt 0}">
-						<span class="admin-side-count">${overdueCount}</span>
-					</c:if></a> <a
-					class="admin-side-link ${activeAdminPage eq 'users' ? 'active' : ''}"
-					href="${pageContext.request.contextPath}/admin/users"><i
-					class="bi bi-people"></i><span>Người dùng</span></a> <a
-					class="admin-side-link ${activeAdminPage eq 'documents' ? 'active' : ''}"
-					href="${pageContext.request.contextPath}/admin/documents"><i
-					class="bi bi-file-earmark-text"></i><span>Tài liệu số</span></a>
-				
-				<div class="admin-sidebar-bottom">
-					<a href="${pageContext.request.contextPath}/books"><i
-						class="bi bi-arrow-left"></i> Về trang thư viện</a>
-				</div>
-			</aside>
-			<div class="admin-content">
+  <div class="nav-container">
+    <a class="brand" href="${pageContext.request.contextPath}/books">
+      <span class="brand-icon"><i class="bi bi-book-half"></i></span>
+      <span>Thư Viện<span class="brand-light"> Sách</span></span>
+    </a>
+    <button class="mobile-toggle" type="button" aria-label="Mở điều hướng" onclick="toggleMobileNav()"><i class="bi bi-list"></i></button>
+    <nav class="main-nav" id="mainNav">
+      <a href="${pageContext.request.contextPath}/books" class="nav-link"><i class="bi bi-journals"></i>Sách</a>
+      <a href="${pageContext.request.contextPath}/documents" class="nav-link"><i class="bi bi-file-earmark-text"></i>Tài liệu số</a>
+      <a href="${pageContext.request.contextPath}/borrow/active" class="nav-link"><i class="bi bi-bookmark-check"></i>Đang mượn</a>
+      <a href="${pageContext.request.contextPath}/borrow/history" class="nav-link"><i class="bi bi-clock-history"></i>Lịch sử</a>
+    </nav>
+    <div class="account dropdown">
+      <button type="button" class="account-button" onclick="toggleDropdown('accountDropdown', event)">
+        <span class="avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
+        <span class="account-info"><strong>${sessionScope.currentUser.fullName}</strong><small>${sessionScope.currentUser.role}</small></span>
+        <i class="bi bi-chevron-down"></i>
+      </button>
+      <div class="dropdown-menu right" id="accountDropdown">
+        <a href="${pageContext.request.contextPath}/profile"><i class="bi bi-person"></i>Tài khoản</a>
+        <a href="${pageContext.request.contextPath}/logout"><i class="bi bi-box-arrow-right"></i>Đăng xuất</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="admin-shell">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-label">WORKSPACE</div>
+    <a class="admin-side-link ${activeAdminPage eq 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/reports"><i class="bi bi-graph-up-arrow"></i><span>Thống kê &amp; Báo cáo</span></a>
+    <div class="admin-sidebar-label">QUẢN LÝ THƯ VIỆN</div>
+    <a class="admin-side-link ${activeAdminPage eq 'books' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/books"><i class="bi bi-book"></i><span>Kho sách</span></a>
+    <a class="admin-side-link ${activeAdminPage eq 'borrowing' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/borrowing"><i class="bi bi-arrow-left-right"></i><span>Mượn và trả</span><c:if test="${overdueCount gt 0}"><span class="admin-side-count">${overdueCount}</span></c:if></a>
+    <a class="admin-side-link ${activeAdminPage eq 'users' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/users"><i class="bi bi-people"></i><span>Người dùng</span></a>
+    <a class="admin-side-link ${activeAdminPage eq 'documents' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/documents"><i class="bi bi-file-earmark-text"></i><span>Tài liệu số</span></a>
+    <div class="admin-sidebar-bottom"><a href="${pageContext.request.contextPath}/books"><i class="bi bi-arrow-left"></i> Về trang thư viện</a></div>
+  </aside>
+  <div class="admin-content">
 				<div class="admin-content-top">
 					<div>
 						<span class="eyebrow">LIBRARY CONTROL CENTER</span>
 						<h1>Tài Liệu Số</h1>
-						<p>${empty editBook ? 'Nhập thông tin để thêm đầu sách vào thư viện.' : 'Cập nhật thông tin đầu sách trong thư viện.'}</p>
+						<p>${empty editDocument ? 'Tải tài liệu mới lên thư viện.' : 'Cập nhật thông tin tài liệu.'}</p>
 					</div>
 					<span class="pill blue"><i class="bi bi-shield-check"></i> ${account.role}</span>
 				</div>
 				<section class="admin-section"><div class="admin-section-head"><div><div class="eyebrow">TÀI NGUYÊN SỐ</div><h2>${empty editDocument ? 'Upload tài liệu mới' : 'Sửa tài liệu'}</h2></div><a class="button secondary" href="${pageContext.request.contextPath}/admin/documents">Quay lại danh sách</a></div><div class="admin-panel" style="max-width:900px"><c:choose><c:when test="${not empty editDocument}"><form action="${pageContext.request.contextPath}/admin/documents/${editDocument.id}/update" method="post" enctype="multipart/form-data" class="edit-form"><label>Tiêu đề *<input name="title" required value="${fn:escapeXml(editDocument.title)}" /></label><div class="form-row"><label>Tác giả<input name="author" value="${fn:escapeXml(editDocument.author)}" /></label><label>Loại tài liệu<select name="documentType"><option value="TEXTBOOK" ${editDocument.documentType eq 'TEXTBOOK' ? 'selected' : ''}>Giáo trình</option><option value="THESIS" ${editDocument.documentType eq 'THESIS' ? 'selected' : ''}>Luận văn / Báo cáo</option><option value="OTHER" ${editDocument.documentType eq 'OTHER' ? 'selected' : ''}>Khác</option></select></label></div><label>Mô tả<textarea name="description" rows="3"><c:out value="${editDocument.description}" /></textarea></label><label>Thay file (không bắt buộc)<input type="file" name="file" accept=".pdf,.doc,.docx" /><small>Để trống để giữ file hiện tại: <c:out value="${editDocument.fileName}" /></small></label><button class="button primary" type="submit">Lưu tài liệu</button></form></c:when><c:otherwise><form action="${pageContext.request.contextPath}/documents/upload" method="post" enctype="multipart/form-data" class="edit-form"><label>File tài liệu *<input type="file" name="file" accept=".pdf,.doc,.docx" required /><small>PDF, DOC, DOCX — tối đa 50 MB</small></label><label>Tiêu đề *<input name="title" required placeholder="Tên tài liệu" /></label><div class="form-row"><label>Tác giả<input name="author" /></label><label>Loại tài liệu<select name="documentType"><option value="TEXTBOOK">Giáo trình</option><option value="THESIS">Luận văn / Báo cáo</option><option value="OTHER">Khác</option></select></label></div><label>Mô tả<textarea name="description" rows="3"></textarea></label><button class="button primary" type="submit"><i class="bi bi-cloud-upload"></i> Upload tài liệu</button></form></c:otherwise></c:choose></div></section>
-			</div>
 			</div>
 		</main>
 		<footer class="footer">
