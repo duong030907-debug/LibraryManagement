@@ -19,6 +19,40 @@ public class BorrowService {
 		books = b;
 		accounts = a;
 		b.setBorrowService(this);
+		seedDemoRecords();
+	}
+
+	private void seedDemoRecords() {
+		LocalDate today = LocalDate.now();
+		seedRecord(2L, 1L, today.minusDays(2), today.plusDays(12), null, "ACTIVE", "Đang mượn");
+		seedRecord(3L, 3L, today.minusDays(20), today.minusDays(6), null, "ACTIVE", "Quá hạn - cần nhắc trả");
+		seedRecord(4L, 2L, today.minusDays(12), today.minusDays(2), today.minusDays(1), "RETURNED_LATE", "Đã trả trễ");
+		seedRecord(5L, 5L, today.minusDays(8), today.plusDays(6), null, "ACTIVE", "Đang mượn");
+		seedRecord(6L, 4L, today.minusDays(30), today.minusDays(16), today.minusDays(18), "RETURNED_LATE", "Đã thanh toán tiền phạt");
+		seedRecord(2L, 3L, today.minusDays(40), today.minusDays(26), today.minusDays(28), "RETURNED_LATE", "Lịch sử mượn");
+		seedRecord(3L, 1L, today.minusDays(5), today.plusDays(9), null, "ACTIVE", "Đang mượn");
+	}
+
+	private void seedRecord(Long accountId, Long bookId, LocalDate borrowed, LocalDate due, LocalDate returned, String status, String notes) {
+		Account account = accounts.findById(accountId);
+		Book book = books.findById(bookId);
+		if (account == null || book == null) return;
+		BorrowRecord record = new BorrowRecord();
+		record.setId(nextId++);
+		record.setAccount(account);
+		record.setBook(book);
+		record.setBorrowDate(borrowed);
+		record.setDueDate(due);
+		record.setReturnDate(returned);
+		record.setStatus(status);
+		record.setNotes(notes);
+		if ("RETURNED_LATE".equals(status)) {
+			long days = Math.max(1, ChronoUnit.DAYS.between(due, returned));
+			record.setFineAmount(new BigDecimal("2000").multiply(BigDecimal.valueOf(days)));
+			record.setFinePaid(notes.contains("thanh toán"));
+		}
+		if ("ACTIVE".equals(status) && book.getAvailableCopies() > 0) books.changeAvailableCopies(bookId, -1);
+		records.add(record);
 	}
 
 	public synchronized BorrowRecord requestBorrow(Long aid, Long bid, String notes) {
