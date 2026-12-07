@@ -70,12 +70,10 @@ public class AdminController {
 	}
 
 	@GetMapping({ "", "/" })
-	public String dashboard(HttpSession s, Model m) {
+	public String dashboard(HttpSession s) {
 		if (!requireAdmin(s))
 			return "redirect:/login";
-		loadAdminData(current(s), m);
-		m.addAttribute("activeAdminPage", "overview");
-		return "admin/dashboard";
+		return "redirect:/admin/reports";
 	}
 
 	@GetMapping("/books")
