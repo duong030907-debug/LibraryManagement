@@ -20,6 +20,15 @@ public class BookService {
 		seed("Clean Code", "Robert C. Martin", "Lập trình", "A handbook of agile software craftsmanship.", 4);
 		seed("Lược Sử Thời Gian", "Stephen Hawking", "Khoa học", "Khám phá vũ trụ và thời gian.", 3);
 		seed("Sapiens", "Yuval Noah Harari", "Lịch sử", "Lịch sử ngắn gọn về loài người.", 5);
+		seed("Đắc Nhân Tâm", "Dale Carnegie", "Kỹ năng", "Nghệ thuật ứng xử và tạo ảnh hưởng tích cực.", 7);
+		seed("Tuổi Trẻ Đáng Giá Bao Nhiêu", "Rosie Nguyễn", "Kỹ năng", "Những trải nghiệm về học tập và phát triển bản thân.", 5);
+		seed("Dế Mèn Phiêu Lưu Ký", "Tô Hoài", "Thiếu nhi", "Tác phẩm văn học thiếu nhi Việt Nam.", 6);
+		seed("Harry Potter và Hòn Đá Phù Thủy", "J. K. Rowling", "Fantasy", "Cuộc phiêu lưu đầu tiên tại trường Hogwarts.", 4);
+		seed("The Pragmatic Programmer", "David Thomas, Andrew Hunt", "Lập trình", "Kinh nghiệm thực hành dành cho lập trình viên.", 3);
+		seed("Introduction to Algorithms", "Thomas H. Cormen", "Lập trình", "Giáo trình nền tảng về thuật toán.", 2);
+		seed("Clean Architecture", "Robert C. Martin", "Lập trình", "Thiết kế kiến trúc phần mềm dễ bảo trì.", 3);
+		seed("Vũ Trụ Trong Vỏ Hạt Dẻ", "Stephen Hawking", "Khoa học", "Những câu hỏi lớn về vũ trụ.", 2);
+		seed("Cho Tôi Xin Một Vé Đi Tuổi Thơ", "Nguyễn Nhật Ánh", "Tiểu thuyết", "Câu chuyện tuổi thơ qua góc nhìn hồn nhiên.", 5);
 	}
 
 	private void seed(String t, String a, String c, String d, int n) {
