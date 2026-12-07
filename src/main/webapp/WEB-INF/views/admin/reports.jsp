@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
-<c:set var="pageTitle" value="Báo Cáo" scope="request" />
+<c:set var="pageTitle" value="Thống kê và Báo cáo" scope="request" />
 <c:set var="activeAdminPage" value="reports" scope="request" />
 <!DOCTYPE html>
 <html lang="vi" data-bs-theme="light">
@@ -23,67 +23,7 @@
 	<div class="app">
 		<header class="header">
 			<div class="nav-container">
-				<a class="brand" href="${pageContext.request.contextPath}/books"><span
-					class="brand-icon"><i class="bi bi-book-half"></i></span><span>Thư
-						Viện<span class="brand-light"> Sách</span>
-				</span></a>
-				<button class="mobile-toggle" type="button"
-					aria-label="Mở điều hướng" onclick="toggleMobileNav()">
-					<i class="bi bi-list"></i>
-				</button>
-				<nav class="main-nav" id="mainNav">
-					<a href="${pageContext.request.contextPath}/books" class="nav-link"><i
-						class="bi bi-journals"></i>Sách</a><a
-						href="${pageContext.request.contextPath}/documents"
-						class="nav-link"><i class="bi bi-file-earmark-text"></i>Tài
-						liệu số</a>
-					<c:if test="${sessionScope.currentUser != null}">
-						<a href="${pageContext.request.contextPath}/borrow/active"
-							class="nav-link"><i class="bi bi-bookmark-check"></i>Đang
-							mượn</a>
-						<a href="${pageContext.request.contextPath}/borrow/history"
-							class="nav-link"><i class="bi bi-clock-history"></i>Lịch sử</a>
-						<c:if test="${sessionScope.currentUser.canManage()}">
-							<a href="${pageContext.request.contextPath}/admin"
-								class="nav-link"><i class="bi bi-grid"></i>Trung tâm quản
-								trị</a>
-						</c:if>
-					</c:if>
-				</nav>
-				<div class="account dropdown">
-					<c:choose>
-						<c:when test="${sessionScope.currentUser != null}">
-							<button type="button" class="account-button"
-								onclick="toggleDropdown('accountDropdown', event)">
-								<span class="avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></span><span
-									class="account-info"><strong>${sessionScope.currentUser.fullName}</strong><small>${sessionScope.currentUser.role}</small></span><i
-									class="bi bi-chevron-down"></i>
-							</button>
-							<div class="dropdown-menu right" id="accountDropdown">
-								<a href="${pageContext.request.contextPath}/profile"><i
-									class="bi bi-person"></i>Tài khoản</a><a
-									href="${pageContext.request.contextPath}/logout"><i
-									class="bi bi-box-arrow-right"></i>Đăng xuất</a>
-							</div>
-						</c:when>
-						<c:otherwise>
-							<a href="${pageContext.request.contextPath}/login"
-								class="button light">Đăng nhập</a>
-							<a href="${pageContext.request.contextPath}/register"
-								class="button primary">Đăng ký</a>
-						</c:otherwise>
-					</c:choose>
-				</div>
-			</div>
-		</header>
-
-		<main class="admin-shell">
-			<aside class="admin-sidebar">
-				<div class="admin-sidebar-label">WORKSPACE</div>
-				<a
-					class="admin-side-link ${activeAdminPage eq 'overview' ? 'active' : ''}"
-					href="${pageContext.request.contextPath}/admin"><i
-					class="bi bi-grid-1x2"></i><span>Tổng quan</span></a>
+				<a class="admin-side-link ${activeAdminPage eq 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/reports"><i class="bi bi-graph-up-arrow"></i><span>Thống kê &amp; Báo cáo</span></a>
 				<div class="admin-sidebar-label">QUẢN LÝ THƯ VIỆN</div>
 				<a
 					class="admin-side-link ${activeAdminPage eq 'books' ? 'active' : ''}"
@@ -112,8 +52,8 @@
 				<div class="admin-content-top">
 					<div>
 						<span class="eyebrow">LIBRARY CONTROL CENTER</span>
-						<h1>Báo cáo</h1>
-						<p>Quản lý và theo dõi hoạt động thư viện.</p>
+						<h1>Thống kê &amp; Báo cáo</h1>
+						<p>Tổng hợp số liệu, tình trạng kho sách và hiệu suất hoạt động thư viện.</p>
 					</div>
 					<span class="pill blue"><i class="bi bi-shield-check"></i>
 						${account.role}</span>
@@ -121,9 +61,9 @@
 				<section id="reports" class="admin-section">
 					<div class="admin-section-head">
 						<div>
-							<div class="eyebrow">BÁO CÁO</div>
-							<h2>Thống kê và hiệu suất</h2>
-							<p>Số liệu tính trực tiếp từ dữ liệu hiện tại.</p>
+							<div class="eyebrow">THỐNG KÊ &amp; BÁO CÁO</div>
+							<h2>Tổng quan hoạt động thư viện</h2>
+							<p>Số liệu được tính trực tiếp từ dữ liệu hiện tại · Tháng ${monthly['month']}</p>
 						</div>
 					</div>
 					<div class="admin-kpis">
@@ -142,6 +82,21 @@
 								₫</strong>
 						</div>
 					</div>
+					<div class="admin-panel admin-table-wrap" style="margin-top: 16px">
+						<h3>Tình trạng kho sách</h3>
+						<table>
+							<thead><tr><th>Chỉ tiêu</th><th>Số lượng</th><th>Ý nghĩa</th></tr></thead>
+							<tbody>
+								<tr><td>Tổng đầu sách</td><td><strong>${inventory['totalTitles']}</strong></td><td>Đầu sách trong danh mục</td></tr>
+								<tr><td>Tổng số bản sách</td><td><strong>${inventory['totalCopies']}</strong></td><td>Toàn bộ bản sách</td></tr>
+								<tr><td>Sách còn sẵn</td><td><strong>${inventory['availableCopies']}</strong></td><td>Có thể cho mượn</td></tr>
+								<tr><td>Sách đang được mượn</td><td><strong>${inventory['borrowedCopies']}</strong></td><td>Đang lưu hành</td></tr>
+								<tr><td>Tài khoản người dùng</td><td><strong>${fn:length(users)}</strong></td><td>Tất cả vai trò</td></tr>
+								<tr><td>Tài liệu số</td><td><strong>${fn:length(documents)}</strong></td><td>Tài liệu đã tải lên</td></tr>
+							</tbody>
+						</table>
+					</div>
+
 					<div class="admin-panel admin-table-wrap" style="margin-top: 16px">
 						<h3>Top sách được mượn nhiều</h3>
 						<table>
