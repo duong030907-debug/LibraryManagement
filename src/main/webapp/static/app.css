@@ -2798,3 +2798,14 @@ select {
 .book-detail-description { white-space:pre-wrap; overflow-wrap:anywhere; }
 .book-detail-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
 @media(max-width:767px) { .detail-cover-frame { max-width:220px; margin-inline:auto; } }
+
+/* Monthly borrowing report */
+.borrow-chart-panel { margin-top:16px; padding:24px; }
+.borrow-chart-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.borrow-chart-filter { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.borrow-chart { display:flex; gap:clamp(8px,3vw,36px); padding:32px 8px 8px; }
+.borrow-chart-column { flex:1; min-width:0; text-align:center; display:flex; flex-direction:column; gap:6px; }
+.borrow-chart-track { height:180px; display:flex; align-items:flex-end; justify-content:center; border-bottom:1px solid #94a3b8; margin-bottom:6px; }
+.borrow-chart-bar { width:65%; max-width:72px; position:relative; background:#2563eb; border-radius:6px 6px 0 0; }
+.borrow-chart-value { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); padding-bottom:5px; font-size:13px; }
+.borrow-chart-column small { font-size:11px; }

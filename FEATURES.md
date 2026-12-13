@@ -128,7 +128,7 @@ Dữ liệu thống kê hiện có:
 - Dữ liệu và tệp tải lên bị đặt lại khi khởi động lại ứng dụng.
 - Giờ lấy sách chỉ mang tính thông báo, chưa tự động hết hạn giữ sách.
 - Mã được sinh ngẫu nhiên theo phiếu, không bảo đảm duy nhất toàn hệ thống; xác nhận dựa trên mã phiếu và mã xác nhận.
-- Thống kê hiện tại là số liệu tổng hợp và bảng xếp hạng; biểu đồ cột mượn sách trong tháng là chức năng dự kiến.
+- Biểu đồ cột lượt mượn theo tuần đã triển khai, chọn tháng/năm tại trang báo cáo; cần kiểm thử.
 - Bình luận và đánh giá sách từ 1 đến 10: đã triển khai; cần kiểm thử.
 - Trang phản hồi: đã triển khai, cần kiểm thử.
 - Tài liệu dựa trên kiểm tra mã nguồn tĩnh; cần kiểm thử Maven, biên dịch JSP và các luồng trên trình duyệt.
@@ -140,3 +140,5 @@ Giữ kiến trúc Controller–Service–Model đơn giản, phù hợp đồ �
 - `/feedback`: người dùng đăng nhập gửi tiêu đề và nội dung, nhận thông báo kết quả; không hiển thị lịch sử phản hồi.
 - `/admin/feedback`: admin và thủ thư xem tất cả, đánh dấu đã xử lý.
 - Dữ liệu lưu trong bộ nhớ; kiểm tra quyền phía server.
+
+- Biểu đồ lượt mượn theo tuần tại `/admin/reports?month=YYYY-MM`, không tính phiếu chưa lấy; tuần chia theo ngày 1–7, 8–14, 15–21, 22–28 và 29 đến cuối tháng nếu có.

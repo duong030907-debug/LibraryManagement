@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.*;
 import java.time.LocalDate;
+import java.time.YearMonth;
 
 @Controller
 @RequestMapping("/admin")
@@ -223,10 +224,23 @@ public class AdminController {
 	}
 
 	@GetMapping("/reports")
-	public String reportsPage(HttpSession s, Model m) {
+	public String reportsPage(@RequestParam(required = false) String month, HttpSession s, Model m) {
 		if (!allowed(s))
 			return "redirect:/login";
 		loadAdminData(current(s), m);
+        YearMonth selected = YearMonth.now();
+        if (month != null && !month.isBlank()) {
+            try {
+                YearMonth parsed = YearMonth.parse(month);
+                if (parsed.getYear() >= 1 && parsed.getYear() <= 9999) selected = parsed;
+            } catch (java.time.format.DateTimeParseException ignored) {
+                m.addAttribute("chartError", "Tháng không hợp lệ. Đang hiển thị tháng hiện tại.");
+            }
+        }
+        List<Map<String, Object>> weeks = borrows.weeklyBorrowCounts(selected);
+        m.addAttribute("chartMonth", selected.toString());
+        m.addAttribute("chartWeeks", weeks);
+        m.addAttribute("chartTotal", weeks.stream().mapToLong(w -> ((Number) w.get("count")).longValue()).sum());
 		m.addAttribute("activeAdminPage", "reports");
 		return "admin/reports";
 	}
