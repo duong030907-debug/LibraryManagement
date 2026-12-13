@@ -173,7 +173,7 @@ public class BorrowService {
 	}
 
 	public synchronized List<BorrowRecord> findAll() {
-		return records.stream().sorted(Comparator.comparing(BorrowRecord::getBorrowDate).reversed())
+		return records.stream().sorted(Comparator.comparing(BorrowRecord::getId).reversed())
 				.collect(Collectors.toList());
 	}
 
