@@ -11,6 +11,8 @@ import java.util.stream.Collectors;
 @Service
 public class BorrowService {
 	private final List<BorrowRecord> records = new ArrayList<>();
+	private static final int BORROW_DAYS = 14;
+	private static final BigDecimal DAILY_FINE = BigDecimal.valueOf(2000);
 	private long nextId = 1;
 	private final BookService books;
 	private final AccountService accounts;
@@ -18,7 +20,6 @@ public class BorrowService {
 	public BorrowService(BookService b, AccountService a) {
 		books = b;
 		accounts = a;
-		b.setBorrowService(this);
 		seedDemoRecords();
 	}
 
@@ -48,7 +49,7 @@ public class BorrowService {
 		record.setNotes(notes);
 		if ("RETURNED_LATE".equals(status)) {
 			long days = Math.max(1, ChronoUnit.DAYS.between(due, returned));
-			record.setFineAmount(new BigDecimal("2000").multiply(BigDecimal.valueOf(days)));
+			record.setFineAmount(DAILY_FINE.multiply(BigDecimal.valueOf(days)));
 			record.setFinePaid(notes.contains("thanh toán"));
 		}
 		if ("ACTIVE".equals(status) && book.getAvailableCopies() > 0) books.changeAvailableCopies(bookId, -1);
@@ -73,7 +74,7 @@ public class BorrowService {
 		r.setAccount(a);
 		r.setBook(b);
 		r.setBorrowDate(LocalDate.now());
-		r.setDueDate(LocalDate.now().plusDays(14));
+		r.setDueDate(LocalDate.now().plusDays(BORROW_DAYS));
 		r.setNotes(notes);
 		records.add(r);
 		return r;
@@ -90,7 +91,7 @@ public class BorrowService {
 		LocalDate today = LocalDate.now();
 		r.setReturnDate(today);
 		long days = Math.max(0, ChronoUnit.DAYS.between(r.getDueDate(), today));
-		r.setFineAmount(new BigDecimal("2000").multiply(BigDecimal.valueOf(days)));
+		r.setFineAmount(DAILY_FINE.multiply(BigDecimal.valueOf(days)));
 		r.setStatus(days > 0 ? "RETURNED_LATE" : "RETURNED");
 		r.setFinePaid(days == 0);
 		books.changeAvailableCopies(r.getBookId(), 1);
@@ -138,7 +139,13 @@ public class BorrowService {
 		return r;
 	}
 
-	public synchronized boolean hasHistory(Long id) {
+	public synchronized void deleteBook(Long id) {
+		if (hasHistory(id))
+			throw new IllegalStateException("Không thể xóa sách đã có lịch sử mượn trả");
+		books.delete(id);
+	}
+
+	private boolean hasHistory(Long id) {
 		return records.stream().anyMatch(r -> r.getBookId().equals(id));
 	}
 

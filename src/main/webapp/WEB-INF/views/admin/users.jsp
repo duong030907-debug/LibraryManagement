@@ -37,13 +37,13 @@
 						href="${pageContext.request.contextPath}/documents"
 						class="nav-link"><i class="bi bi-file-earmark-text"></i>Tài
 						liệu số</a>
-					<c:if test="${sessionScope.currentUser != null}">
+					<c:if test="${isLoggedIn}">
 						<a href="${pageContext.request.contextPath}/borrow/active"
 							class="nav-link"><i class="bi bi-bookmark-check"></i>Đang
 							mượn</a>
 						<a href="${pageContext.request.contextPath}/borrow/history"
 							class="nav-link"><i class="bi bi-clock-history"></i>Lịch sử</a>
-						<c:if test="${sessionScope.currentUser.canManage()}">
+						<c:if test="${canManage}">
 							<a href="${pageContext.request.contextPath}/admin"
 								class="nav-link"><i class="bi bi-grid"></i>Trung tâm quản
 								trị</a>
@@ -52,7 +52,7 @@
 				</nav>
 				<div class="account dropdown">
 					<c:choose>
-						<c:when test="${sessionScope.currentUser != null}">
+						<c:when test="${isLoggedIn}">
 							<button type="button" class="account-button"
 								onclick="toggleDropdown('accountDropdown', event)">
 								<span class="avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></span><span
@@ -108,7 +108,7 @@
 						</div>
 						<span class="pill blue">${fn:length(users)} tài khoản</span>
 					</div>
-					<c:if test="${account.admin}"><div class="admin-actions" style="margin-bottom:16px"><a class="button primary" href="${pageContext.request.contextPath}/admin/users/new">Tạo tài khoản</a></div></c:if><div class="admin-panel admin-table-wrap">
+					<c:if test="${isAdmin}"><div class="admin-actions" style="margin-bottom:16px"><a class="button primary" href="${pageContext.request.contextPath}/admin/users/new">Tạo tài khoản</a></div></c:if><div class="admin-panel admin-table-wrap">
 						<table>
 							<thead>
 								<tr>
@@ -135,7 +135,7 @@
 												<a class="text-button"
 													href="${pageContext.request.contextPath}/admin/users/${u.id}/edit">Sửa</a><a class="text-button" href="${pageContext.request.contextPath}/admin/users/${u.id}/history">Lịch
 													sử</a>
-												<c:if test="${account.admin and u.role eq 'STUDENT'}">
+												<c:if test="${isAdmin and u.role eq 'STUDENT'}">
 													<form method="post"
 														action="${pageContext.request.contextPath}/admin/users/${u.id}/promote">
 														<button class="icon-button" title="Thăng cấp thủ thư">
@@ -143,7 +143,7 @@
 														</button>
 													</form>
 												</c:if>
-												<c:if test="${account.admin and u.role eq 'LIBRARIAN'}">
+												<c:if test="${isAdmin and u.role eq 'LIBRARIAN'}">
 													<form method="post"
 														action="${pageContext.request.contextPath}/admin/users/${u.id}/demote">
 														<button class="icon-button" title="Hạ cấp thành viên">
@@ -152,7 +152,7 @@
 													</form>
 												</c:if>
 												<c:if
-													test="${account.admin and u.role ne 'ADMIN' and u.active}">
+													test="${isAdmin and u.role ne 'ADMIN' and u.active}">
 													<form method="post"
 														action="${pageContext.request.contextPath}/admin/users/${u.id}/delete"
 														onsubmit="return confirm('Vô hiệu hóa tài khoản này?')">
@@ -162,7 +162,7 @@
 													</form>
 												</c:if>
 												<c:if
-													test="${account.admin and u.role ne 'ADMIN' and not u.active}">
+													test="${isAdmin and u.role ne 'ADMIN' and not u.active}">
 													<form method="post"
 														action="${pageContext.request.contextPath}/admin/users/${u.id}/activate">
 														<button class="icon-button" title="Kích hoạt lại">
@@ -176,7 +176,7 @@
 							</tbody>
 						</table>
 					</div>
-					<c:if test="${not account.admin}">
+					<c:if test="${not isAdmin}">
 						<p class="admin-mini" style="margin-top: 10px">Chỉ ADMIN mới
 							có quyền thay đổi vai trò hoặc vô hiệu hóa tài khoản.</p>
 					</c:if>

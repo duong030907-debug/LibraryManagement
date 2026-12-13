@@ -12,7 +12,6 @@ import java.util.stream.Collectors;
 public class BookService {
 	private final Map<Long, Book> books = new ConcurrentHashMap<>();
 	private final AtomicLong ids = new AtomicLong();
-	private volatile BorrowService borrowService;
 
 	public BookService() {
 		seed("Dark Nhân Tâm", "Dale Carnegie", "Kỹ năng", "Những nguyên tắc giao tiếp và xây dựng quan hệ.", 8);
@@ -35,10 +34,6 @@ public class BookService {
 		Book b = new Book(null, t, a, c, d, n);
 		b.setPublisher("NXB Tổng hợp");
 		save(b);
-	}
-
-	public void setBorrowService(BorrowService s) {
-		borrowService = s;
 	}
 
 	public List<Book> findAll() {
@@ -96,11 +91,11 @@ public class BookService {
 		save(b);
 	}
 
-	public synchronized void delete(Long id) {
+	synchronized void delete(Long id) {
 		Book b = books.get(id);
 		if (b == null)
 			throw new IllegalArgumentException("Không tìm thấy sách");
-		if (b.getAvailableCopies() != b.getTotalCopies() || (borrowService != null && borrowService.hasHistory(id)))
+		if (!Objects.equals(b.getAvailableCopies(), b.getTotalCopies()))
 			throw new IllegalStateException("Không thể xóa sách đã có lịch sử mượn trả");
 		books.remove(id);
 	}

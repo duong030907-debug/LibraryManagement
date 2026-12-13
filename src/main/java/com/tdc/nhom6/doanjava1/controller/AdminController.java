@@ -13,6 +13,15 @@ import java.time.LocalDate;
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
+
+	@ModelAttribute
+	public void addViewPermissions(HttpSession session, Model model) {
+		Account account = (Account) session.getAttribute("currentUser");
+		model.addAttribute("isLoggedIn", account != null);
+		model.addAttribute("isAdmin", account != null && account.isAdmin());
+		model.addAttribute("canManage", account != null && account.canManage());
+	}
+
 	private final AccountService accounts;
 	private final BorrowService borrows;
 	private final BookService books;
@@ -32,6 +41,11 @@ public class AdminController {
 	private boolean allowed(HttpSession s) {
 		Account a = current(s);
 		return a != null && a.canManage();
+	}
+
+	private boolean isAdmin(HttpSession s) {
+		Account account = current(s);
+		return account != null && account.isAdmin();
 	}
 
 	private void loadAdminData(Account a, Model m) {
@@ -65,20 +79,16 @@ public class AdminController {
 		m.addAttribute("mostBorrowed", borrows.mostBorrowed(10));
 	}
 
-	private boolean requireAdmin(HttpSession s) {
-		return allowed(s);
-	}
-
 	@GetMapping({ "", "/" })
 	public String dashboard(HttpSession s) {
-		if (!requireAdmin(s))
+		if (!allowed(s))
 			return "redirect:/login";
 		return "redirect:/admin/reports";
 	}
 
 	@GetMapping("/books")
 	public String booksPage(HttpSession s, Model m) {
-		if (!requireAdmin(s))
+		if (!allowed(s))
 			return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "books");
@@ -87,7 +97,7 @@ public class AdminController {
 
 	@GetMapping("/books/new")
 	public String newBookPage(HttpSession s, Model m) {
-		if (!requireAdmin(s)) return "redirect:/login";
+		if (!allowed(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("editBook", null);
 		m.addAttribute("activeAdminPage", "books");
@@ -96,7 +106,7 @@ public class AdminController {
 
 	@GetMapping("/books/{id}/edit")
 	public String editBookPage(@PathVariable Long id, HttpSession s, Model m) {
-		if (!requireAdmin(s)) return "redirect:/login";
+		if (!allowed(s)) return "redirect:/login";
 		Book book = books.findById(id);
 		if (book == null) return "redirect:/admin/books";
 		loadAdminData(current(s), m);
@@ -107,21 +117,21 @@ public class AdminController {
 
 	@GetMapping("/borrowing")
 	public String borrowingPage(HttpSession s, Model m) {
-		if (!requireAdmin(s)) return "redirect:/login";
+		if (!allowed(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "borrowing");
 		return "admin/borrowing";
 	}
 	@GetMapping("/borrowing/new")
 	public String newBorrowPage(HttpSession s, Model m) {
-		if (!requireAdmin(s)) return "redirect:/login";
+		if (!allowed(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "borrowing");
 		return "admin/borrowing-form";
 	}
 	@GetMapping("/borrowing/{id}/edit")
 	public String editBorrowPage(@PathVariable Long id, HttpSession s, Model m) {
-		if (!requireAdmin(s)) return "redirect:/login";
+		if (!allowed(s)) return "redirect:/login";
 		BorrowRecord record = borrows.findById(id);
 		if (record == null) return "redirect:/admin/borrowing";
 		loadAdminData(current(s), m);
@@ -132,21 +142,21 @@ public class AdminController {
 
 	@GetMapping("/users")
 	public String usersPage(HttpSession s, Model m) {
-		if (!requireAdmin(s)) return "redirect:/login";
+		if (!allowed(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "users");
 		return "admin/users";
 	}
 	@GetMapping("/users/new")
 	public String newUserPage(HttpSession s, Model m) {
-		if (current(s) == null || !current(s).isAdmin()) return "redirect:/login";
+		if (!isAdmin(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "users");
 		return "admin/user-form";
 	}
 	@GetMapping("/users/{id}/edit")
 	public String editUserPage(@PathVariable Long id, HttpSession s, Model m) {
-		if (current(s) == null || !current(s).isAdmin()) return "redirect:/login";
+		if (!isAdmin(s)) return "redirect:/login";
 		Account user = accounts.findById(id);
 		if (user == null) return "redirect:/admin/users";
 		loadAdminData(current(s), m);
@@ -157,21 +167,21 @@ public class AdminController {
 
 	@GetMapping("/documents")
 	public String documentsPage(HttpSession s, Model m) {
-		if (!requireAdmin(s)) return "redirect:/login";
+		if (!allowed(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "documents");
 		return "admin/documents";
 	}
 	@GetMapping("/documents/new")
 	public String newDocumentPage(HttpSession s, Model m) {
-		if (!requireAdmin(s)) return "redirect:/login";
+		if (!allowed(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "documents");
 		return "admin/document-form";
 	}
 	@GetMapping("/documents/{id}/edit")
 	public String editDocumentPage(@PathVariable Long id, HttpSession s, Model m) {
-		if (!requireAdmin(s)) return "redirect:/login";
+		if (!allowed(s)) return "redirect:/login";
 		DigitalDocument document = documents.findById(id);
 		if (document == null) return "redirect:/admin/documents";
 		loadAdminData(current(s), m);
@@ -182,7 +192,7 @@ public class AdminController {
 
 	@GetMapping("/reports")
 	public String reportsPage(HttpSession s, Model m) {
-		if (!requireAdmin(s))
+		if (!allowed(s))
 			return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "reports");
@@ -191,7 +201,7 @@ public class AdminController {
 
 	@PostMapping("/users/{id}/activate")
 	public String activate(@PathVariable Long id, HttpSession s, RedirectAttributes ra) {
-		if (current(s) == null || !current(s).isAdmin())
+		if (!isAdmin(s))
 			return "redirect:/admin";
 		try {
 			accounts.activate(id);
@@ -221,7 +231,7 @@ public class AdminController {
 	@PostMapping("/books/{id}/delete")
 	public String deleteBook(@PathVariable Long id, HttpSession s, RedirectAttributes ra) {
 		if (!allowed(s)) return "redirect:/login";
-		try { books.delete(id); ra.addFlashAttribute("success", "Đã xóa sách."); }
+		try { borrows.deleteBook(id); ra.addFlashAttribute("success", "Đã xóa sách."); }
 		catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
 		return "redirect:/admin/books";
 	}
@@ -230,7 +240,7 @@ public class AdminController {
 	public String createUser(@RequestParam String username, @RequestParam String password, @RequestParam String fullName,
 			@RequestParam(required = false) String email, @RequestParam(defaultValue = "STUDENT") String role,
 			HttpSession s, RedirectAttributes ra) {
-		if (current(s) == null || !current(s).isAdmin()) return "redirect:/admin/users";
+		if (!isAdmin(s)) return "redirect:/admin/users";
 		try { accounts.createByAdmin(username, password, fullName, email, role); ra.addFlashAttribute("success", "Đã tạo tài khoản."); }
 		catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
 		return "redirect:/admin/users";
@@ -239,7 +249,7 @@ public class AdminController {
 	@PostMapping("/users/{id}/update")
 	public String updateUser(@PathVariable Long id, @RequestParam String fullName, @RequestParam(required = false) String email,
 			@RequestParam(required = false) String password, @RequestParam String role, HttpSession s, RedirectAttributes ra) {
-		if (current(s) == null || !current(s).isAdmin()) return "redirect:/admin/users";
+		if (!isAdmin(s)) return "redirect:/admin/users";
 		try {
 			Account updated = accounts.updateByAdmin(id, fullName, email, password, role);
 			if (current(s).getId().equals(id)) s.setAttribute("currentUser", updated);
@@ -304,7 +314,7 @@ public class AdminController {
 
 	@PostMapping("/users/{id}/promote")
 	public String promote(@PathVariable Long id, HttpSession s, RedirectAttributes ra) {
-		if (current(s) == null || !current(s).isAdmin())
+		if (!isAdmin(s))
 			return "redirect:/admin";
 		try {
 			accounts.promote(id);
@@ -317,7 +327,7 @@ public class AdminController {
 
 	@PostMapping("/users/{id}/demote")
 	public String demote(@PathVariable Long id, HttpSession s, RedirectAttributes ra) {
-		if (current(s) == null || !current(s).isAdmin())
+		if (!isAdmin(s))
 			return "redirect:/admin";
 		try {
 			accounts.demote(id);
@@ -330,7 +340,7 @@ public class AdminController {
 
 	@PostMapping("/users/{id}/delete")
 	public String disable(@PathVariable Long id, HttpSession s, RedirectAttributes ra) {
-		if (current(s) == null || !current(s).isAdmin())
+		if (!isAdmin(s))
 			return "redirect:/admin";
 		try {
 			accounts.delete(id);

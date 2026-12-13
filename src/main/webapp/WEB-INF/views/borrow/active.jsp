@@ -35,13 +35,13 @@
 						href="${pageContext.request.contextPath}/documents"
 						class="nav-link"><i class="bi bi-file-earmark-text"></i>Tài
 						liệu số</a>
-					<c:if test="${sessionScope.currentUser != null}">
+					<c:if test="${isLoggedIn}">
 						<a href="${pageContext.request.contextPath}/borrow/active"
 							class="nav-link"><i class="bi bi-bookmark-check"></i>Đang
 							mượn</a>
 						<a href="${pageContext.request.contextPath}/borrow/history"
 							class="nav-link"><i class="bi bi-clock-history"></i>Lịch sử</a>
-						<c:if test="${sessionScope.currentUser.canManage()}">
+						<c:if test="${canManage}">
 							<a href="${pageContext.request.contextPath}/admin"
 								class="nav-link"><i class="bi bi-grid"></i>Trung tâm quản
 								trị</a>
@@ -50,7 +50,7 @@
 				</nav>
 				<div class="account dropdown">
 					<c:choose>
-						<c:when test="${sessionScope.currentUser != null}">
+						<c:when test="${isLoggedIn}">
 							<button type="button" class="account-button"
 								onclick="toggleDropdown('accountDropdown', event)">
 								<span class="avatar">${sessionScope.currentUser.fullName}</span><span
@@ -169,7 +169,7 @@
 									<c:out value="${r.book.author}" />
 								</p>
 
-								<c:if test="${sessionScope.currentUser.canManage()}">
+								<c:if test="${canManage}">
 									<p>
 										<i class="bi bi-person-badge"></i> Người mượn: <strong><c:out
 												value="${r.account.fullName}" /></strong> (
@@ -193,7 +193,7 @@
 										class="button secondary"> <i class="bi bi-eye"></i> Chi
 										tiết
 									</a>
-									<c:if test="${sessionScope.currentUser.canManage()}">
+									<c:if test="${canManage}">
 										<form
 											action="${pageContext.request.contextPath}/borrow/return/${r.id}"
 											method="post" style="margin: 0;"

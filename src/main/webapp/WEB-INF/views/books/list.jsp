@@ -35,13 +35,13 @@
 						href="${pageContext.request.contextPath}/documents"
 						class="nav-link"><i class="bi bi-file-earmark-text"></i>Tài
 						liệu số</a>
-					<c:if test="${sessionScope.currentUser != null}">
+					<c:if test="${isLoggedIn}">
 						<a href="${pageContext.request.contextPath}/borrow/active"
 							class="nav-link"><i class="bi bi-bookmark-check"></i>Đang
 							mượn</a>
 						<a href="${pageContext.request.contextPath}/borrow/history"
 							class="nav-link"><i class="bi bi-clock-history"></i>Lịch sử</a>
-						<c:if test="${sessionScope.currentUser.canManage()}">
+						<c:if test="${canManage}">
 							<a href="${pageContext.request.contextPath}/admin"
 								class="nav-link"><i class="bi bi-grid"></i>Trung tâm quản
 								trị</a>
@@ -50,7 +50,7 @@
 				</nav>
 				<div class="account dropdown">
 					<c:choose>
-						<c:when test="${sessionScope.currentUser != null}">
+						<c:when test="${isLoggedIn}">
 							<button type="button" class="account-button"
 								onclick="toggleDropdown('accountDropdown', event)">
 								<span class="avatar">${sessionScope.currentUser.fullName}</span><span
@@ -95,7 +95,7 @@
 					<p>Tìm cuốn sách tiếp theo, mở ra những chân trời tri thức mới.</p>
 				</div>
 				<c:if
-					test="${sessionScope.currentUser != null and sessionScope.currentUser.canManage()}">
+					test="${canManage}">
 					<a href="${pageContext.request.contextPath}/books/add"
 						class="button primary"> <i class="bi bi-plus-lg"></i> Thêm
 						sách
@@ -278,7 +278,7 @@
 											</a>
 										</c:if>
 										<c:if
-											test="${sessionScope.currentUser != null and sessionScope.currentUser.canManage()}">
+											test="${canManage}">
 											<a
 												href="${pageContext.request.contextPath}/books/edit/${book.id}"
 												class="icon-button" title="Chỉnh sửa sách"> <i
@@ -337,7 +337,7 @@
 												<i class="bi bi-bookmark-plus"></i> Hết bản
 											</button>
 										</c:when>
-										<c:when test="${sessionScope.currentUser != null}">
+										<c:when test="${isLoggedIn}">
 											<form
 												action="${pageContext.request.contextPath}/borrow/request"
 												method="post" style="margin: 0;">
@@ -411,8 +411,8 @@
 
 		<script>
   var ctxPath = '${pageContext.request.contextPath}';
-  var isLoggedIn = ${sessionScope.currentUser != null};
-  var canManageBooks = ${sessionScope.currentUser != null and sessionScope.currentUser.canManage()};
+  var isLoggedIn = ${isLoggedIn};
+  var canManageBooks = ${canManage};
 
   function setBookView(mode) {
     var grid = document.getElementById('booksGrid');

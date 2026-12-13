@@ -36,13 +36,13 @@
 						href="${pageContext.request.contextPath}/documents"
 						class="nav-link"><i class="bi bi-file-earmark-text"></i>Tài
 						liệu số</a>
-					<c:if test="${sessionScope.currentUser != null}">
+					<c:if test="${isLoggedIn}">
 						<a href="${pageContext.request.contextPath}/borrow/active"
 							class="nav-link"><i class="bi bi-bookmark-check"></i>Đang
 							mượn</a>
 						<a href="${pageContext.request.contextPath}/borrow/history"
 							class="nav-link"><i class="bi bi-clock-history"></i>Lịch sử</a>
-						<c:if test="${sessionScope.currentUser.canManage()}">
+						<c:if test="${canManage}">
 							<a href="${pageContext.request.contextPath}/admin"
 								class="nav-link"><i class="bi bi-grid"></i>Trung tâm quản
 								trị</a>
@@ -51,7 +51,7 @@
 				</nav>
 				<div class="account dropdown">
 					<c:choose>
-						<c:when test="${sessionScope.currentUser != null}">
+						<c:when test="${isLoggedIn}">
 							<button type="button" class="account-button"
 								onclick="toggleDropdown('accountDropdown', event)">
 								<span class="avatar">${sessionScope.currentUser.fullName}</span><span
@@ -89,7 +89,7 @@
 					<p>Kho tài liệu học tập và nghiên cứu, luôn sẵn sàng để khám
 						phá.</p>
 				</div>
-				<c:if test="${sessionScope.currentUser != null}">
+				<c:if test="${isLoggedIn}">
 					<a href="${pageContext.request.contextPath}/documents/upload"
 						class="button primary"> <i class="bi bi-cloud-arrow-up"></i>
 						Upload tài liệu
@@ -136,7 +136,7 @@
 									class="bi ${isPdf ? 'bi-file-earmark-pdf' : 'bi-file-earmark-word'}"></i>
 								</span>
 								<c:if
-									test="${sessionScope.currentUser != null and sessionScope.currentUser.canManage()}">
+									test="${canManage}">
 									<form
 										action="${pageContext.request.contextPath}/documents/delete/${doc.id}"
 										method="post" style="margin: 0;"
@@ -204,7 +204,7 @@
 					<i class="bi bi-file-earmark-text"></i>
 					<h3>Chưa có tài liệu số nào</h3>
 					<p>Hãy là người đầu tiên chia sẻ tài liệu hữu ích lên thư viện.</p>
-					<c:if test="${sessionScope.currentUser != null}">
+					<c:if test="${isLoggedIn}">
 						<a href="${pageContext.request.contextPath}/documents/upload"
 							class="button primary"> <i class="bi bi-cloud-arrow-up"></i>
 							Upload tài liệu
