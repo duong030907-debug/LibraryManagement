@@ -379,7 +379,19 @@
 			</c:if>
 		</main>
 
-		<!-- Modal Xem Chi Tiết Sách -->
+		<c:if test="${not empty pickupCode}">
+<div class="modal-backdrop open" id="pickupModal">
+<section class="modal" role="dialog" aria-modal="true" aria-labelledby="pickupTitle" style="max-width:460px;text-align:center;padding:28px;">
+<h2 id="pickupTitle">Đăng ký mượn sách thành công</h2>
+<p>Mã mượn sách của bạn là:</p>
+<h1>#<c:out value="${pickupCode}"/></h1>
+<p>Đưa mã này cho thủ thư để lấy sách.</p>
+<p>(Vào trang Đang mượn để xem lại mã)</p>
+<p>Lấy sách vào <strong>7h-11h30 hoặc 13h-17h <c:out value="${pickupDateText}"/></strong></p>
+<button type="button" class="button primary" onclick="document.getElementById('pickupModal').classList.remove('open')">Đóng</button>
+</section></div>
+</c:if>
+<!-- Modal Xem Chi Tiết Sách -->
 		<div class="modal-backdrop" id="bookDetailModal"
 			onclick="closeBookDetail()">
 			<section class="modal detail-modal" role="dialog" aria-modal="true"

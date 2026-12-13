@@ -66,7 +66,7 @@ public class BorrowService {
 		if (b.getAvailableCopies() <= 0)
 			throw new IllegalStateException("Sách hiện không còn bản để mượn");
 		if (records.stream().anyMatch(
-				r -> r.getAccountId().equals(aid) && r.getBookId().equals(bid) && "ACTIVE".equals(r.getStatus())))
+				r -> r.getAccountId().equals(aid) && r.getBookId().equals(bid) && ("ACTIVE".equals(r.getStatus()) || r.isPending())))
 			throw new IllegalStateException("Bạn đang mượn cuốn sách này rồi");
 		books.changeAvailableCopies(bid, -1);
 		BorrowRecord r = new BorrowRecord();
@@ -74,10 +74,25 @@ public class BorrowService {
 		r.setAccount(a);
 		r.setBook(b);
 		r.setBorrowDate(LocalDate.now());
-		r.setDueDate(LocalDate.now().plusDays(BORROW_DAYS));
+		r.setStatus("PENDING");
+		r.setPickupCode(String.valueOf(10000 + new java.security.SecureRandom().nextInt(90000)));
 		r.setNotes(notes);
 		records.add(r);
 		return r;
+	}
+
+	public synchronized void confirmPickup(Long id, String code) {
+		BorrowRecord r = require(id);
+		if (!r.isPending() || code == null || !code.equals(r.getPickupCode()))
+			throw new IllegalArgumentException("Mã lấy sách không hợp lệ");
+		r.setStatus("ACTIVE");
+		r.setBorrowDate(LocalDate.now());
+		r.setDueDate(LocalDate.now().plusDays(BORROW_DAYS));
+		r.setPickupCode(null);
+	}
+
+	public synchronized List<BorrowRecord> findPending() {
+		return findAll().stream().filter(BorrowRecord::isPending).collect(Collectors.toList());
 	}
 
 	public synchronized BorrowRecord borrow(Book b, Account a) {
@@ -117,7 +132,7 @@ public class BorrowService {
 
 	public synchronized void deleteRecord(Long id) {
 		BorrowRecord r = require(id);
-		if ("ACTIVE".equals(r.getStatus())) books.changeAvailableCopies(r.getBookId(), 1);
+		if ("ACTIVE".equals(r.getStatus()) || r.isPending()) books.changeAvailableCopies(r.getBookId(), 1);
 		records.remove(r);
 	}
 
@@ -158,6 +173,10 @@ public class BorrowService {
 		return findAll().stream().filter(r -> "ACTIVE".equals(r.getStatus())).collect(Collectors.toList());
 	}
 
+	public synchronized List<BorrowRecord> findOpenByAccount(Long id) {
+		return findByAccount(id).stream().filter(r -> r.isPending() || "ACTIVE".equals(r.getStatus())).collect(Collectors.toList());
+	}
+
 	public synchronized List<BorrowRecord> findActiveByAccount(Long id) {
 		return findActive().stream().filter(r -> r.getAccountId().equals(id)).collect(Collectors.toList());
 	}
@@ -171,11 +190,11 @@ public class BorrowService {
 	}
 
 	public synchronized Set<Long> findActiveBookIds(Long id) {
-		return findActiveByAccount(id).stream().map(BorrowRecord::getBookId).collect(Collectors.toSet());
+		return findByAccount(id).stream().filter(r -> r.isPending() || "ACTIVE".equals(r.getStatus())).map(BorrowRecord::getBookId).collect(Collectors.toSet());
 	}
 
 	public synchronized List<Map<String, Object>> mostBorrowed(int n) {
-		Map<Long, Long> counts = findAll().stream()
+		Map<Long, Long> counts = findAll().stream().filter(r -> !r.isPending())
 				.collect(Collectors.groupingBy(BorrowRecord::getBookId, Collectors.counting()));
 		return counts.entrySet().stream().sorted(Map.Entry.<Long, Long>comparingByValue().reversed()).limit(n)
 				.map(e -> {
@@ -190,7 +209,7 @@ public class BorrowService {
 	}
 
 	public synchronized long countBorrowedThisMonth() {
-		return findAll().stream().filter(r -> YearMonth.from(r.getBorrowDate()).equals(YearMonth.now())).count();
+		return findAll().stream().filter(r -> !r.isPending() && YearMonth.from(r.getBorrowDate()).equals(YearMonth.now())).count();
 	}
 
 	public synchronized long countReturnedThisMonth() {
