@@ -15,8 +15,9 @@
 	href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css">
 <link rel="stylesheet"
-	href="${pageContext.request.contextPath}/static/app.css?v=20261213-detail-layout">
+	href="${pageContext.request.contextPath}/static/app.css?v=20261213-bootstrap-detail">
 </head>
 <body>
 	<div class="app">
@@ -84,7 +85,8 @@
     <c:if test="${not empty success}"><p class="notice" role="status"><c:out value="${success}"/></p></c:if>
     <c:if test="${not empty error}"><p class="notice" role="alert"><c:out value="${error}"/></p></c:if>
     <section class="panel book-detail-panel">
-        <div class="book-detail-cover">
+        <div class="row g-4 align-items-start">
+        <div class="col-12 col-md-4 col-lg-3 book-detail-cover">
             <c:choose>
                 <c:when test="${book.hasImage}">
                     <img src="${not empty book.imagePath ? fn:escapeXml(book.imagePath) : pageContext.request.contextPath.concat('/books/').concat(book.id).concat('/cover')}" alt="${fn:escapeXml(book.title)}"/>
@@ -92,7 +94,7 @@
                 <c:otherwise><div class="book-cover forest"><div class="cover-title"><c:out value="${book.title}"/></div><div class="cover-subtitle"><c:out value="${book.author}"/></div></div></c:otherwise>
             </c:choose>
         </div>
-        <div class="book-detail-info">
+        <div class="col-12 col-md-8 col-lg-9 book-detail-info">
             <span class="genre-tag"><c:out value="${book.category}" default="Thư viện"/></span>
             <h2>Thông tin sách</h2>
             <dl class="book-detail-meta">
@@ -114,6 +116,7 @@
                 </c:choose>
                 <c:if test="${canManage}"><a class="button secondary" href="${pageContext.request.contextPath}/books/edit/${book.id}">Sửa sách</a></c:if>
             </div>
+        </div>
         </div>
     </section>
     <section class="panel" style="padding:24px;margin-bottom:20px">
