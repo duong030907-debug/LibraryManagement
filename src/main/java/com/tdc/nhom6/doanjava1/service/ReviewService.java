@@ -26,6 +26,14 @@ public class ReviewService {
                 bookId.equals(r.getBookId()) && r.isReturned());
     }
 
+    public synchronized List<Review> findAll() {
+        return new ArrayList<>(reviews);
+    }
+
+    public synchronized boolean delete(Long accountId, Long bookId) {
+        return reviews.removeIf(r -> accountId.equals(r.getAccountId()) && bookId.equals(r.getBookId()));
+    }
+
     public synchronized List<Review> findByBook(Long bookId) {
         return reviews.stream().filter(r -> bookId.equals(r.getBookId())).collect(Collectors.toList());
     }
