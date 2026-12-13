@@ -75,7 +75,7 @@ public class BorrowService {
 		r.setBook(b);
 		r.setBorrowDate(LocalDate.now());
 		r.setStatus("PENDING");
-		r.setPickupCode(String.valueOf(100000 + new java.security.SecureRandom().nextInt(900000)));
+		r.setPickupCode(String.valueOf(10000 + new java.security.SecureRandom().nextInt(90000)));
 		r.setNotes(notes);
 		records.add(r);
 		return r;
@@ -171,6 +171,10 @@ public class BorrowService {
 
 	public synchronized List<BorrowRecord> findActive() {
 		return findAll().stream().filter(r -> "ACTIVE".equals(r.getStatus())).collect(Collectors.toList());
+	}
+
+	public synchronized List<BorrowRecord> findOpenByAccount(Long id) {
+		return findByAccount(id).stream().filter(r -> r.isPending() || "ACTIVE".equals(r.getStatus())).collect(Collectors.toList());
 	}
 
 	public synchronized List<BorrowRecord> findActiveByAccount(Long id) {

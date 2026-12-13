@@ -83,7 +83,7 @@
 <c:forEach var="r" items="${pendingRecords}">
 <div class="card"><p><c:out value="${r.accountName}"/> — <c:out value="${r.bookTitle}"/></p>
 <form method="post" action="${pageContext.request.contextPath}/borrow/pickup/${r.id}">
-<input name="code" required pattern="[0-9]{6}" maxlength="6" placeholder="Mã lấy sách"/><button type="submit">Xác nhận giao sách</button></form></div>
+<input name="code" required pattern="[0-9]{5}" maxlength="5" placeholder="Mã lấy sách"/><button type="submit">Xác nhận giao sách</button></form></div>
 </c:forEach>
 <h3>Phiếu đang mượn / quá hạn</h3>
 						<table>

@@ -16,6 +16,9 @@ public class BorrowRecord {
 
 	public String getPickupCode() { return pickupCode; }
 	public void setPickupCode(String code) { pickupCode = code; }
+	public String getPickupDateText() {
+		return borrowDate == null ? "" : borrowDate.plusDays(1).format(java.time.format.DateTimeFormatter.ofPattern("'ngày' d 'tháng' M 'năm' yyyy"));
+	}
 	public boolean isPending() { return "PENDING".equals(status); }
 
 	public Long getId() {

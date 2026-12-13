@@ -32,7 +32,7 @@ public class BorrowController {
 		if (a == null)
 			return "redirect:/login";
 		m.addAttribute("account", a);
-		m.addAttribute("records", a.canManage() ? borrows.findActive() : borrows.findActiveByAccount(a.getId()));
+		m.addAttribute("records", a.canManage() ? borrows.findActive() : borrows.findOpenByAccount(a.getId()));
 		return "borrow/active";
 	}
 
@@ -79,7 +79,9 @@ public class BorrowController {
 		try {
 			BorrowRecord record = borrows.requestBorrow(a.getId(), bookId, notes);
 			ra.addFlashAttribute("success", "Đã đăng ký mượn sách.");
-			return "redirect:/borrow/detail/" + record.getId();
+			ra.addFlashAttribute("pickupCode", record.getPickupCode());
+			ra.addFlashAttribute("pickupDateText", record.getPickupDateText());
+			return "redirect:/books";
 		} catch (RuntimeException e) {
 			ra.addFlashAttribute("error", e.getMessage());
 		}

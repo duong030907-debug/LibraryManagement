@@ -76,7 +76,7 @@
 		</header>
 
 		<main class="main-container">
-<c:if test="${showPickupCode}"><div class="card"><h2>Mã lấy sách: ${record.pickupCode}</h2><p>Đưa mã này cho thủ thư khi nhận sách.</p></div></c:if>
+<c:if test="${showPickupCode}"><div class="card"><h2>Mã mượn sách: #${record.pickupCode}</h2><p>Đưa mã này cho thủ thư khi nhận sách.</p><p>Lấy sách vào 7h-11h30 hoặc 13h-17h ${record.pickupDateText}.</p></div></c:if>
 			<div class="breadcrumb">
 				<i class="bi bi-house-door"></i> <span>/</span> <a
 					href="${pageContext.request.contextPath}/borrow/history">Lịch
