@@ -17,7 +17,7 @@
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet"
-	href="${pageContext.request.contextPath}/static/app.css?v=20261129-admin-layout">
+	href="${pageContext.request.contextPath}/static/app.css?v=20261213-borrow-chart">
 </head>
 <body>
 	<div class="app">
@@ -93,7 +93,32 @@
 								₫</strong>
 						</div>
 					</div>
-					<div class="admin-panel admin-table-wrap" style="margin-top: 16px">
+					<div class="admin-panel borrow-chart-panel">
+    <div class="borrow-chart-heading">
+        <div><h3>Lượt mượn sách trong tháng</h3><p>Tổng lượt mượn: <strong>${chartTotal}</strong> · Không tính phiếu chưa lấy sách.</p></div>
+        <form method="get" action="${pageContext.request.contextPath}/admin/reports" class="borrow-chart-filter">
+            <label for="chartMonth">Tháng / năm</label>
+            <input id="chartMonth" type="month" name="month" value="${chartMonth}" required />
+            <button class="button secondary" type="submit">Xem thống kê</button>
+        </form>
+    </div>
+    <c:if test="${not empty chartError}"><p class="muted"><c:out value="${chartError}"/></p></c:if>
+    <c:if test="${chartTotal eq 0}"><p class="muted">Không có lượt mượn trong tháng này.</p></c:if>
+    <div class="borrow-chart" role="group" aria-label="Biểu đồ lượt mượn theo tuần">
+        <c:forEach var="week" items="${chartWeeks}">
+            <div class="borrow-chart-column">
+                <div class="borrow-chart-track">
+                    <div class="borrow-chart-bar" style="height:${week.percent}%">
+                        <strong class="borrow-chart-value">${week.count}</strong>
+                    </div>
+                </div>
+                <strong>${week.label}</strong>
+                <small>Ngày ${week.days}</small>
+            </div>
+        </c:forEach>
+    </div>
+</div>
+<div class="admin-panel admin-table-wrap" style="margin-top: 16px">
 						<h3>Tình trạng kho sách</h3>
 						<table>
 							<thead><tr><th>Chỉ tiêu</th><th>Số lượng</th><th>Ý nghĩa</th></tr></thead>
