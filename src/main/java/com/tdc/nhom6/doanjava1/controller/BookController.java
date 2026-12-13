@@ -61,7 +61,7 @@ public class BookController {
 		return "books/form";
 	}
 
-	@PostMapping("/add")
+	@PostMapping({"", "/add"})
 	public String addPost(@ModelAttribute Book b, HttpSession s, RedirectAttributes ra) {
 		if (!manager(s))
 			return "redirect:/books";
@@ -72,11 +72,6 @@ public class BookController {
 			ra.addFlashAttribute("error", e.getMessage());
 		}
 		return "redirect:/books";
-	}
-
-	@PostMapping
-	public String create(@ModelAttribute Book b, HttpSession s, RedirectAttributes ra) {
-		return addPost(b, s, ra);
 	}
 
 	@GetMapping({ "/edit/{id}", "/{id}/edit" })
@@ -91,7 +86,7 @@ public class BookController {
 		return "books/form";
 	}
 
-	@PostMapping("/edit/{id}")
+	@PostMapping({"/edit/{id}", "/{id}"})
 	public String editPost(@PathVariable Long id, @ModelAttribute Book b, HttpSession s, RedirectAttributes ra) {
 		if (!manager(s))
 			return "redirect:/books";
@@ -102,11 +97,6 @@ public class BookController {
 			ra.addFlashAttribute("error", e.getMessage());
 		}
 		return "redirect:/books";
-	}
-
-	@PostMapping("/{id}")
-	public String update(@PathVariable Long id, @ModelAttribute Book b, HttpSession s, RedirectAttributes ra) {
-		return editPost(id, b, s, ra);
 	}
 
 	@PostMapping("/{id}/cover")
@@ -130,7 +120,7 @@ public class BookController {
 		if (!manager(s))
 			return "redirect:/books";
 		try {
-			books.delete(id);
+			borrows.deleteBook(id);
 			ra.addFlashAttribute("success", "Đã xóa sách!");
 		} catch (RuntimeException e) {
 			ra.addFlashAttribute("error", e.getMessage());
