@@ -1,128 +1,129 @@
-# LibraryManagement — Current Features
+# LibraryManagement — Các chức năng hiện có
 
-Source baseline: `main` at `5e5c60fa11c39dedd0fe001ebda3c50b8c00598d` (2026-12-13). This inventory describes implemented source code, not a certification that every workflow has been runtime-tested.
+Tài liệu mô tả mã nguồn đã triển khai, dựa trên nhánh main được khảo sát ngày 13/12/2026. Các luồng nghiệp vụ chưa được kiểm thử đầy đủ khi chạy ứng dụng.
 
-## 1. Accounts and access
+## 1. Tài khoản và phân quyền
 
-- Registration, login, logout and personal profile.
-- Session-based authentication and BCrypt password hashing.
-- Three roles: STUDENT (member), LIBRARIAN (staff), ADMIN.
-- Active/disabled accounts.
-- Staff can list users and inspect individual borrowing histories.
-- Admin can create and edit accounts, update passwords and roles, promote/demote librarians, disable and reactivate accounts.
-- Controllers provide `isLoggedIn`, `isAdmin` and `canManage` to JSP.
+- Đăng ký, đăng nhập, đăng xuất và xem thông tin cá nhân.
+- Xác thực bằng session, mã hóa mật khẩu BCrypt.
+- Ba vai trò: STUDENT (thành viên), LIBRARIAN (thủ thư), ADMIN (quản trị viên).
+- Quản lý trạng thái kích hoạt/vô hiệu hóa tài khoản.
+- Thủ thư và quản trị viên xem danh sách người dùng và lịch sử mượn của từng người.
+- Quản trị viên tạo, sửa tài khoản, cập nhật mật khẩu và vai trò, thăng/hạ cấp thủ thư, vô hiệu hóa và kích hoạt lại tài khoản.
+- Controller cung cấp các biến `isLoggedIn`, `isAdmin`, `canManage` cho JSP.
 
-## 2. Book catalog
+## 2. Danh mục sách
 
-- Browse books in grid/list layouts, search by keyword, filter by category or availability.
-- Book detail modal and borrowing action.
-- Book metadata including title, author, category, publisher, publication year and description.
-- Cover image upload and serving.
-- Staff can add, edit and delete books and manage copy quantities.
-- Deletion is blocked for books with borrowing history.
-- Available copies are tracked separately from total copies.
+- Xem sách dạng lưới hoặc danh sách, tìm kiếm theo từ khóa, lọc thể loại và tình trạng còn sách.
+- Popup chi tiết sách và đăng ký mượn.
+- Thông tin sách: tên, tác giả, thể loại, nhà xuất bản, năm xuất bản và mô tả.
+- Tải lên và hiển thị ảnh bìa.
+- Thủ thư và quản trị viên thêm, sửa, xóa sách và quản lý số lượng bản sách.
+- Không cho xóa sách đã có lịch sử mượn.
+- Theo dõi riêng tổng số bản sách và số bản còn khả dụng.
 
-## 3. Borrowing registration and pickup
+## 3. Đăng ký mượn và nhận sách
 
-1. Signed-in member registers to borrow an available book, optionally adding notes.
-2. System reserves one copy, creates a PENDING record and generates a five-digit pickup code.
-3. Registration success popup displays the code and next-day pickup schedule: 07:00–11:30 or 13:00–17:00.
-4. Member can revisit the code in borrowing views.
-5. Staff selects the pending record and enters the pickup code.
-6. Valid confirmation changes status to ACTIVE, sets actual borrowing date and a 14-day due date, clears the pickup code and generates a return code.
+1. Thành viên đăng nhập, đăng ký mượn sách còn khả dụng và có thể nhập ghi chú.
+2. Hệ thống giữ trước một bản sách, tạo phiếu PENDING và sinh mã lấy sách gồm 5 chữ số.
+3. Popup đăng ký thành công hiển thị mã và lịch lấy sách vào ngày hôm sau: 07:00–11:30 hoặc 13:00–17:00.
+4. Thành viên có thể xem lại mã trong các trang mượn sách.
+5. Thủ thư chọn phiếu chưa lấy và nhập mã xác nhận.
+6. Mã hợp lệ chuyển phiếu sang ACTIVE, cập nhật ngày mượn thực tế, hạn trả sau 14 ngày, xóa mã lấy sách và tạo mã trả sách.
 
-Unavailable books and duplicate pending/active loans for the same member and book are rejected. Invalid pickup codes do not change the record.
+Không cho đăng ký sách đã hết hoặc đăng ký trùng sách đang mượn/chưa lấy của cùng thành viên. Mã lấy sách sai không làm thay đổi phiếu.
 
-## 4. Active loans and history
+## 4. Trang đang mượn và lịch sử
 
-- Active page includes pending and active records.
-- Members see their own records; Admin and Librarian see all records.
-- History includes all statuses within the user's permitted scope.
-- Search by book title, borrower name, exact record ID, pickup code or return code; optional leading # is accepted.
-- Detail page shows book, borrower, dates, status, notes and fine information.
-- Detail controller restricts direct code display to the record owner.
-- Staff can access an overdue list.
-- Staff can create borrowing records on behalf of users, edit active due dates/notes and delete records. Deleting an open record restores a reserved copy.
+- Trang Đang mượn hiển thị phiếu chưa lấy và đang mượn.
+- Thành viên chỉ xem phiếu của mình; thủ thư và quản trị viên xem tất cả.
+- Trang Lịch sử hiển thị mọi trạng thái trong phạm vi quyền của người dùng.
+- Tìm kiếm theo tên sách, tên người mượn, mã phiếu, mã lấy hoặc mã trả sách; hỗ trợ tiền tố #.
+- Chi tiết phiếu gồm sách, người mượn, ngày tháng, trạng thái, ghi chú và tiền phạt.
+- Controller giới hạn hiển thị trực tiếp mã tại trang chi tiết cho chủ phiếu.
+- Thủ thư và quản trị viên xem danh sách quá hạn.
+- Nhân viên có thể tạo phiếu thay người dùng, sửa hạn trả/ghi chú của phiếu đang mượn và xóa phiếu. Xóa phiếu chưa đóng hoàn lại một bản sách khả dụng.
 
-## 5. Returns and fines
+## 5. Trả sách và tiền phạt
 
-- Five-digit return code is generated upon pickup confirmation (also for seeded active loans).
-- Staff confirmation dialogs request the relevant pickup or return code.
-- Server validates record status, code and staff permission before return.
-- Successful return records the date, clears the code and restores one available copy.
-- Late returns incur 2,000 VND per overdue day.
-- Fine payment records a paid flag; no payment gateway is integrated.
-- Success/error flash messages are used for operations.
+- Sinh mã trả sách 5 chữ số khi xác nhận lấy sách, kể cả các phiếu đang mượn được tạo sẵn trong dữ liệu mẫu.
+- Popup xác nhận yêu cầu mã lấy hoặc mã trả tương ứng.
+- Máy chủ kiểm tra trạng thái, mã và quyền nhân viên trước khi xác nhận trả.
+- Trả thành công cập nhật ngày trả, xóa mã trả và hoàn lại một bản sách khả dụng.
+- Phạt trả trễ 2.000 đồng/ngày quá hạn.
+- Thanh toán phạt chỉ cập nhật trạng thái đã thanh toán, chưa tích hợp cổng thanh toán.
+- Thông báo thành công hoặc thất bại khi thực hiện thao tác.
 
-| Status | Vietnamese label | Meaning |
+| Trạng thái | Nhãn hiển thị | Ý nghĩa |
 | --- | --- | --- |
-| PENDING | Chưa lấy | Reserved, awaiting pickup |
-| ACTIVE | Đang mượn | Collected and not returned |
-| RETURNED | Đã trả | Returned on time |
-| RETURNED_LATE | Trả trễ | Returned late |
+| PENDING | Chưa lấy | Đã giữ sách, chờ nhận |
+| ACTIVE | Đang mượn | Đã nhận, chưa trả |
+| RETURNED | Đã trả | Trả đúng hạn |
+| RETURNED_LATE | Trả trễ | Trả sau hạn |
 
-Overdue is derived from an ACTIVE record's due date, not a separate stored status.
+Quá hạn được xác định từ hạn trả của phiếu ACTIVE, không phải trạng thái lưu riêng.
 
-## 6. Digital documents
+## 6. Tài liệu số
 
-- Public document catalog.
-- Signed-in users can upload PDF, DOC and DOCX files (documented limit: 50 MB).
-- Metadata: title, author, description and document type.
-- PDF inline viewing and file downloads; download counts are tracked.
-- Staff can edit metadata, replace files and delete documents.
+- Danh mục tài liệu công khai.
+- Người đã đăng nhập có thể tải lên PDF, DOC, DOCX (giới hạn được ghi trong README: 50 MB).
+- Thông tin tài liệu: tên, tác giả, mô tả, loại tài liệu.
+- Xem PDF trực tiếp, tải tệp và thống kê lượt tải.
+- Thủ thư và quản trị viên sửa thông tin, thay tệp và xóa tài liệu.
 
-## 7. Administration and reports
+## 7. Trung tâm quản trị và báo cáo
 
-The administration landing route redirects to reports. Staff management pages include books, borrowing, users, documents and reports.
+Trang quản trị mặc định chuyển đến báo cáo. Các mục quản lý gồm sách, mượn trả, người dùng, tài liệu và báo cáo.
 
-Current report data:
-- Total book titles and copies.
-- Available copies and unavailable copies (total minus available, including reservations).
-- Current-month borrowing count, excluding pending reservations.
-- Current-month return count.
-- Current overdue count.
-- Total collected fines (paid records).
-- Top ten most-borrowed books, excluding pending reservations.
+Dữ liệu thống kê hiện có:
 
-## 8. Main pages and routes
+- Tổng số đầu sách và bản sách.
+- Số bản khả dụng và không khả dụng (tổng trừ số còn, bao gồm sách đã giữ trước).
+- Số lượt mượn trong tháng, không tính phiếu chưa lấy.
+- Số lượt trả trong tháng.
+- Số phiếu đang quá hạn.
+- Tổng tiền phạt đã thu.
+- Top 10 sách được mượn nhiều nhất, không tính phiếu chưa lấy.
 
-| Route | Purpose |
+## 8. Các đường dẫn chính
+
+| Đường dẫn | Chức năng |
 | --- | --- |
-| /login, /register, /logout, /profile | Accounts |
-| /books | Book catalog |
-| /borrow/active | Pending and active loans |
-| /borrow/history | Borrowing history |
-| /borrow/detail/{id} | Record details |
-| /borrow/overdue | Staff overdue list |
-| /documents | Digital catalog |
-| /documents/upload | Upload form |
-| /documents/download/{id} | File delivery |
-| /admin/books | Staff book management |
-| /admin/borrowing | Staff loan management |
-| /admin/users | User management |
-| /admin/users/{id}/history | Individual user history |
-| /admin/documents | Staff document management |
-| /admin/reports | Reports |
+| /login, /register, /logout, /profile | Tài khoản |
+| /books | Danh mục sách |
+| /borrow/active | Phiếu chưa lấy và đang mượn |
+| /borrow/history | Lịch sử mượn |
+| /borrow/detail/{id} | Chi tiết phiếu |
+| /borrow/overdue | Danh sách quá hạn dành cho nhân viên |
+| /documents | Danh mục tài liệu số |
+| /documents/upload | Tải lên tài liệu |
+| /documents/download/{id} | Xem hoặc tải tệp |
+| /admin/books | Quản lý sách |
+| /admin/borrowing | Quản lý mượn trả |
+| /admin/users | Quản lý người dùng |
+| /admin/users/{id}/history | Lịch sử từng người dùng |
+| /admin/documents | Quản lý tài liệu |
+| /admin/reports | Báo cáo |
 
-## 9. Architecture and interface
+## 9. Kiến trúc và giao diện
 
 - Java 17, Spring MVC 5, JSP/JSTL, Maven WAR, Tomcat 9.
-- Java base package: `com.tdc.nhom6.doanjava1`.
-- Controllers: Admin, Auth, Book, Borrow, Document.
-- Services: Account, Book, Borrow, Document.
-- Models: Account, Book, BorrowRecord, DigitalDocument.
-- Vietnamese interface, shared `static/app.css` and `static/app.js`, Bootstrap Icons.
-- In-memory services and demo seed data; no database or additional persistence layer.
-- Build with `mvn clean package`; deploy the WAR to Tomcat 9 (see README).
+- Package Java gốc: `com.tdc.nhom6.doanjava1`.
+- Controller: Admin, Auth, Book, Borrow, Document.
+- Service: Account, Book, Borrow, Document.
+- Model: Account, Book, BorrowRecord, DigitalDocument.
+- Giao diện tiếng Việt, CSS và JavaScript dùng chung tại `static/app.css` và `static/app.js`, biểu tượng Bootstrap Icons.
+- Lưu dữ liệu trong bộ nhớ và có dữ liệu mẫu, không sử dụng cơ sở dữ liệu.
+- Build bằng `mvn clean package`, triển khai WAR trên Tomcat 9 (xem README).
 
-## 10. Limitations and planned features
+## 10. Giới hạn và chức năng dự kiến
 
-- All data and uploaded files reset on application restart.
-- Pickup opening hours are informational; no automatic reservation expiry.
-- Codes are generated randomly per record, not guaranteed globally unique; confirmation uses the record ID and code.
-- The current statistics are aggregate counts and rankings. A monthly borrowing bar chart is planned.
-- Book comments and ratings (1–10) are planned, not implemented.
-- User feedback and staff feedback management are planned, not implemented.
-- This documentation is based on static source inspection. Maven, JSP compilation and browser workflows still need verification.
+- Dữ liệu và tệp tải lên bị đặt lại khi khởi động lại ứng dụng.
+- Giờ lấy sách chỉ mang tính thông báo, chưa tự động hết hạn giữ sách.
+- Mã được sinh ngẫu nhiên theo phiếu, không bảo đảm duy nhất toàn hệ thống; xác nhận dựa trên mã phiếu và mã xác nhận.
+- Thống kê hiện tại là số liệu tổng hợp và bảng xếp hạng; biểu đồ cột mượn sách trong tháng là chức năng dự kiến.
+- Bình luận và đánh giá sách từ 1 đến 10: chưa triển khai.
+- Gửi phản hồi và quản lý phản hồi: chưa triển khai.
+- Tài liệu dựa trên kiểm tra mã nguồn tĩnh; cần kiểm thử Maven, biên dịch JSP và các luồng trên trình duyệt.
 
-Keep the Controller–Service–Model architecture simple for coursework. Implement future features in separate pull requests based on the latest main branch.
+Giữ kiến trúc Controller–Service–Model đơn giản, phù hợp đồ án. Mỗi chức năng mới nên được triển khai trong pull request riêng dựa trên main mới nhất.
