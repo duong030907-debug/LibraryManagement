@@ -110,22 +110,25 @@ public class BorrowController {
 		} catch (RuntimeException e) {
 			ra.addFlashAttribute("error", e.getMessage());
 		}
-		return "history".equals(from) ? "redirect:/borrow/history" : "redirect:/borrow/active";
+		return "admin".equals(from) ? "redirect:/admin/borrowing"
+				: "history".equals(from) ? "redirect:/borrow/history" : "redirect:/borrow/active";
 	}
 
 	@PostMapping("/pickup/{id}")
-	public String pickup(@PathVariable Long id, @RequestParam String code, HttpSession s, RedirectAttributes ra) {
+	public String pickup(@PathVariable Long id, @RequestParam String code,
+			@RequestParam(required = false) String from, HttpSession s, RedirectAttributes ra) {
 		Account a = (Account) s.getAttribute("currentUser");
 		if (a == null || !a.canManage()) return "redirect:/login";
 		try {
 			borrows.confirmPickup(id, code);
 			ra.addFlashAttribute("success", "Đã xác nhận giao sách.");
 		} catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
-		return "redirect:/borrow/active";
+		return "admin".equals(from) ? "redirect:/admin/borrowing" : "redirect:/borrow/active";
 	}
 
 	@PostMapping("/return/{id}")
-	public String returnBook(@PathVariable Long id, @RequestParam(required=false) String code, HttpSession s, RedirectAttributes ra) {
+	public String returnBook(@PathVariable Long id, @RequestParam(required=false) String code,
+			@RequestParam(required = false) String from, HttpSession s, RedirectAttributes ra) {
 		Account a = (Account) s.getAttribute("currentUser");
 		if (a == null || !a.canManage())
 			return "redirect:/login";
@@ -137,7 +140,7 @@ public class BorrowController {
 		} catch (RuntimeException e) {
 			ra.addFlashAttribute("error", e.getMessage());
 		}
-		return "redirect:/borrow/active";
+		return "admin".equals(from) ? "redirect:/admin/borrowing" : "redirect:/borrow/active";
 	}
 
 	@PostMapping("/pay-fine/{id}")
@@ -157,6 +160,6 @@ public class BorrowController {
 
 	@PostMapping("/{recordId}/return")
 	public String legacyReturn(@PathVariable Long recordId, @RequestParam(required=false) String code, HttpSession s, RedirectAttributes ra) {
-		return returnBook(recordId, code, s, ra);
+		return returnBook(recordId, code, null, s, ra);
 	}
 }
