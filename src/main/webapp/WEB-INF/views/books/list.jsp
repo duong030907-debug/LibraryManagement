@@ -15,7 +15,7 @@
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet"
-	href="${pageContext.request.contextPath}/static/app.css?v=20261129-book-cover-url">
+	href="${pageContext.request.contextPath}/static/app.css?v=20261213-popup-a4">
 </head>
 <body>
 	<div class="app">
@@ -402,7 +402,7 @@
 					aria-label="Đóng" onclick="closeBookDetail()">
 					<i class="bi bi-x-lg"></i>
 				</button>
-				<div id="modalCoverContainer"></div>
+				<div id="modalCoverContainer" class="detail-cover-frame"></div>
 				<div class="detail-content">
 					<span class="genre-tag" id="modalCategory"></span>
 					<h1 id="modalTitle"></h1>
@@ -474,15 +474,11 @@
       var img = document.createElement('img');
       img.src = imagePath || (ctxPath + '/books/' + id + '/cover');
       img.className = 'book-cover-img';
-      img.style.height = '100%';
-      img.style.minHeight = '420px';
       img.alt = title;
       coverContainer.appendChild(img);
     } else {
       var cov = document.createElement('div');
       cov.className = 'book-cover ' + coverStyle;
-      cov.style.height = '100%';
-      cov.style.minHeight = '420px';
       var art = document.createElement('div');
       art.className = 'cover-art';
       var top = document.createElement('div');
