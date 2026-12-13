@@ -94,12 +94,10 @@ public class BookController {
 	}
 
 	@GetMapping({ "/add", "/new" })
-	public String add(HttpSession s, Model m) {
+	public String add(HttpSession s) {
 		if (!manager(s))
 			return "redirect:/books";
-		m.addAttribute("account", s.getAttribute("currentUser"));
-		m.addAttribute("book", new Book());
-		return "books/form";
+		return "redirect:/admin/books/new";
 	}
 
 	@PostMapping({"", "/add"})
@@ -116,15 +114,13 @@ public class BookController {
 	}
 
 	@GetMapping({ "/edit/{id}", "/{id}/edit" })
-	public String edit(@PathVariable Long id, HttpSession s, Model m) {
+	public String edit(@PathVariable Long id, HttpSession s) {
 		if (!manager(s))
 			return "redirect:/books";
 		Book b = books.findById(id);
 		if (b == null)
 			return "redirect:/books";
-		m.addAttribute("account", s.getAttribute("currentUser"));
-		m.addAttribute("book", b);
-		return "books/form";
+		return "redirect:/admin/books/" + id + "/edit";
 	}
 
 	@PostMapping({"/edit/{id}", "/{id}"})
@@ -153,7 +149,7 @@ public class BookController {
 		} catch (Exception e) {
 			ra.addFlashAttribute("error", e.getMessage());
 		}
-		return "redirect:/books/edit/" + id;
+		return "redirect:/admin/books/" + id + "/edit";
 	}
 
 	@PostMapping({ "/delete/{id}", "/{id}/delete" })

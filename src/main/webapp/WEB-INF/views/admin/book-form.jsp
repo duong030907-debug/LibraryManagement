@@ -68,7 +68,9 @@
 					</div>
 					<span class="pill blue"><i class="bi bi-shield-check"></i> ${account.role}</span>
 				</div>
-				<section class="admin-section">
+				<c:if test="${not empty success}"><p class="notice" role="status"><c:out value="${success}"/></p></c:if>
+                <c:if test="${not empty error}"><p class="notice" role="alert"><c:out value="${error}"/></p></c:if>
+                <section class="admin-section">
 					<div class="admin-section-head">
 						<div><div class="eyebrow">THÔNG TIN SÁCH</div><h2>Thông tin đầu sách</h2></div>
 						<a class="button secondary" href="${pageContext.request.contextPath}/admin/books"><i class="bi bi-arrow-left"></i> Về danh mục</a>
