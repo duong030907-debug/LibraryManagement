@@ -60,16 +60,6 @@
 			</div>
 		</header>
 		<main class="admin-shell">
-			<c:if test="${not empty success}">
-				<p class="notice" role="status">
-					<c:out value="${success}" />
-				</p>
-			</c:if>
-			<c:if test="${not empty error}">
-				<p class="notice" role="alert" style="color: #b91c1c">
-					<c:out value="${error}" />
-				</p>
-			</c:if>
 			<aside class="admin-sidebar">
 				<div class="admin-sidebar-label">WORKSPACE</div>
 				<a
@@ -103,6 +93,16 @@
 				</div>
 			</aside>
 			<div class="admin-content">
+				<c:if test="${not empty success}">
+					<p class="notice" role="status">
+						<c:out value="${success}" />
+					</p>
+				</c:if>
+				<c:if test="${not empty error}">
+					<p class="notice" role="alert" style="color: #b91c1c">
+						<c:out value="${error}" />
+					</p>
+				</c:if>
 				<div class="admin-content-top">
 					<div>
 						<span class="eyebrow">LIBRARY CONTROL CENTER</span>
@@ -122,7 +122,13 @@
 						</div>
 						<div class="admin-actions">
 							<span class="pill ${overdueCount gt 0 ? 'red' : 'green'}">${overdueCount}
-								quá hạn</span><a class="button primary"
+								quá hạn</span>
+							<button type="button" class="button primary"
+								data-action="${pageContext.request.contextPath}/borrow/update-by-code"
+								onclick="openLoanCode({action: this.dataset.action}, null)">
+								<i class="bi bi-keyboard"></i> Nhập mã mượn/trả
+							</button>
+							<a class="button primary"
 								href="${pageContext.request.contextPath}/admin/borrowing/new">Tạo
 								phiếu mượn</a>
 						</div>
@@ -296,6 +302,7 @@
 			style="max-width: 420px; padding: 24px">
 			<h2 id="loanCodeTitle">Xác nhận</h2>
 			<form id="loanCodeForm" method="post">
+				<input type="hidden" name="from" value="admin" />
 				<label for="loanCode">Nhập mã 5 chữ số</label><input id="loanCode"
 					name="code" required pattern="[0-9]{5}" maxlength="5"
 					inputmode="numeric" autocomplete="off"
@@ -309,8 +316,8 @@
 	<script>
 		function openLoanCode(form, pickup) {
 			var modal = document.getElementById('loanCodeModal');
-			document.getElementById('loanCodeTitle').textContent = pickup ? 'Xác nhận giao sách'
-					: 'Xác nhận trả sách';
+			document.getElementById('loanCodeTitle').textContent = pickup === null ? 'Nhập mã mượn/trả'
+					: pickup ? 'Xác nhận giao sách' : 'Xác nhận trả sách';
 			document.getElementById('loanCodeForm').action = form.action;
 			document.getElementById('loanCode').value = '';
 			modal.classList.add('open');
