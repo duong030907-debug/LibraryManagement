@@ -56,6 +56,7 @@ public class BorrowController {
 			return "redirect:/borrow/history";
 		m.addAttribute("account", a);
 		m.addAttribute("record", r);
+		m.addAttribute("showPickupCode", r.isPending() && r.getAccountId().equals(a.getId()));
 		return "borrow/detail";
 	}
 
@@ -76,12 +77,24 @@ public class BorrowController {
 		if (a == null)
 			return "redirect:/login";
 		try {
-			borrows.requestBorrow(a.getId(), bookId, notes);
-			ra.addFlashAttribute("success", "Đã mượn sách thành công! Hạn trả: 14 ngày.");
+			BorrowRecord record = borrows.requestBorrow(a.getId(), bookId, notes);
+			ra.addFlashAttribute("success", "Đã đăng ký mượn sách.");
+			return "redirect:/borrow/detail/" + record.getId();
 		} catch (RuntimeException e) {
 			ra.addFlashAttribute("error", e.getMessage());
 		}
 		return "redirect:/books";
+	}
+
+	@PostMapping("/pickup/{id}")
+	public String pickup(@PathVariable Long id, @RequestParam String code, HttpSession s, RedirectAttributes ra) {
+		Account a = (Account) s.getAttribute("currentUser");
+		if (a == null || !a.canManage()) return "redirect:/login";
+		try {
+			borrows.confirmPickup(id, code);
+			ra.addFlashAttribute("success", "Đã xác nhận giao sách.");
+		} catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
+		return "redirect:/admin/borrowing";
 	}
 
 	@PostMapping("/return/{id}")

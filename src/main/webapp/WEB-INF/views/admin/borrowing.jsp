@@ -79,7 +79,13 @@
 						<div class="admin-actions"><span class="pill ${overdueCount gt 0 ? 'red' : 'green'}">${overdueCount} quá hạn</span><a class="button primary" href="${pageContext.request.contextPath}/admin/borrowing/new">Tạo phiếu mượn</a></div>
 					</div>
 					<div class="admin-panel admin-table-wrap">
-						<h3>Phiếu đang mượn / quá hạn</h3>
+						<h3>Phiếu chờ lấy sách</h3>
+<c:forEach var="r" items="${pendingRecords}">
+<div class="card"><p><c:out value="${r.accountName}"/> — <c:out value="${r.bookTitle}"/></p>
+<form method="post" action="${pageContext.request.contextPath}/borrow/pickup/${r.id}">
+<input name="code" required pattern="[0-9]{6}" maxlength="6" placeholder="Mã lấy sách"/><button type="submit">Xác nhận giao sách</button></form></div>
+</c:forEach>
+<h3>Phiếu đang mượn / quá hạn</h3>
 						<table>
 							<thead>
 								<tr>
@@ -152,7 +158,8 @@
 												<c:when test="${r.overdue}">
 													<span class="pill red">Quá hạn</span>
 												</c:when>
-												<c:when test="${r.status eq 'ACTIVE'}">
+												<c:when test="${r.pending}">Chờ lấy sách</c:when>
+<c:when test="${r.status eq 'ACTIVE'}">
 													<span class="pill blue">Đang mượn</span>
 												</c:when>
 												<c:when test="${r.status eq 'RETURNED_LATE'}">
