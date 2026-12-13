@@ -9,6 +9,23 @@ public class FeedbackService {
     private final List<Feedback> items = new ArrayList<>();
     private long nextId = 1;
 
+    public FeedbackService() {
+        seed("Đề xuất bổ sung sách Java", "Thư viện nên bổ sung thêm giáo trình Java nâng cao.", false);
+        seed("Cập nhật giờ mở cửa", "Mong thư viện thông báo giờ mở cửa cuối tuần rõ hơn.", false);
+        seed("Khu vực đọc sách", "Đề nghị bổ sung ổ cắm điện tại bàn đọc.", false);
+        seed("Lỗi tìm kiếm", "Một số từ khóa tìm sách chưa cho kết quả như mong đợi.", false);
+        seed("Tài liệu học tập", "Mong có thêm tài liệu thực hành cấu trúc dữ liệu.", false);
+        seed("Hướng dẫn mượn sách", "Đề nghị có hướng dẫn sử dụng mã lấy sách.", true);
+        seed("Chất lượng phục vụ", "Nhân viên hướng dẫn nhiệt tình và dễ hiểu.", true);
+        seed("Sắp xếp danh mục", "Danh mục sách mới dễ theo dõi hơn trước.", true);
+    }
+
+    private void seed(String title, String content, boolean resolved) {
+        Feedback f = new Feedback(nextId++, title, content);
+        if (resolved) f.setHandledBy("Library Administrator");
+        items.add(0, f);
+    }
+
     public synchronized void send(Account account, String title, String content) {
         requireActive(account);
         title = title == null ? "" : title.strip();

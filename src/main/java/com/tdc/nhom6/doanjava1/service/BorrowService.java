@@ -27,11 +27,47 @@ public class BorrowService {
 		LocalDate today = LocalDate.now();
 		seedRecord(2L, 1L, today.minusDays(2), today.plusDays(12), null, "ACTIVE", "Đang mượn");
 		seedRecord(3L, 3L, today.minusDays(20), today.minusDays(6), null, "ACTIVE", "Quá hạn - cần nhắc trả");
-		seedRecord(4L, 2L, today.minusDays(12), today.minusDays(2), today.minusDays(1), "RETURNED_LATE", "Đã trả trễ");
+		seedRecord(4L, 2L, today.minusDays(16), today.minusDays(2), today.minusDays(1), "RETURNED_LATE", "Đã trả trễ");
 		seedRecord(5L, 5L, today.minusDays(8), today.plusDays(6), null, "ACTIVE", "Đang mượn");
-		seedRecord(6L, 4L, today.minusDays(30), today.minusDays(16), today.minusDays(18), "RETURNED_LATE", "Đã thanh toán tiền phạt");
-		seedRecord(2L, 3L, today.minusDays(40), today.minusDays(26), today.minusDays(28), "RETURNED_LATE", "Lịch sử mượn");
+		seedRecord(6L, 4L, today.minusDays(30), today.minusDays(16), today.minusDays(13), "RETURNED_LATE", "Đã thanh toán tiền phạt");
+		seedRecord(2L, 3L, today.minusDays(40), today.minusDays(26), today.minusDays(28), "RETURNED", "Lịch sử mượn");
 		seedRecord(3L, 1L, today.minusDays(5), today.plusDays(9), null, "ACTIVE", "Đang mượn");
+
+		// Open loans, including both overdue and pending pickup.
+		seedRecord(2L, 6L, today.minusDays(19), today.minusDays(5), null, "ACTIVE", "Quá hạn");
+		seedRecord(7L, 8L, today.minusDays(1), today.plusDays(13), null, "ACTIVE", "Đang mượn");
+		seedRecord(8L, 10L, today.minusDays(17), today.minusDays(3), null, "ACTIVE", "Quá hạn");
+		seedRecord(9L, 11L, today.minusDays(3), today.plusDays(11), null, "ACTIVE", "Đang mượn");
+		seedRecord(10L, 12L, today, today.plusDays(14), null, "ACTIVE", "Đang mượn");
+		requestBorrow(2L, 7L, "Chờ lấy sách tại quầy");
+		requestBorrow(5L, 9L, "Chờ xác nhận lấy sách");
+		requestBorrow(11L, 14L, "Chờ lấy sách - bản cuối cùng");
+		requestBorrow(12L, 13L, "Chờ lấy sách");
+
+		// Completed loans make the demo reviewers eligible to rate the books.
+		seedRecord(2L, 2L, today.minusDays(9), today.plusDays(5), today.minusDays(2), "RETURNED", "Đã trả đúng hạn");
+		seedRecord(4L, 3L, today.minusDays(11), today.plusDays(3), today.minusDays(3), "RETURNED", "Đã trả đúng hạn");
+		seedRecord(5L, 3L, today.minusDays(24), today.minusDays(10), today.minusDays(6), "RETURNED_LATE", "Chưa thanh toán");
+		seedRecord(7L, 1L, today.minusDays(10), today.plusDays(4), today.minusDays(1), "RETURNED", "Đã trả đúng hạn");
+		seedRecord(8L, 5L, today.minusDays(13), today.plusDays(1), today.minusDays(4), "RETURNED", "Đã trả đúng hạn");
+		seedRecord(9L, 6L, today.minusDays(18), today.minusDays(4), today.minusDays(1), "RETURNED_LATE", "Đã thanh toán tiền phạt");
+		seedRecord(10L, 7L, today.minusDays(8), today.plusDays(6), today.minusDays(2), "RETURNED", "Đã trả đúng hạn");
+		seedRecord(11L, 10L, today.minusDays(7), today.plusDays(7), today.minusDays(1), "RETURNED", "Đã trả đúng hạn");
+		seedRecord(12L, 11L, today.minusDays(12), today.plusDays(2), today.minusDays(4), "RETURNED", "Đã trả đúng hạn");
+		seedRecord(13L, 13L, today.minusDays(12), today.plusDays(2), today.minusDays(3), "RETURNED", "Đã trả đúng hạn");
+
+		// Keep the current month and three past months populated on any startup date.
+		seedRecord(13L, 4L, today, today.plusDays(14), today, "RETURNED", "Đã trả trong ngày");
+		for (int month = 1; month <= 3; month++) {
+			YearMonth period = YearMonth.from(today).minusMonths(month);
+			for (int week = 0; week < 4; week++) {
+				for (int count = 0; count <= week % 3; count++) {
+					LocalDate date = period.atDay(1 + week * 7 + count);
+					seedRecord(4L + week, 1L + (month + week + count) % 13,
+						date, date.plusDays(14), date.plusDays(3), "RETURNED", "Lịch sử demo");
+				}
+			}
+		}
 	}
 
 	private void seedRecord(Long accountId, Long bookId, LocalDate borrowed, LocalDate due, LocalDate returned, String status, String notes) {
@@ -50,9 +86,10 @@ public class BorrowService {
 		if ("RETURNED_LATE".equals(status)) {
 			long days = Math.max(1, ChronoUnit.DAYS.between(due, returned));
 			record.setFineAmount(DAILY_FINE.multiply(BigDecimal.valueOf(days)));
-			record.setFinePaid(notes.contains("thanh toán"));
+			record.setFinePaid(notes.startsWith("Đã thanh toán"));
 		}
-		if ("ACTIVE".equals(status) && book.getAvailableCopies() > 0) books.changeAvailableCopies(bookId, -1);
+		if ("RETURNED".equals(status)) record.setFinePaid(true);
+		if ("ACTIVE".equals(status)) books.changeAvailableCopies(bookId, -1);
 		if ("ACTIVE".equals(status)) record.setReturnCode(newCode());
 		records.add(record);
 	}

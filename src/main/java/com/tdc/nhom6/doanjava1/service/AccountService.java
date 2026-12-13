@@ -26,6 +26,16 @@ public class AccountService {
 		seedAccount("student02", "student123", "Phạm Quốc Bảo", "quocbao@library.local", "STUDENT");
 		seedAccount("student03", "student123", "Võ Thu Hà", "thuha@library.local", "STUDENT");
 		seedAccount("student04", "student123", "Đặng Hoàng Long", "hoanglong@library.local", "STUDENT");
+		seedAccount("student05", "student123", "Nguyễn Thảo Linh", "thaolinh@library.local", "STUDENT");
+		seedAccount("student06", "student123", "Trần Đức Minh", "ducminh@library.local", "STUDENT");
+		seedAccount("student07", "student123", "Hoàng Gia Hân", "giahan@library.local", "STUDENT");
+		seedAccount("student08", "student123", "Bùi Khánh Nam", "khanhnam@library.local", "STUDENT");
+		seedAccount("student09", "student123", "Đỗ Ngọc Mai", "ngocmai@library.local", "STUDENT");
+		seedAccount("student10", "student123", "Lý Thanh Tùng", "thanhtung@library.local", "STUDENT");
+		seedAccount("student11", "student123", "Phan Minh Châu", "minhchau@library.local", "STUDENT");
+		seedAccount("student12", "student123", "Vũ Nhật Quang", "nhatquang@library.local", "STUDENT");
+		// Demo inactive account; no active loans.
+		accounts.get(ids.get()).setActive(false);
 	}
 
 	private void seedAccount(String username, String password, String fullName, String email, String role) {

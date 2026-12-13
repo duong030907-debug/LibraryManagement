@@ -12,10 +12,15 @@ public class DocumentService {
 	private final AtomicLong ids = new AtomicLong();
 
 	public DocumentService() {
-		seedDocument("Hướng dẫn sử dụng thư viện", "Phòng Thư viện", "Quy định mượn, trả và sử dụng tài liệu.", "GUIDE");
-		seedDocument("Nội quy phòng đọc", "Ban quản lý thư viện", "Các quy định dành cho bạn đọc tại phòng đọc.", "POLICY");
-		seedDocument("Đề cương Java cơ bản", "Bộ môn Công nghệ thông tin", "Tài liệu tham khảo về Java, OOP và collections.", "STUDY");
-		seedDocument("Hướng dẫn cấu trúc dữ liệu", "Khoa Công nghệ thông tin", "Tổng quan danh sách, ngăn xếp, hàng đợi và cây.", "STUDY");
+		seedDocument("Hướng dẫn sử dụng thư viện", "Phòng Thư viện", "Quy định mượn, trả và sử dụng tài liệu.", "OTHER");
+		seedDocument("Nội quy phòng đọc", "Ban quản lý thư viện", "Các quy định dành cho bạn đọc tại phòng đọc.", "OTHER");
+		seedDocument("Đề cương Java cơ bản", "Bộ môn Công nghệ thông tin", "Tài liệu tham khảo về Java, OOP và collections.", "TEXTBOOK");
+		seedDocument("Hướng dẫn cấu trúc dữ liệu", "Khoa Công nghệ thông tin", "Tổng quan danh sách, ngăn xếp, hàng đợi và cây.", "TEXTBOOK");
+		seedDocument("Nhập môn cơ sở dữ liệu", "Khoa Công nghệ thông tin", "Mô hình quan hệ, SQL và chuẩn hóa dữ liệu.", "TEXTBOOK");
+		seedDocument("Giáo trình lập trình web", "Bộ môn Lập trình", "HTML, CSS, HTTP và mô hình MVC.", "TEXTBOOK");
+		seedDocument("Báo cáo xây dựng hệ thống thư viện", "Nhóm demo", "Mô hình chức năng và thiết kế hệ thống quản lý thư viện.", "THESIS");
+		seedDocument("Báo cáo khảo sát trải nghiệm bạn đọc", "Nhóm demo", "Khảo sát giả lập về trải nghiệm sử dụng thư viện.", "THESIS");
+		seedDocument("Hướng dẫn trích dẫn tài liệu", "Phòng Thư viện", "Nguyên tắc trình bày tài liệu tham khảo.", "OTHER");
 	}
 
 	private void seedDocument(String title, String author, String description, String type) {
@@ -30,13 +35,15 @@ public class DocumentService {
 		document.setFileData(data);
 		document.setContentType("application/pdf");
 		document.setFileSize((long) data.length);
-		document.setDownloadCount(0L);
+		document.setDownloadCount((document.getId() * 7 + 3) % 31);
+		document.setUploadedAt(java.time.LocalDateTime.now().minusDays(document.getId() * 2));
 		docs.put(document.getId(), document);
 	}
 
 	private byte[] createDemoPdf(String title, String description) {
-		String safeTitle = title.replace("\\\\", "\\\\\\\\").replace("(", "\\\\(").replace(")", "\\\\)");
-		String safeDescription = description.replace("\\\\", "\\\\\\\\").replace("(", "\\\\(").replace(")", "\\\\)");
+		// The built-in PDF font is ASCII-only; transliterate demo text before computing offsets.
+		String safeTitle = pdfText(title);
+		String safeDescription = pdfText(description);
 		String stream = "BT /F1 16 Tf 50 780 Td (" + safeTitle + ") Tj /F1 11 Tf 0 -28 Td (" + safeDescription + ") Tj ET";
 		String[] objects = {
 			"<< /Type /Catalog /Pages 2 0 R >>",
@@ -56,6 +63,13 @@ public class DocumentService {
 		for (Integer offset : offsets) pdf.append(String.format(Locale.ROOT, "%010d 00000 n \n", offset));
 		pdf.append("trailer\n<< /Size ").append(objects.length + 1).append(" /Root 1 0 R >>\nstartxref\n").append(xref).append("\n%%EOF");
 		return pdf.toString().getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+	}
+
+	private String pdfText(String text) {
+		return java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFD)
+			.replaceAll("\\p{M}+", "").replace('đ', 'd').replace('Đ', 'D')
+			.replaceAll("[^\\x20-\\x7E]", "?")
+			.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)");
 	}
 
 	public synchronized DigitalDocument upload(MultipartFile f, String title, String author, String description,

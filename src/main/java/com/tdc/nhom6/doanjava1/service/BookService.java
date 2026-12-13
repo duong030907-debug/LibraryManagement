@@ -25,6 +25,15 @@ public class BookService {
 				"Khám phá vũ trụ và thời gian.", 3, "Bantam", "9780553380163");
 		seed("Introduction to Algorithms", "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein",
 				"Lập trình", "Giáo trình nền tảng về thuật toán, ấn bản thứ tư.", 5, "MIT Press", "9780262046305");
+		seed("Effective Java", "Joshua Bloch", "Lập trình", "Các thực hành tốt khi phát triển ứng dụng Java.", 5, "Addison-Wesley", "9780134685991");
+		seed("The Pragmatic Programmer", "David Thomas, Andrew Hunt", "Lập trình", "Kỹ năng và tư duy thực tế dành cho lập trình viên.", 4, "Addison-Wesley", "9780135957059");
+		seed("Design Patterns", "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides", "Lập trình", "Các mẫu thiết kế hướng đối tượng phổ biến.", 3, "Addison-Wesley", "9780201633610");
+		seed("Head First Java", "Kathy Sierra, Bert Bates, Trisha Gee", "Lập trình", "Giáo trình Java với ví dụ minh họa trực quan.", 4, "O’Reilly Media", "9781491910771");
+		seed("Atomic Habits", "James Clear", "Kỹ năng", "Phương pháp xây dựng thói quen nhỏ và bền vững.", 6, "Avery", "9780735211292");
+		seed("Deep Work", "Cal Newport", "Kỹ năng", "Rèn luyện khả năng tập trung trong công việc.", 4, "Grand Central Publishing", "9781455586691");
+		seed("Thinking, Fast and Slow", "Daniel Kahneman", "Tâm lý", "Hai hệ thống tư duy và các thiên kiến nhận thức.", 3, "Farrar, Straus and Giroux", "9780374533557");
+		seed("The Little Prince", "Antoine de Saint-Exupéry", "Tiểu thuyết", "Câu chuyện về tình bạn và những điều quan trọng trong cuộc sống.", 5, "Mariner Books", "9780156012195");
+		seed("1984", "George Orwell", "Tiểu thuyết", "Tiểu thuyết về xã hội giám sát và quyền tự do.", 1, "Signet", "9780451524935");
 	}
 
 	private void seed(String t, String a, String c, String d, int n, String publisher, String isbn) {

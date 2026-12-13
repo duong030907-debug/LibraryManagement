@@ -31,7 +31,12 @@ A remake of the original DoAnJava1 library-management project. The original Viet
 - Username: `admin`
 - Password: `admin123`
 
-Register a normal account to test the STUDENT role. Use the admin account to promote it to LIBRARIAN and test staff workflows.
+Additional demo accounts:
+- `user` / `user123` — student with active, pending, overdue and returned loans, and existing reviews.
+- `librarian` / `librarian123` — librarian.
+- `student01` through `student12` / `student123` — sample students; student12 is disabled.
+
+Demo data is loaded at application startup: 14 books, 15 accounts, pending and active loans, overdue and returned loans, paid/unpaid fines, borrowing statistics for the current month and three previous months, 9 downloadable demo PDFs, 8 anonymous feedback messages (pending/resolved), and 13 reviews including 3 explicitly marked profanity-filter test comments. All reviews are linked to a completed loan. The last copy of book 14 is reserved by a pending loan.
 
 ## Storage note
 All application data and uploaded files are stored in memory. They are reset when the application restarts. This intentionally removes the original MySQL/WampServer dependency; it is suitable for a coursework/demo remake, not persistent production use.
