@@ -120,7 +120,8 @@
 									<td>${r.dueDate}</td>
 									<td>${empty r.returnDate ? '—' : r.returnDate}</td>
 									<td><c:choose>
-											<c:when test="${r.status eq 'ACTIVE' and r.overdue}">
+											<c:when test="${r.pending}">Chờ lấy sách</c:when>
+<c:when test="${r.status eq 'ACTIVE' and r.overdue}">
 												<span class="pill red">Quá hạn</span>
 											</c:when>
 											<c:when test="${r.status eq 'ACTIVE'}">
