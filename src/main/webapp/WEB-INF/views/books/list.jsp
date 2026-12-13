@@ -519,6 +519,12 @@
       actionContainer.innerHTML = '<a href="' + ctxPath + '/login" class="button primary" style="flex:1;"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập để mượn sách</a>';
     }
 
+    var reviewLink = document.createElement('a');
+    reviewLink.href = ctxPath + '/books/' + id + '/reviews';
+    reviewLink.className = 'button secondary';
+    reviewLink.textContent = 'Bình luận và đánh giá';
+    actionContainer.appendChild(reviewLink);
+
     if (canManageBooks) {
       var editLink = document.createElement('a');
       editLink.href = ctxPath + '/books/edit/' + id;
