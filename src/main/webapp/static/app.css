@@ -2228,14 +2228,18 @@ select {
 .detail-modal {
 	width: 750px;
 	display: grid;
-	grid-template-columns: 42% 58%;
+	grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
 	padding: 0;
-	overflow: hidden
+	overflow: auto
 }
 
-.detail-modal>.book-cover, .detail-modal>.book-cover-img {
-	height: 100%;
-	min-height: 420px
+.detail-modal > .detail-cover-frame {
+	align-self: start;
+}
+
+.detail-modal > .detail-content {
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 .detail-modal .cover-title {
