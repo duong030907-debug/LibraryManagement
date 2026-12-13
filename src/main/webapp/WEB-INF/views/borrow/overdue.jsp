@@ -75,7 +75,7 @@
 			</div>
 		</header>
 
-		<main class="main-container">
+		<main class="main-container"><c:if test="${not empty success}"><p class="notice" role="status"><c:out value="${success}"/></p></c:if><c:if test="${not empty error}"><p class="notice" role="alert" style="color:#b91c1c"><c:out value="${error}"/></p></c:if>
 			<div class="breadcrumb">
 				<i class="bi bi-house-door"></i> <span>/</span> <span>Mượn
 					quá hạn</span>
@@ -142,7 +142,7 @@
 											<form
 												action="${pageContext.request.contextPath}/borrow/return/${r.id}"
 												method="post" style="margin: 0; display: inline;"
-												onsubmit="return confirm('Xác nhận trả sách và tính phí phạt quá hạn?')">
+												onsubmit="return openLoanCode(this,false)">
 												<button type="submit" class="button primary"
 													style="min-height: 32px; padding: 6px 12px;">
 													<i class="bi bi-arrow-return-left"></i> Trả + tính phạt
@@ -171,5 +171,6 @@
 		</footer>
 	</div>
 	<script src="${pageContext.request.contextPath}/static/app.js"></script>
-</body>
+<div class="modal-backdrop" id="loanCodeModal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="loanCodeTitle" style="max-width:420px;padding:24px"><h2 id="loanCodeTitle">Xác nhận</h2><form id="loanCodeForm" method="post"><label for="loanCode">Nhập mã 5 chữ số</label><input id="loanCode" name="code" required pattern="[0-9]{5}" maxlength="5" inputmode="numeric" autocomplete="off" style="width:100%;margin:12px 0"/><button type="button" class="button secondary" onclick="document.getElementById('loanCodeModal').classList.remove('open')">Hủy</button> <button class="button primary" type="submit">Xác nhận</button></form></section></div>
+<script>function openLoanCode(form, pickup){var modal=document.getElementById('loanCodeModal');document.getElementById('loanCodeTitle').textContent=pickup?'Xác nhận giao sách':'Xác nhận trả sách';document.getElementById('loanCodeForm').action=form.action;document.getElementById('loanCode').value='';modal.classList.add('open');document.getElementById('loanCode').focus();return false;}</script></body>
 </html>

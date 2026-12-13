@@ -75,7 +75,7 @@
 			</div>
 		</header>
 
-		<main class="main-container">
+		<main class="main-container"><c:if test="${not empty success}"><p class="notice" role="status"><c:out value="${success}"/></p></c:if><c:if test="${not empty error}"><p class="notice" role="alert" style="color:#b91c1c"><c:out value="${error}"/></p></c:if><form method="get" style="display:flex;gap:10px;margin:20px 0;"><input name="q" value="<c:out value='${q}'/>" placeholder="Tên sách, người mượn hoặc mã" aria-label="Tìm kiếm" style="flex:1"/><button class="button primary" type="submit"><i class="bi bi-search"></i> Tìm kiếm</button></form>
 			<div class="breadcrumb">
 				<i class="bi bi-house-door"></i> <span>/</span> <span>Đang
 					mượn</span>
@@ -179,7 +179,7 @@
 									</p>
 								</c:if>
 
-								<c:choose><c:when test="${r.pending}"><p>Mã mượn sách: <strong>#${r.pickupCode}</strong></p><p>Lấy sách vào 7h-11h30 hoặc 13h-17h ${r.pickupDateText}.</p></c:when><c:otherwise>
+								<c:choose><c:when test="${r.pending}"><c:if test="${r.accountId eq account.id}"><p>Mã mượn sách: <strong>#${r.pickupCode}</strong></p></c:if><p>Lấy sách vào 7h-11h30 hoặc 13h-17h ${r.pickupDateText}.</p></c:when><c:otherwise>
 <p>
 									<i class="bi bi-calendar3"></i> Mượn: ${r.borrowDate}
 								</p>
@@ -187,7 +187,7 @@
 									<i class="bi bi-calendar-check"></i> Hạn trả: <strong
 										style="${r.overdue ? 'color:#dc7777;' : ''}">
 										${r.dueDate} </strong>
-								</p></c:otherwise></c:choose>
+								</p><c:if test="${r.accountId eq account.id}"><p>Mã trả sách: <strong>#${r.returnCode}</strong></p></c:if></c:otherwise></c:choose>
 
 								<div class="loan-actions">
 									<a
@@ -195,11 +195,11 @@
 										class="button secondary"> <i class="bi bi-eye"></i> Chi
 										tiết
 									</a>
-									<c:if test="${canManage and not r.pending}">
+									<c:if test="${canManage and r.pending}"><form method="post" action="${pageContext.request.contextPath}/borrow/pickup/${r.id}" onsubmit="return openLoanCode(this,true)"><button class="button primary" type="submit">Giao sách</button></form></c:if><c:if test="${canManage and not r.pending}">
 										<form
 											action="${pageContext.request.contextPath}/borrow/return/${r.id}"
 											method="post" style="margin: 0;"
-											onsubmit="return confirm('Xác nhận trả sách này?')">
+											onsubmit="return openLoanCode(this,false)">
 											<button type="submit" class="button primary">
 												<i class="bi bi-arrow-return-left"></i> Trả sách
 											</button>
@@ -236,5 +236,6 @@
 		</footer>
 	</div>
 	<script src="${pageContext.request.contextPath}/static/app.js"></script>
-</body>
+<div class="modal-backdrop" id="loanCodeModal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="loanCodeTitle" style="max-width:420px;padding:24px"><h2 id="loanCodeTitle">Xác nhận</h2><form id="loanCodeForm" method="post"><label for="loanCode">Nhập mã 5 chữ số</label><input id="loanCode" name="code" required pattern="[0-9]{5}" maxlength="5" inputmode="numeric" autocomplete="off" style="width:100%;margin:12px 0"/><button type="button" class="button secondary" onclick="document.getElementById('loanCodeModal').classList.remove('open')">Hủy</button> <button class="button primary" type="submit">Xác nhận</button></form></section></div>
+<script>function openLoanCode(form, pickup){var modal=document.getElementById('loanCodeModal');document.getElementById('loanCodeTitle').textContent=pickup?'Xác nhận giao sách':'Xác nhận trả sách';document.getElementById('loanCodeForm').action=form.action;document.getElementById('loanCode').value='';modal.classList.add('open');document.getElementById('loanCode').focus();return false;}</script></body>
 </html>
