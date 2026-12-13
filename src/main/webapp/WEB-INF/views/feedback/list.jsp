@@ -91,24 +91,6 @@
             <button class="button primary" type="submit"><i class="bi bi-send"></i> Gửi phản hồi</button>
         </form>
     </section>
-    <section class="panel">
-        <h2>${canManage ? 'Tất cả phản hồi' : 'Phản hồi của tôi'}</h2>
-        <c:if test="${empty feedbackItems}"><p class="muted">Chưa có phản hồi.</p></c:if>
-        <c:forEach var="f" items="${feedbackItems}">
-            <article style="padding:20px 0;border-bottom:1px solid #e2e8f0">
-                <span class="pill ${f.resolved ? 'green' : 'amber'}">${f.resolved ? 'Đã xử lý' : 'Chờ xử lý'}</span>
-                <h3 style="overflow-wrap:anywhere">#${f.id} · <c:out value="${f.title}"/></h3>
-                <p class="muted"><c:out value="${f.senderName}"/> · ${f.createdAtText}</p>
-                <p style="white-space:pre-wrap;overflow-wrap:anywhere"><c:out value="${f.content}"/></p>
-                <c:if test="${f.resolved}"><p class="muted">Người xử lý: <c:out value="${f.handledBy}"/></p></c:if>
-                <c:if test="${canManage and not f.resolved}">
-                    <form method="post" action="${pageContext.request.contextPath}/feedback/${f.id}/resolve">
-                        <button class="button secondary" type="submit"><i class="bi bi-check-circle"></i> Đánh dấu đã xử lý</button>
-                    </form>
-                </c:if>
-            </article>
-        </c:forEach>
-    </section>
 </main>
 		<footer class="footer">
 			<div>

@@ -34,7 +34,6 @@ public class FeedbackController {
         model.addAttribute("isLoggedIn", true);
         model.addAttribute("isAdmin", a.isAdmin());
         model.addAttribute("canManage", a.canManage());
-        model.addAttribute("feedbackItems", feedback.findVisible(a));
         return "feedback/list";
     }
 

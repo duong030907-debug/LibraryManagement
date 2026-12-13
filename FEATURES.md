@@ -137,6 +137,6 @@ Giữ kiến trúc Controller–Service–Model đơn giản, phù hợp đồ �
 
 ## Trang phản hồi
 
-- `/feedback`: người dùng đăng nhập gửi tiêu đề và nội dung, xem phản hồi của mình.
-- Admin và thủ thư xem tất cả, đánh dấu đã xử lý.
+- `/feedback`: người dùng đăng nhập gửi tiêu đề và nội dung, nhận thông báo kết quả; không hiển thị lịch sử phản hồi.
+- `/admin/feedback`: admin và thủ thư xem tất cả, đánh dấu đã xử lý.
 - Dữ liệu lưu trong bộ nhớ; kiểm tra quyền phía server.
