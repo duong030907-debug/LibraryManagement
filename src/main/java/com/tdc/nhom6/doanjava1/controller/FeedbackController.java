@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
-@RequestMapping("/feedback")
+
 public class FeedbackController {
     private final FeedbackService feedback;
     private final AccountService accounts;
@@ -26,7 +26,7 @@ public class FeedbackController {
         return current != null && current.isActive() ? current : null;
     }
 
-    @GetMapping
+    @GetMapping("/feedback")
     public String list(HttpSession session, Model model) {
         Account a = current(session);
         if (a == null) return "redirect:/login";
@@ -38,7 +38,7 @@ public class FeedbackController {
         return "feedback/list";
     }
 
-    @PostMapping
+    @PostMapping("/feedback")
     public String send(@RequestParam String title, @RequestParam String content, HttpSession session, RedirectAttributes ra) {
         Account a = current(session);
         if (a == null) return "redirect:/login";
@@ -53,7 +53,7 @@ public class FeedbackController {
         return "redirect:/feedback";
     }
 
-    @PostMapping("/{id}/resolve")
+    @PostMapping("/feedback/{id}/resolve")
     public String resolve(@PathVariable Long id, HttpSession session, RedirectAttributes ra) {
         Account a = current(session);
         if (a == null) return "redirect:/login";
@@ -64,5 +64,26 @@ public class FeedbackController {
             ra.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/feedback";
+    }
+    @GetMapping("/admin/feedback")
+    public String adminList(HttpSession session, Model model) {
+        Account a = current(session);
+        if (a == null) return "redirect:/login";
+        if (!a.canManage()) return "redirect:/feedback";
+        model.addAttribute("account", a);
+        model.addAttribute("isLoggedIn", true);
+        model.addAttribute("canManage", true);
+        model.addAttribute("isAdmin", a.isAdmin());
+        model.addAttribute("feedbackItems", feedback.findVisible(a));
+        return "admin/feedback";
+    }
+
+    @PostMapping("/admin/feedback/{id}/resolve")
+    public String adminResolve(@PathVariable Long id, HttpSession session, RedirectAttributes ra) {
+        Account a = current(session);
+        if (a == null) return "redirect:/login";
+        if (!a.canManage()) return "redirect:/feedback";
+        resolve(id, session, ra);
+        return "redirect:/admin/feedback";
     }
 }

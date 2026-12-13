@@ -106,7 +106,8 @@
 					class="admin-side-link ${activeAdminPage eq 'reports' ? 'active' : ''}"
 					href="${pageContext.request.contextPath}/admin/reports"><i
 					class="bi bi-graph-up-arrow"></i><span>Báo cáo</span></a>
-				<div class="admin-sidebar-bottom">
+				<a class="admin-side-link ${activeAdminPage eq 'feedback' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/feedback"><i class="bi bi-chat-dots"></i><span>Phản hồi</span></a>
+    <div class="admin-sidebar-bottom">
 					<a href="${pageContext.request.contextPath}/books"><i
 						class="bi bi-arrow-left"></i> Về trang thư viện</a>
 				</div>
