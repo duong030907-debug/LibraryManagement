@@ -122,8 +122,13 @@
 								trả.</p>
 						</div>
 						<div class="admin-actions">
-							<span class="pill ${overdueCount gt 0 ? 'red' : 'green'}">${overdueCount}
-								quá hạn</span>
+							<form method="post" action="${pageContext.request.contextPath}/admin/borrowing/search" style="margin:0">
+								<input type="hidden" name="keyword" value="${fn:escapeXml(keyword)}" />
+								<button class="button ${overdueOnly ? 'primary' : 'secondary'}" type="submit"
+									name="overdueOnly" value="${not overdueOnly}" aria-pressed="${overdueOnly}">
+									<i class="bi bi-funnel"></i> ${overdueOnly ? 'Đang lọc quá hạn' : 'Lọc quá hạn'} (${overdueCount})
+								</button>
+							</form>
 							<button type="button" class="button primary"
 								data-action="${pageContext.request.contextPath}/borrow/update-by-code"
 								onclick="openLoanCode({action: this.dataset.action}, null)">
@@ -135,9 +140,10 @@
 						</div>
 					</div>
 					<ui:admin-search page="borrowing" keyword="${keyword}"
-						privateSearch="true"
+						privateSearch="true" overdueOnly="${overdueOnly}"
 						placeholder="Tên sách, người mượn, mã phiếu, mã lấy hoặc mã trả" />
 					<div class="admin-panel admin-table-wrap">
+						<c:if test="${not overdueOnly}">
 						<h3>Phiếu chờ lấy sách</h3>
 						<c:forEach var="r" items="${pendingRecords}">
 							<div class="card">
@@ -153,7 +159,8 @@
 								</form>
 							</div>
 						</c:forEach>
-						<h3>Phiếu đang mượn / quá hạn</h3>
+						</c:if>
+						<h3>${overdueOnly ? 'Phiếu mượn quá hạn' : 'Phiếu đang mượn / quá hạn'}</h3>
 						<table>
 							<thead>
 								<tr>
@@ -162,6 +169,7 @@
 									<th>Ngày mượn</th>
 									<th>Hạn trả</th>
 									<th>Trạng thái</th>
+									<th>Tiền phạt dự kiến</th>
 									<th class="align-right">Xử lý</th>
 								</tr>
 							</thead>
@@ -183,7 +191,8 @@
 													<span class="pill blue">Đang mượn</span>
 												</c:otherwise>
 											</c:choose></td>
-										<td class="align-right"><form
+										<td><c:choose><c:when test="${r.overdue}"><fmt:formatNumber value="${estimatedFines[r.id]}" maxFractionDigits="0" /> ₫<div class="admin-mini">2.000 ₫ / ngày trễ</div></c:when><c:otherwise>—</c:otherwise></c:choose></td>
+										<td class="align-right"><a class="text-button" href="${pageContext.request.contextPath}/borrow/detail/${r.id}">Xem</a><form
 												action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete"
 												method="post">
 												<button class="icon-button danger" type="submit"
@@ -203,13 +212,13 @@
 								</c:forEach>
 								<c:if test="${empty activeRecords}">
 									<tr>
-										<td colspan="6" class="admin-empty">Không có phiếu mượn
-											đang mở.</td>
+										<td colspan="7" class="admin-empty">${overdueOnly ? 'Không có phiếu quá hạn phù hợp.' : 'Không có phiếu mượn đang mở.'}</td>
 									</tr>
 								</c:if>
 							</tbody>
 						</table>
 					</div>
+					<c:if test="${not overdueOnly}">
 					<div class="admin-panel admin-table-wrap" style="margin-top: 16px">
 						<h3>Lịch sử mượn trả và tiền phạt</h3>
 						<table>
@@ -281,6 +290,7 @@
 							</tbody>
 						</table>
 					</div>
+					</c:if>
 				</section>
 			</div>
 		</main>
@@ -303,7 +313,7 @@
 			style="max-width: 420px; padding: 24px">
 			<h2 id="loanCodeTitle">Xác nhận</h2>
 			<form id="loanCodeForm" method="post">
-				<input type="hidden" name="from" value="admin" />
+				<input type="hidden" name="from" value="${overdueOnly ? 'admin-overdue' : 'admin'}" />
 				<label for="loanCode">Nhập mã 5 chữ số</label><input id="loanCode"
 					name="code" required pattern="[0-9]{5}" maxlength="5"
 					inputmode="numeric" autocomplete="off"

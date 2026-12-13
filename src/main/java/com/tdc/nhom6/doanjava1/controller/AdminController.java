@@ -120,22 +120,30 @@ public class AdminController {
 	}
 
 	@GetMapping("/borrowing")
-	public String borrowingPage(HttpSession s, Model m) {
-		return searchBorrowing(null, s, m);
+	public String borrowingPage(@RequestParam(defaultValue = "false") boolean overdueOnly, HttpSession s, Model m) {
+		return searchBorrowing(null, overdueOnly, s, m);
 	}
 
 	@PostMapping("/borrowing/search")
-	public String searchBorrowing(@RequestParam(required = false) String keyword, HttpSession s, Model m) {
+	public String searchBorrowing(@RequestParam(required = false) String keyword,
+			@RequestParam(defaultValue = "false") boolean overdueOnly, HttpSession s, Model m) {
 		if (!allowed(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "borrowing");
-		if (keyword != null && !keyword.isBlank()) {
-			List<BorrowRecord> matches = borrows.search(current(s), false, keyword);
-			m.addAttribute("allRecords", matches);
-			m.addAttribute("pendingRecords", matches.stream().filter(BorrowRecord::isPending).toList());
-			m.addAttribute("activeRecords", matches.stream().filter(r -> "ACTIVE".equals(r.getStatus())).toList());
+		List<BorrowRecord> matches = keyword == null || keyword.isBlank()
+				? borrows.findAll() : borrows.search(current(s), false, keyword);
+		if (overdueOnly) matches = matches.stream().filter(BorrowRecord::isOverdue).toList();
+		m.addAttribute("allRecords", matches);
+		m.addAttribute("pendingRecords", matches.stream().filter(BorrowRecord::isPending).toList());
+		List<BorrowRecord> active = matches.stream().filter(r -> "ACTIVE".equals(r.getStatus())).toList();
+		m.addAttribute("activeRecords", active);
+		Map<Long, java.math.BigDecimal> estimatedFines = new HashMap<>();
+		for (BorrowRecord r : active) {
+			if (r.isOverdue()) estimatedFines.put(r.getId(), borrows.estimateFine(r));
 		}
+		m.addAttribute("estimatedFines", estimatedFines);
 		m.addAttribute("keyword", keyword);
+		m.addAttribute("overdueOnly", overdueOnly);
 		return "admin/borrowing";
 	}
 	@GetMapping("/borrowing/new")

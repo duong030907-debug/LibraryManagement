@@ -86,7 +86,7 @@
 							<small>Lượt trả tháng này</small><strong>${monthly['totalReturns']}</strong>
 						</div>
 						<div class="admin-kpi">
-							<small>Phiếu quá hạn</small><strong>${monthly['currentOverdue']}</strong>
+							<small>Phiếu quá hạn</small><strong><a href="${pageContext.request.contextPath}/admin/borrowing?overdueOnly=true">${monthly['currentOverdue']}</a></strong>
 						</div>
 						<div class="admin-kpi">
 							<small>Tiền phạt đã thu</small><strong style="font-size: 21px"><fmt:formatNumber

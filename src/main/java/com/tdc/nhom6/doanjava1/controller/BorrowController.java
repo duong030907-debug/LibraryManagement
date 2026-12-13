@@ -64,13 +64,11 @@ public class BorrowController {
 	}
 
 	@GetMapping("/overdue")
-	public String overdue(HttpSession s, Model m) {
+	public String overdue(HttpSession s) {
 		Account a = (Account) s.getAttribute("currentUser");
 		if (a == null || !a.canManage())
 			return "redirect:/books";
-		m.addAttribute("account", a);
-		m.addAttribute("records", borrows.findOverdue());
-		return "borrow/overdue";
+		return "redirect:/admin/borrowing?overdueOnly=true";
 	}
 
 	@PostMapping("/request")
@@ -110,7 +108,8 @@ public class BorrowController {
 		} catch (RuntimeException e) {
 			ra.addFlashAttribute("error", e.getMessage());
 		}
-		return "admin".equals(from) ? "redirect:/admin/borrowing"
+		return "admin-overdue".equals(from) ? "redirect:/admin/borrowing?overdueOnly=true"
+				: "admin".equals(from) ? "redirect:/admin/borrowing"
 				: "history".equals(from) ? "redirect:/borrow/history" : "redirect:/borrow/active";
 	}
 
@@ -140,7 +139,8 @@ public class BorrowController {
 		} catch (RuntimeException e) {
 			ra.addFlashAttribute("error", e.getMessage());
 		}
-		return "admin".equals(from) ? "redirect:/admin/borrowing" : "redirect:/borrow/active";
+		return "admin-overdue".equals(from) ? "redirect:/admin/borrowing?overdueOnly=true"
+				: "admin".equals(from) ? "redirect:/admin/borrowing" : "redirect:/borrow/active";
 	}
 
 	@PostMapping("/pay-fine/{id}")

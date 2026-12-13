@@ -266,6 +266,10 @@ public class BorrowService {
 		return findAll().stream().filter(r -> r.getAccountId().equals(id)).collect(Collectors.toList());
 	}
 
+	public BigDecimal estimateFine(BorrowRecord record) {
+		return DAILY_FINE.multiply(BigDecimal.valueOf(record.getOverdueDays()));
+	}
+
 	public synchronized List<BorrowRecord> findOverdue() {
 		return findActive().stream().filter(BorrowRecord::isOverdue).collect(Collectors.toList());
 	}
