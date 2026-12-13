@@ -354,15 +354,30 @@ public class AdminController {
 	}
 
 	@GetMapping("/users/{id}/history")
-	public String userHistory(@PathVariable Long id, HttpSession s, Model m) {
-		if (!allowed(s))
+	public String userHistory(@PathVariable Long id, @RequestParam(required = false) String from,
+			HttpSession s, Model m) {
+		Account sessionUser = current(s);
+		Account manager = sessionUser == null ? null : accounts.findById(sessionUser.getId());
+		if (manager == null || !manager.isActive() || !manager.canManage())
 			return "redirect:/login";
 		Account target = accounts.findById(id);
 		if (target == null)
 			return "redirect:/admin/users";
-		m.addAttribute("account", current(s));
+		boolean fromBorrowing = "borrowing".equals(from) || "overdue".equals(from);
+		List<BorrowRecord> records = borrows.findByAccount(id);
+		m.addAttribute("account", manager);
 		m.addAttribute("targetUser", target);
-		m.addAttribute("records", borrows.findByAccount(id));
+		m.addAttribute("records", records);
+		m.addAttribute("fromBorrowing", fromBorrowing);
+		m.addAttribute("fromOverdue", "overdue".equals(from));
+		m.addAttribute("overdueCount", borrows.findOverdue().size());
+		m.addAttribute("pendingCount", records.stream().filter(BorrowRecord::isPending).count());
+		m.addAttribute("activeCount", records.stream().filter(r -> "ACTIVE".equals(r.getStatus())).count());
+		m.addAttribute("userOverdueCount", records.stream().filter(BorrowRecord::isOverdue).count());
+		m.addAttribute("unpaidFine", records.stream().filter(r -> !r.isFinePaid())
+				.map(BorrowRecord::getFineAmount).reduce(java.math.BigDecimal.ZERO, java.math.BigDecimal::add));
+		m.addAttribute("createdDate", target.getCreatedAt() == null ? "" : target.getCreatedAt().format(
+				java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")));
 		return "admin/user-history";
 	}
 

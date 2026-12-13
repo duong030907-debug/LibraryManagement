@@ -2,8 +2,8 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
-<c:set var="activeAdminPage" value="users" scope="request" />
-<c:set var="pageTitle" value="Lịch Sử Mượn — ${targetUser.fullName}"
+<c:set var="activeAdminPage" value="${fromBorrowing ? 'borrowing' : 'users'}" scope="request" />
+<c:set var="pageTitle" value="Thông tin người dùng"
 	scope="request" />
 <!DOCTYPE html>
 <html lang="vi" data-bs-theme="light">
@@ -93,16 +93,14 @@
 </aside>
 			<div class="admin-content">
 				<div class="breadcrumb">
-					<i class="bi bi-house-door"></i> <span>/</span> <a
-						href="${pageContext.request.contextPath}/admin/users">Người
-						dùng</a> <span>/</span> <span>Lịch sử người dùng</span>
+					<i class="bi bi-house-door"></i> <span>/</span> <a href="${pageContext.request.contextPath}${fromBorrowing ? '/admin/borrowing' : '/admin/users'}${fromOverdue ? '?overdueOnly=true' : ''}">${fromBorrowing ? 'Mượn và trả' : 'Người dùng'}</a> <span>/</span> <span>Thông tin người dùng</span>
 				</div>
 
 				<div class="page-heading">
 					<div>
 						<div class="eyebrow">HÀNH TRÌNH TRI THỨC</div>
 						<h1>
-							Lịch sử mượn —
+							Thông tin người dùng —
 							<c:out value="${targetUser.fullName}" />
 						</h1>
 						<p>
@@ -111,12 +109,33 @@
 							ghi).
 						</p>
 					</div>
-					<a href="${pageContext.request.contextPath}/admin/users"
+					<a href="${pageContext.request.contextPath}${fromBorrowing ? '/admin/borrowing' : '/admin/users'}${fromOverdue ? '?overdueOnly=true' : ''}"
 						class="button secondary"> <i class="bi bi-arrow-left"></i>
 						Quay lại
 					</a>
 				</div>
 
+				<section class="admin-section">
+					<div class="admin-panel profile-panel">
+						<h2><i class="bi bi-person-vcard"></i> Thông tin tài khoản</h2>
+						<dl>
+							<div><dt>Mã người dùng</dt><dd>#${targetUser.id}</dd></div>
+							<div><dt>Họ và tên</dt><dd><c:out value="${targetUser.fullName}" /></dd></div>
+							<div><dt>Tên đăng nhập</dt><dd><c:out value="${targetUser.username}" /></dd></div>
+							<div><dt>Email</dt><dd><c:out value="${empty targetUser.email ? '—' : targetUser.email}" /></dd></div>
+							<div><dt>Vai trò</dt><dd><c:out value="${targetUser.role}" /></dd></div>
+							<div><dt>Trạng thái</dt><dd><span class="pill ${targetUser.active ? 'green' : 'red'}">${targetUser.active ? 'Hoạt động' : 'Vô hiệu hóa'}</span></dd></div>
+							<div><dt>Ngày tạo tài khoản</dt><dd><c:out value="${empty createdDate ? '—' : createdDate}" /></dd></div>
+						</dl>
+					</div>
+					<div class="admin-kpis" style="margin:16px 0">
+						<div class="admin-kpi"><small>Chờ lấy sách</small><strong>${pendingCount}</strong></div>
+						<div class="admin-kpi"><small>Đang mượn</small><strong>${activeCount}</strong></div>
+						<div class="admin-kpi"><small>Quá hạn (trong số đang mượn)</small><strong>${userOverdueCount}</strong></div>
+						<div class="admin-kpi"><small>Tiền phạt chưa thu</small><strong><fmt:formatNumber value="${unpaidFine}" maxFractionDigits="0" /> ₫</strong></div>
+					</div>
+					<h2>Lịch sử mượn trả</h2>
+				</section>
 				<c:if test="${not empty records}">
 					<div class="table-panel">
 						<table>
@@ -144,6 +163,7 @@
 										<td>${r.dueDate}</td>
 										<td>${empty r.returnDate ? '—' : r.returnDate}</td>
 										<td><c:choose>
+												<c:when test="${r.pending}"><span class="pill amber">Chờ lấy sách</span></c:when>
 												<c:when test="${r.status eq 'ACTIVE' and r.overdue}">
 													<span class="pill red">Quá hạn</span>
 												</c:when>

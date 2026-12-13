@@ -148,7 +148,7 @@
 						<c:forEach var="r" items="${pendingRecords}">
 							<div class="card">
 								<p>
-									<c:out value="${r.accountName}" />
+									<a class="text-button" href="${pageContext.request.contextPath}/admin/users/${r.accountId}/history?from=${overdueOnly ? 'overdue' : 'borrowing'}" title="Xem thông tin người dùng"><i class="bi bi-person-circle"></i> <c:out value="${r.accountName}" /></a>
 									—
 									<c:out value="${r.bookTitle}" />
 								</p>
@@ -176,7 +176,7 @@
 							<tbody>
 								<c:forEach var="r" items="${activeRecords}">
 									<tr>
-										<td><strong><c:out value="${r.accountName}" /></strong>
+										<td><strong><a class="text-button" href="${pageContext.request.contextPath}/admin/users/${r.accountId}/history?from=${overdueOnly ? 'overdue' : 'borrowing'}" title="Xem thông tin người dùng"><i class="bi bi-person-circle"></i> <c:out value="${r.accountName}" /></a></strong>
 											<div class="admin-mini">
 												<c:out value="${r.account.username}" />
 											</div></td>
@@ -236,7 +236,7 @@
 							<tbody>
 								<c:forEach var="r" items="${allRecords}">
 									<tr>
-										<td><c:out value="${r.accountName}" /></td>
+										<td><a class="text-button" href="${pageContext.request.contextPath}/admin/users/${r.accountId}/history?from=${overdueOnly ? 'overdue' : 'borrowing'}" title="Xem thông tin người dùng"><i class="bi bi-person-circle"></i> <c:out value="${r.accountName}" /></a></td>
 										<td><c:out value="${r.bookTitle}" /></td>
 										<td>${r.borrowDate}</td>
 										<td>${empty r.returnDate ? '—' : r.returnDate}</td>

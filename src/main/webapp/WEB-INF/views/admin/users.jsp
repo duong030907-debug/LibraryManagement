@@ -147,8 +147,7 @@
 										<td><span class="pill ${u.active ? 'green' : 'gray'}">${u.active ? 'Hoạt động' : 'Đã khóa'}</span></td>
 										<td class="align-right"><div class="admin-actions">
 												<a class="text-button"
-													href="${pageContext.request.contextPath}/admin/users/${u.id}/edit">Sửa</a><a class="text-button" href="${pageContext.request.contextPath}/admin/users/${u.id}/history">Lịch
-													sử</a>
+													href="${pageContext.request.contextPath}/admin/users/${u.id}/edit">Sửa</a><a class="text-button" href="${pageContext.request.contextPath}/admin/users/${u.id}/history">Thông tin</a>
 												<c:if test="${isAdmin and u.role eq 'STUDENT'}">
 													<form method="post"
 														action="${pageContext.request.contextPath}/admin/users/${u.id}/promote">
