@@ -76,7 +76,13 @@
 			</div>
 		</header>
 
-		<main class="main-container"><c:if test="${not empty success}"><p class="notice" role="status"><c:out value="${success}"/></p></c:if><c:if test="${not empty error}"><p class="notice" role="alert" style="color:#b91c1c"><c:out value="${error}"/></p></c:if><form method="get" style="display:flex;gap:10px;margin:20px 0;"><input name="q" value="<c:out value='${q}'/>" placeholder="Tên sách, người mượn hoặc mã" aria-label="Tìm kiếm" style="flex:1"/><button class="button primary" type="submit"><i class="bi bi-search"></i> Tìm kiếm</button></form>
+		<main class="main-container">
+			<c:if test="${not empty success}">
+				<p class="notice" role="status"><c:out value="${success}" /></p>
+			</c:if>
+			<c:if test="${not empty error}">
+				<p class="notice" role="alert" style="color: #b91c1c"><c:out value="${error}" /></p>
+			</c:if>
 			<div class="breadcrumb">
 				<i class="bi bi-house-door"></i> <span>/</span> <span>Lịch sử</span>
 			</div>
@@ -91,6 +97,23 @@
 					class="button secondary"> <i class="bi bi-bookmark-check"></i>
 					Sách đang mượn
 				</a>
+			</div>
+
+			<div class="filter-panel">
+				<form action="${pageContext.request.contextPath}/borrow/history"
+					method="get" class="search-field">
+					<i class="bi bi-search"></i> <input type="text" name="q"
+						aria-label="Tìm kiếm"
+						placeholder="Tên sách, người mượn hoặc mã"
+						value="${fn:escapeXml(q)}" />
+					<c:if test="${not empty q}">
+						<a href="${pageContext.request.contextPath}/borrow/history"
+							aria-label="Xóa tìm kiếm"
+							style="color: #8a96a8; display: inline-flex;"> <i
+							class="bi bi-x"></i>
+						</a>
+					</c:if>
+				</form>
 			</div>
 
 			<c:if test="${not empty records}">
