@@ -15,8 +15,9 @@
 	href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css">
 <link rel="stylesheet"
-	href="${pageContext.request.contextPath}/static/app.css?v=20261213-detail-layout">
+	href="${pageContext.request.contextPath}/static/app.css?v=20261213-a4-cover">
 </head>
 <body>
 	<div class="app">
@@ -84,15 +85,58 @@
     <c:if test="${not empty success}"><p class="notice" role="status"><c:out value="${success}"/></p></c:if>
     <c:if test="${not empty error}"><p class="notice" role="alert"><c:out value="${error}"/></p></c:if>
     <section class="panel book-detail-panel">
-        <div class="book-detail-cover">
-            <c:choose>
-                <c:when test="${book.hasImage}">
-                    <img src="${not empty book.imagePath ? fn:escapeXml(book.imagePath) : pageContext.request.contextPath.concat('/books/').concat(book.id).concat('/cover')}" alt="${fn:escapeXml(book.title)}"/>
-                </c:when>
-                <c:otherwise><div class="book-cover forest"><div class="cover-title"><c:out value="${book.title}"/></div><div class="cover-subtitle"><c:out value="${book.author}"/></div></div></c:otherwise>
-            </c:choose>
-        </div>
-        <div class="book-detail-info">
+        <div class="row g-4 align-items-start">
+        <div class="col-12 col-md-4 col-lg-3 book-detail-cover">
+            <c:set var="themeMod" value="${book.id % 6}" />
+						<c:choose>
+							<c:when test="${themeMod == 0}">
+								<c:set var="coverStyle" value="carnegie" />
+							</c:when>
+							<c:when test="${themeMod == 1}">
+								<c:set var="coverStyle" value="alchemist" />
+							</c:when>
+							<c:when test="${themeMod == 2}">
+								<c:set var="coverStyle" value="thinking" />
+							</c:when>
+							<c:when test="${themeMod == 3}">
+								<c:set var="coverStyle" value="youth" />
+							</c:when>
+							<c:when test="${themeMod == 4}">
+								<c:set var="coverStyle" value="forest" />
+							</c:when>
+							<c:otherwise>
+								<c:set var="coverStyle" value="sapiens" />
+							</c:otherwise>
+						</c:choose>
+            <div class="detail-cover-frame">
+<c:choose>
+									<c:when test="${book.hasImage}">
+										<img
+											src="${not empty book.imagePath ? fn:escapeXml(book.imagePath) : pageContext.request.contextPath.concat('/books/').concat(book.id).concat('/cover')}"
+											class="book-cover-img" alt="${fn:escapeXml(book.title)}" />
+									</c:when>
+									<c:otherwise>
+										<div class="book-cover ${coverStyle}">
+											<div class="cover-art"></div>
+											<div class="cover-top">
+												<c:out value="${book.author}" />
+											</div>
+											<div class="cover-title">
+												<c:out value="${book.title}" />
+											</div>
+											<div class="cover-subtitle">
+												<c:out
+													value="${empty book.category ? 'THƯ VIỆN SÁCH' : book.category}" />
+											</div>
+											<div class="cover-publisher">
+												<c:out
+													value="${empty book.publisher ? 'TỦ SÁCH TRI THỨC' : book.publisher}" />
+											</div>
+										</div>
+									</c:otherwise>
+								</c:choose>
+            </div>       </div>
+        <div class="col-12 col-md-8 col-lg-9 book-detail-info">
             <span class="genre-tag"><c:out value="${book.category}" default="Thư viện"/></span>
             <h2>Thông tin sách</h2>
             <dl class="book-detail-meta">
@@ -114,6 +158,7 @@
                 </c:choose>
                 <c:if test="${canManage}"><a class="button secondary" href="${pageContext.request.contextPath}/books/edit/${book.id}">Sửa sách</a></c:if>
             </div>
+        </div>
         </div>
     </section>
     <section class="panel" style="padding:24px;margin-bottom:20px">
