@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%@ taglib prefix="ui" tagdir="/WEB-INF/tags" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 <c:set var="pageTitle" value="Quản Lý Kho Sách" scope="request" />
 <c:set var="activeAdminPage" value="books" scope="request" />
@@ -80,6 +81,7 @@
 						</div>
 						<span class="pill blue">${fn:length(books)} đầu sách</span>
 					</div>
+					<ui:admin-search page="books" keyword="${keyword}" placeholder="Tên sách, tác giả, ISBN hoặc mã nội bộ" />
 					<div class="admin-panel">
 						<div class="admin-table-wrap">
 							<table>
@@ -87,7 +89,11 @@
 								<tbody>
 									<c:forEach var="b" items="${books}">
 										<tr>
-										<td><div class="admin-book-title"><c:out value="${b.title}" /></div><div class="admin-mini">Mã sách #${b.id}</div></td>
+										<td>
+											<div class="admin-book-title"><c:out value="${b.title}" /></div>
+											<div class="admin-mini">ISBN-13: <c:out value="${b.isbn}" default="Chưa xác minh" /></div>
+											<div class="admin-mini">Mã nội bộ #${b.id}</div>
+										</td>
 										<td><c:out value="${b.author}" /></td>
 										<td><c:out value="${empty b.category ? 'Chưa phân loại' : b.category}" /></td>
 										<td>${b.availableCopies}/${b.totalCopies}</td>
@@ -97,7 +103,7 @@
 										</div></td>
 									</tr>
 									</c:forEach>
-									<c:if test="${empty books}"><tr><td colspan="5" class="admin-empty">Chưa có sách. Hãy thêm đầu sách đầu tiên.</td></tr></c:if>
+									<c:if test="${empty books}"><tr><td colspan="5" class="admin-empty">${empty keyword ? 'Chưa có sách. Hãy thêm đầu sách đầu tiên.' : 'Không tìm thấy sách phù hợp.'}</td></tr></c:if>
 								</tbody>
 							</table>
 						</div>

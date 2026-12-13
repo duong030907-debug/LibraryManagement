@@ -3,6 +3,7 @@ package com.tdc.nhom6.doanjava1.model;
 public class Book {
 	private Long id;
 	private String title, author, category, publisher, description, coverType, imagePath;
+	private String isbn;
 	private Integer publishYear, totalCopies = 1, availableCopies = 1;
 	private byte[] coverImage;
 
@@ -35,6 +36,14 @@ public class Book {
 
 	public void setImagePath(String imagePath) {
 		this.imagePath = imagePath == null ? "" : imagePath.trim();
+	}
+
+	public String getIsbn() {
+		return isbn;
+	}
+
+	public void setIsbn(String isbn) {
+		this.isbn = isbn;
 	}
 
 	public Long getId() {

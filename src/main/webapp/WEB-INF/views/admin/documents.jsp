@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%@ taglib prefix="ui" tagdir="/WEB-INF/tags" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 <c:set var="pageTitle" value="Quản Lý Tài Liệu Số" scope="request" />
 <c:set var="activeAdminPage" value="documents" scope="request" />
@@ -79,6 +80,7 @@
 						</div>
 						<span class="pill blue">${fn:length(documents)} tài liệu</span>
 					</div>
+							<ui:admin-search page="documents" keyword="${keyword}" placeholder="Tiêu đề, tác giả, tên tệp hoặc mã tài liệu" />
 							<div class="admin-actions" style="margin-bottom:16px"><a class="button primary" href="${pageContext.request.contextPath}/admin/documents/new">Upload tài liệu</a></div><div class="admin-panel admin-table-wrap">
 							<h3>Tài liệu đã đăng</h3>
 							<table>

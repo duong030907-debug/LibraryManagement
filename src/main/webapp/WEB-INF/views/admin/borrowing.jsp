@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%@ taglib prefix="ui" tagdir="/WEB-INF/tags" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 <c:set var="pageTitle" value="Quản Lý Mượn Trả" scope="request" />
 <c:set var="activeAdminPage" value="borrowing" scope="request" />
@@ -79,6 +80,7 @@
 						</div>
 						<div class="admin-actions"><span class="pill ${overdueCount gt 0 ? 'red' : 'green'}">${overdueCount} quá hạn</span><a class="button primary" href="${pageContext.request.contextPath}/admin/borrowing/new">Tạo phiếu mượn</a></div>
 					</div>
+					<ui:admin-search page="borrowing" keyword="${keyword}" placeholder="Tên sách, người mượn, mã phiếu, mã lấy hoặc mã trả" />
 					<div class="admin-panel admin-table-wrap">
 						<h3>Phiếu chờ lấy sách</h3>
 <c:forEach var="r" items="${pendingRecords}">

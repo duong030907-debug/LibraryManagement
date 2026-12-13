@@ -88,11 +88,13 @@ public class AdminController {
 	}
 
 	@GetMapping("/books")
-	public String booksPage(HttpSession s, Model m) {
+	public String booksPage(@RequestParam(required = false) String keyword, HttpSession s, Model m) {
 		if (!allowed(s))
 			return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "books");
+		m.addAttribute("books", books.search(keyword));
+		m.addAttribute("keyword", keyword);
 		return "admin/books";
 	}
 
@@ -117,10 +119,17 @@ public class AdminController {
 	}
 
 	@GetMapping("/borrowing")
-	public String borrowingPage(HttpSession s, Model m) {
+	public String borrowingPage(@RequestParam(required = false) String keyword, HttpSession s, Model m) {
 		if (!allowed(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "borrowing");
+		if (keyword != null && !keyword.isBlank()) {
+			List<BorrowRecord> matches = borrows.search(current(s), false, keyword);
+			m.addAttribute("allRecords", matches);
+			m.addAttribute("pendingRecords", matches.stream().filter(BorrowRecord::isPending).toList());
+			m.addAttribute("activeRecords", matches.stream().filter(r -> "ACTIVE".equals(r.getStatus())).toList());
+		}
+		m.addAttribute("keyword", keyword);
 		return "admin/borrowing";
 	}
 	@GetMapping("/borrowing/new")
@@ -142,10 +151,15 @@ public class AdminController {
 	}
 
 	@GetMapping("/users")
-	public String usersPage(HttpSession s, Model m) {
+	public String usersPage(@RequestParam(required = false) String keyword, HttpSession s, Model m) {
 		if (!allowed(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "users");
+		if (keyword != null && !keyword.isBlank()) {
+			m.addAttribute("users", accounts.findAll().stream().filter(a -> matchesSearch(keyword, a.getId(),
+					a.getFullName(), a.getUsername(), a.getEmail())).toList());
+		}
+		m.addAttribute("keyword", keyword);
 		return "admin/users";
 	}
 	@GetMapping("/users/new")
@@ -167,11 +181,23 @@ public class AdminController {
 	}
 
 	@GetMapping("/documents")
-	public String documentsPage(HttpSession s, Model m) {
+	public String documentsPage(@RequestParam(required = false) String keyword, HttpSession s, Model m) {
 		if (!allowed(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "documents");
+		if (keyword != null && !keyword.isBlank()) {
+			m.addAttribute("documents", documents.findAll().stream().filter(d -> matchesSearch(keyword, d.getId(),
+					d.getTitle(), d.getAuthor(), d.getFileName())).toList());
+		}
+		m.addAttribute("keyword", keyword);
 		return "admin/documents";
+	}
+
+	private static boolean matchesSearch(String keyword, Long id, String... fields) {
+		String query = keyword.strip().toLowerCase(Locale.ROOT);
+		String code = query.startsWith("#") ? query.substring(1).strip() : query;
+		return code.equals(id.toString()) || Arrays.stream(fields)
+				.anyMatch(field -> field != null && field.toLowerCase(Locale.ROOT).contains(query));
 	}
 	@GetMapping("/documents/new")
 	public String newDocumentPage(HttpSession s, Model m) {

@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%@ taglib prefix="ui" tagdir="/WEB-INF/tags" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 <c:set var="pageTitle" value="Quản Lý Người Dùng" scope="request" />
 <c:set var="activeAdminPage" value="users" scope="request" />
@@ -109,6 +110,7 @@
 						</div>
 						<span class="pill blue">${fn:length(users)} tài khoản</span>
 					</div>
+					<ui:admin-search page="users" keyword="${keyword}" placeholder="Họ tên, tên đăng nhập, email hoặc mã tài khoản" />
 					<c:if test="${isAdmin}"><div class="admin-actions" style="margin-bottom:16px"><a class="button primary" href="${pageContext.request.contextPath}/admin/users/new">Tạo tài khoản</a></div></c:if><div class="admin-panel admin-table-wrap">
 						<table>
 							<thead>

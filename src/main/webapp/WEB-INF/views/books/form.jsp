@@ -134,7 +134,9 @@
 						</label>
 
 						<div class="form-row">
-							<label> Nhà xuất bản <input type="text" name="publisher"
+							<label>ISBN-13 <input type="text" name="isbn" maxlength="25" required
+							value="${fn:escapeXml(book.isbn)}" placeholder="Nhập ISBN trên sách" /></label>
+						<label> Nhà xuất bản <input type="text" name="publisher"
 								value="${fn:escapeXml(book.publisher)}"
 								placeholder="NXB Trẻ, NXB Tri Thức..." />
 							</label> <label> Năm xuất bản <input type="number"

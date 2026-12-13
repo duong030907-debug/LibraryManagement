@@ -14,25 +14,23 @@ public class BookService {
 	private final AtomicLong ids = new AtomicLong();
 
 	public BookService() {
-		seed("Dark Nhân Tâm", "Dale Carnegie", "Kỹ năng", "Những nguyên tắc giao tiếp và xây dựng quan hệ.", 8);
-		seed("Nhà Giả Kim", "Paulo Coelho", "Tiểu thuyết", "Hành trình theo đuổi ước mơ.", 6);
-		seed("Clean Code", "Robert C. Martin", "Lập trình", "A handbook of agile software craftsmanship.", 4);
-		seed("Lược Sử Thời Gian", "Stephen Hawking", "Khoa học", "Khám phá vũ trụ và thời gian.", 3);
-		seed("Sapiens", "Yuval Noah Harari", "Lịch sử", "Lịch sử ngắn gọn về loài người.", 5);
-		seed("Đắc Nhân Tâm", "Dale Carnegie", "Kỹ năng", "Nghệ thuật ứng xử và tạo ảnh hưởng tích cực.", 7);
-		seed("Tuổi Trẻ Đáng Giá Bao Nhiêu", "Rosie Nguyễn", "Kỹ năng", "Những trải nghiệm về học tập và phát triển bản thân.", 5);
-		seed("Dế Mèn Phiêu Lưu Ký", "Tô Hoài", "Thiếu nhi", "Tác phẩm văn học thiếu nhi Việt Nam.", 6);
-		seed("Harry Potter và Hòn Đá Phù Thủy", "J. K. Rowling", "Fantasy", "Cuộc phiêu lưu đầu tiên tại trường Hogwarts.", 4);
-		seed("The Pragmatic Programmer", "David Thomas, Andrew Hunt", "Lập trình", "Kinh nghiệm thực hành dành cho lập trình viên.", 3);
-		seed("Introduction to Algorithms", "Thomas H. Cormen", "Lập trình", "Giáo trình nền tảng về thuật toán.", 2);
-		seed("Clean Architecture", "Robert C. Martin", "Lập trình", "Thiết kế kiến trúc phần mềm dễ bảo trì.", 3);
-		seed("Vũ Trụ Trong Vỏ Hạt Dẻ", "Stephen Hawking", "Khoa học", "Những câu hỏi lớn về vũ trụ.", 2);
-		seed("Cho Tôi Xin Một Vé Đi Tuổi Thơ", "Nguyễn Nhật Ánh", "Tiểu thuyết", "Câu chuyện tuổi thơ qua góc nhìn hồn nhiên.", 5);
+		// Demo borrowing records refer to the first five books by ID.
+		seed("How to Win Friends and Influence People", "Dale Carnegie", "Kỹ năng",
+				"Những nguyên tắc giao tiếp và xây dựng quan hệ.", 8, "Pocket Books", "9780671027032");
+		seed("Cho Tôi Xin Một Vé Đi Tuổi Thơ", "Nguyễn Nhật Ánh", "Tiểu thuyết",
+				"Câu chuyện tuổi thơ qua góc nhìn hồn nhiên.", 6, "NXB Trẻ", "9786041198418");
+		seed("Clean Code", "Robert C. Martin", "Lập trình",
+				"Hướng dẫn viết mã rõ ràng và dễ bảo trì.", 4, "Prentice Hall", "9780132350884");
+		seed("A Brief History of Time", "Stephen Hawking", "Khoa học",
+				"Khám phá vũ trụ và thời gian.", 3, "Bantam", "9780553380163");
+		seed("Introduction to Algorithms", "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein",
+				"Lập trình", "Giáo trình nền tảng về thuật toán, ấn bản thứ tư.", 5, "MIT Press", "9780262046305");
 	}
 
-	private void seed(String t, String a, String c, String d, int n) {
+	private void seed(String t, String a, String c, String d, int n, String publisher, String isbn) {
 		Book b = new Book(null, t, a, c, d, n);
-		b.setPublisher("NXB Tổng hợp");
+		b.setPublisher(publisher);
+		b.setIsbn(isbn);
 		save(b);
 	}
 
@@ -41,8 +39,14 @@ public class BookService {
 	}
 
 	public List<Book> search(String q) {
-		return findAll().stream().filter(b -> q == null || q.isBlank() || contains(b.getTitle(), q)
-				|| contains(b.getAuthor(), q) || contains(b.getCategory(), q)).collect(Collectors.toList());
+		if (q == null || q.isBlank()) return findAll();
+		String isbn = normalizeIsbn(q);
+		String internalId = q.strip();
+		if (internalId.startsWith("#")) internalId = internalId.substring(1).strip();
+		String id = internalId;
+		return findAll().stream().filter(b -> contains(b.getTitle(), q)
+				|| contains(b.getAuthor(), q) || contains(b.getCategory(), q)
+				|| isbn.equals(b.getIsbn()) || id.equals(b.getId().toString())).collect(Collectors.toList());
 	}
 
 	private boolean contains(String s, String q) {
@@ -64,6 +68,13 @@ public class BookService {
 	public synchronized Book save(Book b) {
 		if (b.getTitle() == null || b.getTitle().isBlank() || b.getAuthor() == null || b.getAuthor().isBlank())
 			throw new IllegalArgumentException("Tiêu đề và tác giả không được để trống");
+		String isbn = normalizeIsbn(b.getIsbn());
+		if (!isValidIsbn(isbn))
+			throw new IllegalArgumentException("Vui lòng nhập ISBN-13 hợp lệ của đúng ấn bản.");
+		if (books.values().stream().anyMatch(existing -> isbn.equals(existing.getIsbn())
+				&& !existing.getId().equals(b.getId())))
+			throw new IllegalArgumentException("ISBN-13 này đã có trong kho sách.");
+		b.setIsbn(isbn);
 		if (b.getId() == null) {
 			b.setId(ids.incrementAndGet());
 			if (b.getTotalCopies() == null || b.getTotalCopies() < 1)
@@ -84,6 +95,19 @@ public class BookService {
 		}
 		books.put(b.getId(), b);
 		return b;
+	}
+
+	private static String normalizeIsbn(String value) {
+		return value == null ? "" : value.replace("-", "").replaceAll("\\s+", "");
+	}
+
+	private static boolean isValidIsbn(String isbn) {
+		if (!isbn.matches("97[89][0-9]{10}") || isbn.startsWith("9790"))
+			return false;
+		int sum = 0;
+		for (int i = 0; i < isbn.length(); i++)
+			sum += (isbn.charAt(i) - '0') * (i % 2 == 0 ? 1 : 3);
+		return sum % 10 == 0;
 	}
 
 	public void update(Long id, Book b) {

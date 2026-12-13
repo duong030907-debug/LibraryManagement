@@ -165,7 +165,9 @@
 								default="Thư viện" /></span>
 						<h2>Thông tin sách</h2>
 						<dl class="book-detail-meta">
-							<dt>Mã sách</dt>
+							<dt>ISBN-13</dt>
+							<dd><c:out value="${book.isbn}" default="Chưa xác minh" /></dd>
+							<dt>Mã nội bộ</dt>
 							<dd>#${book.id}</dd>
 							<dt>Tác giả</dt>
 							<dd>

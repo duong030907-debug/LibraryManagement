@@ -134,7 +134,7 @@
 					class="search-field">
 					<i class="bi bi-search"></i> <input type="text" name="keyword"
 						aria-label="Tìm sách"
-						placeholder="Tìm theo tên sách hoặc tác giả..."
+						placeholder="Tên sách, tác giả, ISBN hoặc mã nội bộ"
 						value="${fn:escapeXml(keyword)}" />
 					<c:if test="${not empty keyword}">
 						<a href="${pageContext.request.contextPath}/books"
