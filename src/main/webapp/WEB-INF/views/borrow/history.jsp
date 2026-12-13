@@ -173,7 +173,7 @@
 												href="${pageContext.request.contextPath}/borrow/detail/${r.id}"
 												class="text-button"> <i class="bi bi-eye"></i> Chi tiết
 											</a>
-											<c:if test="${canManage and r.pending}"><form method="post" action="${pageContext.request.contextPath}/borrow/pickup/${r.id}" onsubmit="return openLoanCode(this,true)"><button class="button primary" type="submit">Giao sách</button></form></c:if><c:if test="${canManage and r.status eq 'ACTIVE'}"><form method="post" action="${pageContext.request.contextPath}/borrow/return/${r.id}" onsubmit="return openLoanCode(this,false)"><button class="button primary" type="submit">Trả sách</button></form></c:if><c:if test="${r.fineAmount > 0 and not r.finePaid}">
+											<c:if test="${r.returned and r.accountId eq account.id}"><a class="text-button" href="${pageContext.request.contextPath}/books/${r.bookId}/reviews"><i class="bi bi-star"></i> Đánh giá</a></c:if><c:if test="${canManage and r.pending}"><form method="post" action="${pageContext.request.contextPath}/borrow/pickup/${r.id}" onsubmit="return openLoanCode(this,true)"><button class="button primary" type="submit">Giao sách</button></form></c:if><c:if test="${canManage and r.status eq 'ACTIVE'}"><form method="post" action="${pageContext.request.contextPath}/borrow/return/${r.id}" onsubmit="return openLoanCode(this,false)"><button class="button primary" type="submit">Trả sách</button></form></c:if><c:if test="${r.fineAmount > 0 and not r.finePaid}">
 												<form
 													action="${pageContext.request.contextPath}/borrow/pay-fine/${r.id}"
 													method="post" style="margin: 0; display: inline;"

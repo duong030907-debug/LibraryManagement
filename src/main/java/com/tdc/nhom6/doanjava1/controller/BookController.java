@@ -25,10 +25,12 @@ public class BookController {
 
 	private final BookService books;
 	private final BorrowService borrows;
+	private final ReviewService reviews;
 
-	public BookController(BookService b, BorrowService r) {
+	public BookController(BookService b, BorrowService r, ReviewService reviews) {
 		books = b;
 		borrows = r;
+		this.reviews = reviews;
 	}
 
 	@GetMapping
@@ -45,6 +47,35 @@ public class BookController {
 		m.addAttribute("availableOnly", availableOnly);
 		m.addAttribute("borrowedIds", a == null ? Collections.emptySet() : borrows.findActiveBookIds(a.getId()));
 		return "books/list";
+	}
+
+	@GetMapping("/{id}/reviews")
+	public String reviews(@PathVariable Long id, HttpSession s, Model m) {
+		Book book = books.findById(id);
+		if (book == null) return "redirect:/books";
+		Account a = (Account) s.getAttribute("currentUser");
+		List<Review> list = reviews.findByBook(id);
+		m.addAttribute("book", book);
+		m.addAttribute("reviews", list);
+		m.addAttribute("average", list.stream().mapToInt(Review::getRating).average().orElse(0));
+		m.addAttribute("reviewCount", list.size());
+		m.addAttribute("canReview", reviews.canReview(a, id));
+		m.addAttribute("myReview", a == null ? null : reviews.findOwn(a.getId(), id));
+		return "books/reviews";
+	}
+
+	@PostMapping("/{id}/reviews")
+	public String saveReview(@PathVariable Long id, @RequestParam String rating,
+			@RequestParam String comment, HttpSession s, RedirectAttributes ra) {
+		Account a = (Account) s.getAttribute("currentUser");
+		if (a == null) return "redirect:/login";
+		try {
+			reviews.save(a, id, rating, comment);
+			ra.addFlashAttribute("success", "Đã lưu đánh giá.");
+		} catch (IllegalArgumentException e) {
+			ra.addFlashAttribute("error", e.getMessage());
+		}
+		return "redirect:/books/" + id + "/reviews";
 	}
 
 	@GetMapping("/{id}/cover")

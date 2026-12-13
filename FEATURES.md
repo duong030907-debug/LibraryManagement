@@ -116,13 +116,20 @@ Dữ liệu thống kê hiện có:
 - Lưu dữ liệu trong bộ nhớ và có dữ liệu mẫu, không sử dụng cơ sở dữ liệu.
 - Build bằng `mvn clean package`, triển khai WAR trên Tomcat 9 (xem README).
 
-## 10. Giới hạn và chức năng dự kiến
+## 10. Bình luận và đánh giá sách
+
+- Người đã mượn và trả sách có thể bình luận và đánh giá từ 1 đến 10.
+- Một đánh giá mỗi người mỗi đầu sách, có thể chỉnh sửa.
+- Hiển thị điểm trung bình, số lượt đánh giá và bình luận tại `/books/{id}/reviews`.
+- Truy cập từ popup chi tiết sách hoặc lịch sử mượn.
+
+## 11. Giới hạn và chức năng dự kiến
 
 - Dữ liệu và tệp tải lên bị đặt lại khi khởi động lại ứng dụng.
 - Giờ lấy sách chỉ mang tính thông báo, chưa tự động hết hạn giữ sách.
 - Mã được sinh ngẫu nhiên theo phiếu, không bảo đảm duy nhất toàn hệ thống; xác nhận dựa trên mã phiếu và mã xác nhận.
 - Thống kê hiện tại là số liệu tổng hợp và bảng xếp hạng; biểu đồ cột mượn sách trong tháng là chức năng dự kiến.
-- Bình luận và đánh giá sách từ 1 đến 10: chưa triển khai.
+- Bình luận và đánh giá sách từ 1 đến 10: đã triển khai; cần kiểm thử.
 - Gửi phản hồi và quản lý phản hồi: chưa triển khai.
 - Tài liệu dựa trên kiểm tra mã nguồn tĩnh; cần kiểm thử Maven, biên dịch JSP và các luồng trên trình duyệt.
 
