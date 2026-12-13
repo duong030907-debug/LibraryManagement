@@ -104,7 +104,7 @@
 					method="get" class="search-field">
 					<i class="bi bi-search"></i> <input type="text" name="q"
 						aria-label="Tìm kiếm"
-						placeholder="Tên sách, người mượn hoặc mã"
+						placeholder="Tên sách<c:if test="${canManage}">,tên người dùng</c:if> hoặc mã"
 						value="${fn:escapeXml(q)}" />
 					<c:if test="${not empty q}">
 						<a href="${pageContext.request.contextPath}/borrow/history"
