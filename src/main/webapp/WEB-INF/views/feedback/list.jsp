@@ -78,7 +78,7 @@
 
 <main class="main-container">
     <div class="breadcrumb"><i class="bi bi-house-door"></i> / Phản hồi</div>
-    <div class="page-heading"><div><h1>Phản hồi</h1><p>Gửi ý kiến đến quản trị viên và thủ thư.</p></div></div>
+    <div class="page-heading"><div><h1>Phản hồi</h1><p>Gửi ý kiến ẩn danh đến quản trị viên và thủ thư. Hệ thống không lưu tên hoặc mã tài khoản người gửi.</p></div></div>
     <c:if test="${not empty success}"><p class="notice" role="status"><c:out value="${success}"/></p></c:if>
     <c:if test="${not empty error}"><p class="notice" role="alert"><c:out value="${error}"/></p></c:if>
     <section class="panel" style="margin-bottom:24px">

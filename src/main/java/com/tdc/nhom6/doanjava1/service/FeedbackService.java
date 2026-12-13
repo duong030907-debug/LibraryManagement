@@ -3,7 +3,6 @@ package com.tdc.nhom6.doanjava1.service;
 import com.tdc.nhom6.doanjava1.model.*;
 import org.springframework.stereotype.Service;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Service
 public class FeedbackService {
@@ -18,13 +17,13 @@ public class FeedbackService {
             throw new IllegalArgumentException("Tiêu đề phải có từ 1 đến 150 ký tự.");
         if (content.isEmpty() || content.length() > 2000)
             throw new IllegalArgumentException("Nội dung phải có từ 1 đến 2000 ký tự.");
-        items.add(0, new Feedback(nextId++, account.getId(), account.getFullName(), title, content));
+        items.add(0, new Feedback(nextId++, title, content));
     }
 
     public synchronized List<Feedback> findVisible(Account account) {
         requireActive(account);
-        return items.stream().filter(f -> account.canManage() || account.getId().equals(f.getAccountId()))
-            .collect(Collectors.toList());
+        if (!account.canManage()) throw new IllegalArgumentException("Bạn không có quyền xem phản hồi.");
+        return new ArrayList<>(items);
     }
 
     public synchronized void resolve(Account account, Long id) {

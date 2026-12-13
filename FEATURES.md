@@ -142,3 +142,5 @@ Giữ kiến trúc Controller–Service–Model đơn giản, phù hợp đồ �
 - Dữ liệu lưu trong bộ nhớ; kiểm tra quyền phía server.
 
 - Biểu đồ lượt mượn theo tuần tại `/admin/reports?month=YYYY-MM`, không tính phiếu chưa lấy; tuần chia theo ngày 1–7, 8–14, 15–21, 22–28 và 29 đến cuối tháng nếu có.
+
+- Phản hồi ẩn danh: không lưu tên, mã tài khoản hoặc liên kết danh tính người gửi trong bản ghi phản hồi.
