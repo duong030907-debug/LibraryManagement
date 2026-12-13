@@ -63,23 +63,33 @@
 <div class="admin-content-top"><div><span class="eyebrow">LIBRARY CONTROL CENTER</span><h1>Quản lý phản hồi</h1><p>Xem và xử lý phản hồi của bạn đọc.</p></div></div>
 <c:if test="${not empty success}"><p class="notice" role="status"><c:out value="${success}"/></p></c:if>
 <c:if test="${not empty error}"><p class="notice" role="alert"><c:out value="${error}"/></p></c:if>
-    <section class="panel">
-        <h2>${canManage ? 'Tất cả phản hồi' : 'Phản hồi của tôi'}</h2>
-        <c:if test="${empty feedbackItems}"><p class="muted">Chưa có phản hồi.</p></c:if>
-        <c:forEach var="f" items="${feedbackItems}">
-            <article style="padding:20px 0;border-bottom:1px solid #e2e8f0">
-                <span class="pill ${f.resolved ? 'green' : 'amber'}">${f.resolved ? 'Đã xử lý' : 'Chờ xử lý'}</span>
-                <h3 style="overflow-wrap:anywhere">#${f.id} · <c:out value="${f.title}"/></h3>
-                <p class="muted"><c:out value="${f.senderName}"/> · ${f.createdAtText}</p>
-                <p style="white-space:pre-wrap;overflow-wrap:anywhere"><c:out value="${f.content}"/></p>
-                <c:if test="${f.resolved}"><p class="muted">Người xử lý: <c:out value="${f.handledBy}"/></p></c:if>
-                <c:if test="${canManage and not f.resolved}">
-                    <form method="post" action="${pageContext.request.contextPath}/admin/feedback/${f.id}/resolve">
-                        <button class="button secondary" type="submit"><i class="bi bi-check-circle"></i> Đánh dấu đã xử lý</button>
-                    </form>
-                </c:if>
-            </article>
-        </c:forEach>
+    <section class="admin-section">
+        <div class="admin-section-head"><div><h2>Tất cả phản hồi</h2><p><i class="bi bi-shield-lock"></i> Phản hồi ẩn danh · ${fn:length(feedbackItems)} phản hồi</p></div></div>
+        <div class="admin-panel admin-table-wrap">
+            <table>
+                <thead><tr><th>Mã</th><th>Tiêu đề và nội dung</th><th>Ngày gửi</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                <tbody>
+                    <c:forEach var="f" items="${feedbackItems}">
+                        <tr>
+                            <td>#${f.id}</td>
+                            <td style="width:45%;min-width:200px;overflow-wrap:anywhere">
+                                <strong><c:out value="${f.title}"/></strong>
+                                <p class="muted" style="margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere"><c:out value="${f.content}"/></p>
+                            </td>
+                            <td>${f.createdAtText}</td>
+                            <td><span class="pill ${f.resolved ? 'green' : 'amber'}">${f.resolved ? 'Đã xử lý' : 'Chờ xử lý'}</span></td>
+                            <td>
+                                <c:choose>
+                                    <c:when test="${f.resolved}"><span class="muted">Đã hoàn tất</span></c:when>
+                                    <c:otherwise><form method="post" action="${pageContext.request.contextPath}/admin/feedback/${f.id}/resolve"><button class="button secondary" type="submit"><i class="bi bi-check-circle"></i> Xử lý</button></form></c:otherwise>
+                                </c:choose>
+                            </td>
+                        </tr>
+                    </c:forEach>
+                    <c:if test="${empty feedbackItems}"><tr><td colspan="5" class="admin-empty">Chưa có phản hồi.</td></tr></c:if>
+                </tbody>
+            </table>
+        </div>
     </section>
 </div></main>
 <footer class="footer">
