@@ -120,7 +120,7 @@ Dữ liệu thống kê hiện có:
 
 - Người đã mượn và trả sách có thể bình luận và đánh giá từ 1 đến 10.
 - Một đánh giá mỗi người mỗi đầu sách, có thể chỉnh sửa.
-- Hiển thị điểm trung bình, số lượt đánh giá và bình luận tại `/books/{id}/reviews`.
+- Hiển thị chi tiết sách, điểm trung bình, số lượt đánh giá và bình luận tại `/books/{id}/detail`.
 - Truy cập từ popup chi tiết sách hoặc lịch sử mượn.
 
 ## 11. Giới hạn và chức năng dự kiến

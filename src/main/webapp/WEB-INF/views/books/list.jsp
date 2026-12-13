@@ -520,9 +520,9 @@
     }
 
     var reviewLink = document.createElement('a');
-    reviewLink.href = ctxPath + '/books/' + id + '/reviews';
+    reviewLink.href = ctxPath + '/books/' + id + '/detail';
     reviewLink.className = 'button secondary';
-    reviewLink.textContent = 'Bình luận và đánh giá';
+    reviewLink.textContent = 'Chi tiết và đánh giá';
     actionContainer.appendChild(reviewLink);
 
     if (canManageBooks) {
