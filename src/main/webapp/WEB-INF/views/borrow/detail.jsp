@@ -76,7 +76,6 @@
 		</header>
 
 		<main class="main-container">
-<c:if test="${showPickupCode}"><div class="card"><h2>Mã mượn sách: #${record.pickupCode}</h2><p>Đưa mã này cho thủ thư khi nhận sách.</p><p>Lấy sách vào 7h-11h30 hoặc 13h-17h ${record.pickupDateText}.</p></div></c:if>
 			<div class="breadcrumb">
 				<i class="bi bi-house-door"></i> <span>/</span> <a
 					href="${pageContext.request.contextPath}/borrow/history">Lịch
@@ -104,7 +103,7 @@
 				</p>
 
 				<c:choose>
-					<c:when test="${record.pending}">Chờ lấy sách</c:when>
+					<c:when test="${record.pending}"><span class="pill amber">CHƯA LẤY</span></c:when>
 <c:when test="${record.status eq 'ACTIVE' and record.overdue}">
 						<span class="pill red">QUÁ HẠN</span>
 					</c:when>
@@ -119,6 +118,15 @@
 					</c:when>
 				</c:choose>
 
+				<c:if test="${showPickupCode}">
+					<div class="notice" style="display:block;text-align:center;margin:24px 0;padding:20px;">
+						<p>Mã mượn sách của bạn là:</p>
+						<h2 style="font-size:32px;letter-spacing:3px;margin:12px 0;">#<c:out value="${record.pickupCode}"/></h2>
+						<p>Đưa mã này cho thủ thư để lấy sách.</p>
+						<p style="margin-top:12px;"><i class="bi bi-calendar3"></i> <c:out value="${record.pickupDateText}"/></p>
+						<p><strong>7h–11h30 hoặc 13h–17h</strong></p>
+					</div>
+				</c:if>
 				<dl>
 					<div>
 						<dt>Mã phiếu mượn</dt>
@@ -134,9 +142,10 @@
 						</dd>
 					</div>
 					<div>
-						<dt>Ngày mượn</dt>
+						<dt>${record.pending ? "Ngày đăng ký" : "Ngày mượn"}</dt>
 						<dd>${record.borrowDate}</dd>
 					</div>
+					<c:if test="${not record.pending}">
 					<div>
 						<dt>Hạn trả</dt>
 						<dd
@@ -162,6 +171,7 @@
 							</c:choose>
 						</dd>
 					</div>
+					</c:if>
 					<c:if test="${not empty record.notes}">
 						<div>
 							<dt>Ghi chú</dt>
