@@ -152,7 +152,8 @@
 
 							<div class="loan-content">
 								<c:choose>
-									<c:when test="${r.overdue}">
+									<c:when test="${r.pending}"><span class="pill">CHƯA LẤY</span></c:when>
+<c:when test="${r.overdue}">
 										<span class="pill red" style="width: fit-content;">QUÁ
 											HẠN</span>
 									</c:when>
@@ -178,14 +179,15 @@
 									</p>
 								</c:if>
 
-								<p>
+								<c:choose><c:when test="${r.pending}"><p>Mã mượn sách: <strong>#${r.pickupCode}</strong></p><p>Lấy sách vào 7h-11h30 hoặc 13h-17h ${r.pickupDateText}.</p></c:when><c:otherwise>
+<p>
 									<i class="bi bi-calendar3"></i> Mượn: ${r.borrowDate}
 								</p>
 								<p>
 									<i class="bi bi-calendar-check"></i> Hạn trả: <strong
 										style="${r.overdue ? 'color:#dc7777;' : ''}">
 										${r.dueDate} </strong>
-								</p>
+								</p></c:otherwise></c:choose>
 
 								<div class="loan-actions">
 									<a
@@ -193,7 +195,7 @@
 										class="button secondary"> <i class="bi bi-eye"></i> Chi
 										tiết
 									</a>
-									<c:if test="${canManage}">
+									<c:if test="${canManage and not r.pending}">
 										<form
 											action="${pageContext.request.contextPath}/borrow/return/${r.id}"
 											method="post" style="margin: 0;"

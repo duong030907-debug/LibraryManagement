@@ -69,6 +69,7 @@ public class AdminController {
 		m.addAttribute("users", accounts.findAll());
 		m.addAttribute("books", allBooks);
 		m.addAttribute("activeRecords", borrows.findActive());
+		m.addAttribute("pendingRecords", borrows.findPending());
 		m.addAttribute("allRecords", borrows.findAll());
 		m.addAttribute("overdueRecords", borrows.findOverdue());
 		m.addAttribute("documents", documents.findAll());
