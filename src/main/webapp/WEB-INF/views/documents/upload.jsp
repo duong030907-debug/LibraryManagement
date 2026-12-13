@@ -46,7 +46,8 @@
 								trị</a>
 						</c:if>
 					</c:if>
-				</nav>
+				<c:if test="${isLoggedIn}"><a href="${pageContext.request.contextPath}/feedback" class="nav-link"><i class="bi bi-chat-dots"></i>Phản hồi</a></c:if>
+</nav>
 				<div class="account dropdown">
 					<c:choose>
 						<c:when test="${isLoggedIn}">

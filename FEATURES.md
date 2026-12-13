@@ -130,7 +130,13 @@ Dữ liệu thống kê hiện có:
 - Mã được sinh ngẫu nhiên theo phiếu, không bảo đảm duy nhất toàn hệ thống; xác nhận dựa trên mã phiếu và mã xác nhận.
 - Thống kê hiện tại là số liệu tổng hợp và bảng xếp hạng; biểu đồ cột mượn sách trong tháng là chức năng dự kiến.
 - Bình luận và đánh giá sách từ 1 đến 10: đã triển khai; cần kiểm thử.
-- Gửi phản hồi và quản lý phản hồi: chưa triển khai.
+- Trang phản hồi: đã triển khai, cần kiểm thử.
 - Tài liệu dựa trên kiểm tra mã nguồn tĩnh; cần kiểm thử Maven, biên dịch JSP và các luồng trên trình duyệt.
 
 Giữ kiến trúc Controller–Service–Model đơn giản, phù hợp đồ án. Mỗi chức năng mới nên được triển khai trong pull request riêng dựa trên main mới nhất.
+
+## Trang phản hồi
+
+- `/feedback`: người dùng đăng nhập gửi tiêu đề và nội dung, xem phản hồi của mình.
+- Admin và thủ thư xem tất cả, đánh dấu đã xử lý.
+- Dữ liệu lưu trong bộ nhớ; kiểm tra quyền phía server.
