@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
-<%@ taglib prefix="ui" tagdir="/WEB-INF/tags" %>
+<%@ taglib prefix="ui" tagdir="/WEB-INF/tags"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 <c:set var="pageTitle" value="Quản Lý Mượn Trả" scope="request" />
 <c:set var="activeAdminPage" value="borrowing" scope="request" />
@@ -10,7 +10,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${pageTitle}— Thư Viện Sách</title>
+<title>${pageTitle}—Thư Viện Sách</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet"
@@ -23,44 +23,86 @@
 <body>
 	<div class="app">
 		<header class="header">
-  <div class="nav-container">
-    <a class="brand" href="${pageContext.request.contextPath}/books">
-      <span class="brand-icon"><i class="bi bi-book-half"></i></span>
-      <span>Thư Viện<span class="brand-light"> Sách</span></span>
-    </a>
-    <button class="mobile-toggle" type="button" aria-label="Mở điều hướng" onclick="toggleMobileNav()"><i class="bi bi-list"></i></button>
-    <nav class="main-nav" id="mainNav">
-      <a href="${pageContext.request.contextPath}/books" class="nav-link"><i class="bi bi-journals"></i>Sách</a>
-      <a href="${pageContext.request.contextPath}/documents" class="nav-link"><i class="bi bi-file-earmark-text"></i>Tài liệu số</a>
-      <a href="${pageContext.request.contextPath}/borrow/active" class="nav-link"><i class="bi bi-bookmark-check"></i>Đang mượn</a>
-      <a href="${pageContext.request.contextPath}/borrow/history" class="nav-link"><i class="bi bi-clock-history"></i>Lịch sử</a>
-    </nav>
-    <div class="account dropdown">
-      <button type="button" class="account-button" onclick="toggleDropdown('accountDropdown', event)">
-        <span class="avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
-        <span class="account-info"><strong>${sessionScope.currentUser.fullName}</strong><small>${sessionScope.currentUser.role}</small></span>
-        <i class="bi bi-chevron-down"></i>
-      </button>
-      <div class="dropdown-menu right" id="accountDropdown">
-        <a href="${pageContext.request.contextPath}/profile"><i class="bi bi-person"></i>Tài khoản</a>
-        <a href="${pageContext.request.contextPath}/logout"><i class="bi bi-box-arrow-right"></i>Đăng xuất</a>
-      </div>
-    </div>
-  </div>
-</header>
-<main class="admin-shell"><c:if test="${not empty success}"><p class="notice" role="status"><c:out value="${success}"/></p></c:if><c:if test="${not empty error}"><p class="notice" role="alert" style="color:#b91c1c"><c:out value="${error}"/></p></c:if>
-  <aside class="admin-sidebar">
-    <div class="admin-sidebar-label">WORKSPACE</div>
-    <a class="admin-side-link ${activeAdminPage eq 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/reports"><i class="bi bi-graph-up-arrow"></i><span>Thống kê &amp; Báo cáo</span></a>
-    <div class="admin-sidebar-label">QUẢN LÝ THƯ VIỆN</div>
-    <a class="admin-side-link ${activeAdminPage eq 'books' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/books"><i class="bi bi-book"></i><span>Kho sách</span></a>
-    <a class="admin-side-link ${activeAdminPage eq 'borrowing' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/borrowing"><i class="bi bi-arrow-left-right"></i><span>Mượn và trả</span><c:if test="${overdueCount gt 0}"><span class="admin-side-count">${overdueCount}</span></c:if></a>
-    <a class="admin-side-link ${activeAdminPage eq 'users' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/users"><i class="bi bi-people"></i><span>Người dùng</span></a>
-    <a class="admin-side-link ${activeAdminPage eq 'documents' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/documents"><i class="bi bi-file-earmark-text"></i><span>Tài liệu số</span></a>
-    <a class="admin-side-link ${activeAdminPage eq 'feedback' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/feedback"><i class="bi bi-chat-dots"></i><span>Phản hồi</span></a>
-    <div class="admin-sidebar-bottom"><a href="${pageContext.request.contextPath}/books"><i class="bi bi-arrow-left"></i> Về trang thư viện</a></div>
-  </aside>
-  <div class="admin-content">
+			<div class="nav-container">
+				<a class="brand" href="${pageContext.request.contextPath}/books">
+					<span class="brand-icon"><i class="bi bi-book-half"></i></span> <span>Thư
+						Viện<span class="brand-light"> Sách</span>
+				</span>
+				</a>
+				<button class="mobile-toggle" type="button"
+					aria-label="Mở điều hướng" onclick="toggleMobileNav()">
+					<i class="bi bi-list"></i>
+				</button>
+				<nav class="main-nav" id="mainNav">
+					<a href="${pageContext.request.contextPath}/books" class="nav-link"><i
+						class="bi bi-journals"></i>Sách</a> <a
+						href="${pageContext.request.contextPath}/documents"
+						class="nav-link"><i class="bi bi-file-earmark-text"></i>Tài
+						liệu số</a> <a href="${pageContext.request.contextPath}/borrow/active"
+						class="nav-link"><i class="bi bi-bookmark-check"></i>Đang mượn</a>
+					<a href="${pageContext.request.contextPath}/borrow/history"
+						class="nav-link"><i class="bi bi-clock-history"></i>Lịch sử</a>
+				</nav>
+				<div class="account dropdown">
+					<button type="button" class="account-button"
+						onclick="toggleDropdown('accountDropdown', event)">
+						<span class="avatar" aria-hidden="true"><i
+							class="bi bi-person-fill"></i></span> <span class="account-info"><strong>${sessionScope.currentUser.fullName}</strong><small>${sessionScope.currentUser.role}</small></span>
+						<i class="bi bi-chevron-down"></i>
+					</button>
+					<div class="dropdown-menu right" id="accountDropdown">
+						<a href="${pageContext.request.contextPath}/profile"><i
+							class="bi bi-person"></i>Tài khoản</a> <a
+							href="${pageContext.request.contextPath}/logout"><i
+							class="bi bi-box-arrow-right"></i>Đăng xuất</a>
+					</div>
+				</div>
+			</div>
+		</header>
+		<main class="admin-shell">
+			<c:if test="${not empty success}">
+				<p class="notice" role="status">
+					<c:out value="${success}" />
+				</p>
+			</c:if>
+			<c:if test="${not empty error}">
+				<p class="notice" role="alert" style="color: #b91c1c">
+					<c:out value="${error}" />
+				</p>
+			</c:if>
+			<aside class="admin-sidebar">
+				<div class="admin-sidebar-label">WORKSPACE</div>
+				<a
+					class="admin-side-link ${activeAdminPage eq 'reports' ? 'active' : ''}"
+					href="${pageContext.request.contextPath}/admin/reports"><i
+					class="bi bi-graph-up-arrow"></i><span>Thống kê &amp; Báo
+						cáo</span></a>
+				<div class="admin-sidebar-label">QUẢN LÝ THƯ VIỆN</div>
+				<a
+					class="admin-side-link ${activeAdminPage eq 'books' ? 'active' : ''}"
+					href="${pageContext.request.contextPath}/admin/books"><i
+					class="bi bi-book"></i><span>Kho sách</span></a> <a
+					class="admin-side-link ${activeAdminPage eq 'borrowing' ? 'active' : ''}"
+					href="${pageContext.request.contextPath}/admin/borrowing"><i
+					class="bi bi-arrow-left-right"></i><span>Mượn và trả</span>
+				<c:if test="${overdueCount gt 0}">
+						<span class="admin-side-count">${overdueCount}</span>
+					</c:if></a> <a
+					class="admin-side-link ${activeAdminPage eq 'users' ? 'active' : ''}"
+					href="${pageContext.request.contextPath}/admin/users"><i
+					class="bi bi-people"></i><span>Người dùng</span></a> <a
+					class="admin-side-link ${activeAdminPage eq 'documents' ? 'active' : ''}"
+					href="${pageContext.request.contextPath}/admin/documents"><i
+					class="bi bi-file-earmark-text"></i><span>Tài liệu số</span></a> <a
+					class="admin-side-link ${activeAdminPage eq 'feedback' ? 'active' : ''}"
+					href="${pageContext.request.contextPath}/admin/feedback"><i
+					class="bi bi-chat-dots"></i><span>Phản hồi</span></a>
+				<div class="admin-sidebar-bottom">
+					<a href="${pageContext.request.contextPath}/books"><i
+						class="bi bi-arrow-left"></i> Về trang thư viện</a>
+				</div>
+			</aside>
+			<div class="admin-content">
 				<div class="admin-content-top">
 					<div>
 						<span class="eyebrow">LIBRARY CONTROL CENTER</span>
@@ -78,16 +120,33 @@
 							<p>Danh sách phiếu đang mở, quá hạn và toàn bộ lịch sử mượn
 								trả.</p>
 						</div>
-						<div class="admin-actions"><span class="pill ${overdueCount gt 0 ? 'red' : 'green'}">${overdueCount} quá hạn</span><a class="button primary" href="${pageContext.request.contextPath}/admin/borrowing/new">Tạo phiếu mượn</a></div>
+						<div class="admin-actions">
+							<span class="pill ${overdueCount gt 0 ? 'red' : 'green'}">${overdueCount}
+								quá hạn</span><a class="button primary"
+								href="${pageContext.request.contextPath}/admin/borrowing/new">Tạo
+								phiếu mượn</a>
+						</div>
 					</div>
-					<ui:admin-search page="borrowing" keyword="${keyword}" privateSearch="true" placeholder="Tên sách, người mượn, mã phiếu, mã lấy hoặc mã trả" />
+					<ui:admin-search page="borrowing" keyword="${keyword}"
+						privateSearch="true"
+						placeholder="Tên sách, người mượn, mã phiếu, mã lấy hoặc mã trả" />
 					<div class="admin-panel admin-table-wrap">
 						<h3>Phiếu chờ lấy sách</h3>
-<c:forEach var="r" items="${pendingRecords}">
-<div class="card"><p><c:out value="${r.accountName}"/> — <c:out value="${r.bookTitle}"/></p>
-<form method="post" action="${pageContext.request.contextPath}/borrow/pickup/${r.id}" onsubmit="return openLoanCode(this,true)"><button class="button primary" type="submit">Giao sách</button></form></div>
-</c:forEach>
-<h3>Phiếu đang mượn / quá hạn</h3>
+						<c:forEach var="r" items="${pendingRecords}">
+							<div class="card">
+								<p>
+									<c:out value="${r.accountName}" />
+									—
+									<c:out value="${r.bookTitle}" />
+								</p>
+								<form method="post"
+									action="${pageContext.request.contextPath}/borrow/pickup/${r.id}"
+									onsubmit="return openLoanCode(this,true)">
+									<button class="button primary" type="submit">Giao sách</button>
+								</form>
+							</div>
+						</c:forEach>
+						<h3>Phiếu đang mượn / quá hạn</h3>
 						<table>
 							<thead>
 								<tr>
@@ -103,7 +162,7 @@
 								<c:forEach var="r" items="${activeRecords}">
 									<tr>
 										<td><strong><c:out value="${r.accountName}" /></strong>
-										<div class="admin-mini">
+											<div class="admin-mini">
 												<c:out value="${r.account.username}" />
 											</div></td>
 										<td><c:out value="${r.bookTitle}" /></td>
@@ -118,9 +177,18 @@
 												</c:otherwise>
 											</c:choose></td>
 										<td class="align-right"><form
-												action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete" method="post"><button class="icon-button danger" type="submit" title="Xóa phiếu"><i class="bi bi-trash"></i></button></form><a class="text-button" href="${pageContext.request.contextPath}/admin/borrowing/${r.id}/edit">Sửa</a><form action="${pageContext.request.contextPath}/borrow/return/${r.id}"
-												method="post"
-												onsubmit="return openLoanCode(this,false)">
+												action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete"
+												method="post">
+												<button class="icon-button danger" type="submit"
+													title="Xóa phiếu">
+													<i class="bi bi-trash"></i>
+												</button>
+											</form>
+											<a class="text-button"
+											href="${pageContext.request.contextPath}/admin/borrowing/${r.id}/edit">Sửa</a>
+										<form
+												action="${pageContext.request.contextPath}/borrow/return/${r.id}"
+												method="post" onsubmit="return openLoanCode(this,false)">
 												<button class="button primary" type="submit">Xác
 													nhận trả</button>
 											</form></td>
@@ -161,7 +229,7 @@
 													<span class="pill red">Quá hạn</span>
 												</c:when>
 												<c:when test="${r.pending}">Chờ lấy sách</c:when>
-<c:when test="${r.status eq 'ACTIVE'}">
+												<c:when test="${r.status eq 'ACTIVE'}">
 													<span class="pill blue">Đang mượn</span>
 												</c:when>
 												<c:when test="${r.status eq 'RETURNED_LATE'}">
@@ -181,10 +249,16 @@
 														<span class="pill red">Chưa thu</span>
 													</c:otherwise>
 												</c:choose>
-											</c:if>
-											<c:if test="${r.fineAmount le 0}">—</c:if></td>
-										<td><c:if test="${r.status eq 'ACTIVE'}">${''}<a class="text-button" href="${pageContext.request.contextPath}/admin/borrowing/${r.id}/edit">Sửa</a></c:if><a class="text-button" href="${pageContext.request.contextPath}/borrow/detail/${r.id}">Xem</a><form style="display:inline" method="post" action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete"><button class="text-button danger" type="submit">Xóa</button></form>
-										<c:if test="${r.fineAmount gt 0 and not r.finePaid}">
+											</c:if> <c:if test="${r.fineAmount le 0}">—</c:if></td>
+										<td><c:if test="${r.status eq 'ACTIVE'}">${''}<a
+													class="text-button"
+													href="${pageContext.request.contextPath}/admin/borrowing/${r.id}/edit">Sửa</a>
+											</c:if><a class="text-button"
+											href="${pageContext.request.contextPath}/borrow/detail/${r.id}">Xem</a>
+										<form style="display: inline" method="post"
+												action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete">
+												<button class="text-button danger" type="submit">Xóa</button>
+											</form> <c:if test="${r.fineAmount gt 0 and not r.finePaid}">
 												<form style="display: inline" method="post"
 													action="${pageContext.request.contextPath}/borrow/pay-fine/${r.id}">
 													<button class="text-button" type="submit">Thu phạt</button>
@@ -216,6 +290,33 @@
 		</footer>
 	</div>
 	<script src="${pageContext.request.contextPath}/static/app.js"></script>
-<div class="modal-backdrop" id="loanCodeModal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="loanCodeTitle" style="max-width:420px;padding:24px"><h2 id="loanCodeTitle">Xác nhận</h2><form id="loanCodeForm" method="post"><label for="loanCode">Nhập mã 5 chữ số</label><input id="loanCode" name="code" required pattern="[0-9]{5}" maxlength="5" inputmode="numeric" autocomplete="off" style="width:100%;margin:12px 0"/><button type="button" class="button secondary" onclick="document.getElementById('loanCodeModal').classList.remove('open')">Hủy</button> <button class="button primary" type="submit">Xác nhận</button></form></section></div>
-<script>function openLoanCode(form, pickup){var modal=document.getElementById('loanCodeModal');document.getElementById('loanCodeTitle').textContent=pickup?'Xác nhận giao sách':'Xác nhận trả sách';document.getElementById('loanCodeForm').action=form.action;document.getElementById('loanCode').value='';modal.classList.add('open');document.getElementById('loanCode').focus();return false;}</script></body>
+	<div class="modal-backdrop" id="loanCodeModal">
+		<section class="modal" role="dialog" aria-modal="true"
+			aria-labelledby="loanCodeTitle"
+			style="max-width: 420px; padding: 24px">
+			<h2 id="loanCodeTitle">Xác nhận</h2>
+			<form id="loanCodeForm" method="post">
+				<label for="loanCode">Nhập mã 5 chữ số</label><input id="loanCode"
+					name="code" required pattern="[0-9]{5}" maxlength="5"
+					inputmode="numeric" autocomplete="off"
+					style="width: 100%; margin: 12px 0" />
+				<button type="button" class="button secondary"
+					onclick="document.getElementById('loanCodeModal').classList.remove('open')">Hủy</button>
+				<button class="button primary" type="submit">Xác nhận</button>
+			</form>
+		</section>
+	</div>
+	<script>
+		function openLoanCode(form, pickup) {
+			var modal = document.getElementById('loanCodeModal');
+			document.getElementById('loanCodeTitle').textContent = pickup ? 'Xác nhận giao sách'
+					: 'Xác nhận trả sách';
+			document.getElementById('loanCodeForm').action = form.action;
+			document.getElementById('loanCode').value = '';
+			modal.classList.add('open');
+			document.getElementById('loanCode').focus();
+			return false;
+		}
+	</script>
+</body>
 </html>

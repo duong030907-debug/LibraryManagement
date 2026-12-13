@@ -79,9 +79,13 @@
 								MB).</p>
 						</div>
 						<span class="pill blue">${fn:length(documents)} tài liệu</span>
+						<a class="button primary" href="${pageContext.request.contextPath}/admin/documents/new">Upload tài liệu</a>
 					</div>
 							<ui:admin-search page="documents" keyword="${keyword}" placeholder="Tiêu đề, tác giả, tên tệp hoặc mã tài liệu" />
-							<div class="admin-actions" style="margin-bottom:16px"><a class="button primary" href="${pageContext.request.contextPath}/admin/documents/new">Upload tài liệu</a></div><div class="admin-panel admin-table-wrap">
+							<div class="admin-actions" style="margin-bottom:16px">
+							
+							
+							</div><div class="admin-panel admin-table-wrap">
 							<h3>Tài liệu đã đăng</h3>
 							<table>
 								<thead>

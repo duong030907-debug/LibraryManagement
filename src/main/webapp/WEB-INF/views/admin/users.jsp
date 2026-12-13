@@ -96,7 +96,11 @@
 						<span class="eyebrow">LIBRARY CONTROL CENTER</span>
 						<h1>Người dùng</h1>
 						<p>Quản lý và theo dõi hoạt động thư viện.</p>
+						
+							
+						
 					</div>
+					
 					<span class="pill blue"><i class="bi bi-shield-check"></i>
 						${account.role}</span>
 				</div>
@@ -108,10 +112,16 @@
 							<p>Tra cứu lịch sử, thăng cấp thủ thư, hạ cấp hoặc khóa tài
 								khoản.</p>
 						</div>
+						
+						<div class="admin-actions">
 						<span class="pill blue">${fn:length(users)} tài khoản</span>
+							<a class="button primary" href="${pageContext.request.contextPath}/admin/users/new">Tạo tài khoản</a>
+						</div>
 					</div>
 					<ui:admin-search page="users" keyword="${keyword}" placeholder="Họ tên, tên đăng nhập, email hoặc mã tài khoản" />
-					<c:if test="${isAdmin}"><div class="admin-actions" style="margin-bottom:16px"><a class="button primary" href="${pageContext.request.contextPath}/admin/users/new">Tạo tài khoản</a></div></c:if><div class="admin-panel admin-table-wrap">
+					
+					
+					<div class="admin-panel admin-table-wrap">
 						<table>
 							<thead>
 								<tr>
