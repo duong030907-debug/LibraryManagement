@@ -11,6 +11,15 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 @RequestMapping("/borrow")
 public class BorrowController {
+
+	@ModelAttribute
+	public void addViewPermissions(HttpSession session, Model model) {
+		Account account = (Account) session.getAttribute("currentUser");
+		model.addAttribute("isLoggedIn", account != null);
+		model.addAttribute("isAdmin", account != null && account.isAdmin());
+		model.addAttribute("canManage", account != null && account.canManage());
+	}
+
 	private final BorrowService borrows;
 
 	public BorrowController(BorrowService b) {

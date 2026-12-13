@@ -13,6 +13,15 @@ import java.time.LocalDate;
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
+
+	@ModelAttribute
+	public void addViewPermissions(HttpSession session, Model model) {
+		Account account = (Account) session.getAttribute("currentUser");
+		model.addAttribute("isLoggedIn", account != null);
+		model.addAttribute("isAdmin", account != null && account.isAdmin());
+		model.addAttribute("canManage", account != null && account.canManage());
+	}
+
 	private final AccountService accounts;
 	private final BorrowService borrows;
 	private final BookService books;

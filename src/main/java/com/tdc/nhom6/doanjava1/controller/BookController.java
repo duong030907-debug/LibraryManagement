@@ -14,6 +14,15 @@ import java.util.*;
 @Controller
 @RequestMapping("/books")
 public class BookController {
+
+	@ModelAttribute
+	public void addViewPermissions(HttpSession session, Model model) {
+		Account account = (Account) session.getAttribute("currentUser");
+		model.addAttribute("isLoggedIn", account != null);
+		model.addAttribute("isAdmin", account != null && account.isAdmin());
+		model.addAttribute("canManage", account != null && account.canManage());
+	}
+
 	private final BookService books;
 	private final BorrowService borrows;
 

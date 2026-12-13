@@ -15,6 +15,15 @@ import java.nio.charset.StandardCharsets;
 @Controller
 @RequestMapping("/documents")
 public class DocumentController {
+
+	@ModelAttribute
+	public void addViewPermissions(HttpSession session, Model model) {
+		Account account = (Account) session.getAttribute("currentUser");
+		model.addAttribute("isLoggedIn", account != null);
+		model.addAttribute("isAdmin", account != null && account.isAdmin());
+		model.addAttribute("canManage", account != null && account.canManage());
+	}
+
 	private final DocumentService docs;
 
 	public DocumentController(DocumentService d) {
