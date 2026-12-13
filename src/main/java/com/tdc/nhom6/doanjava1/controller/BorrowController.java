@@ -91,6 +91,28 @@ public class BorrowController {
 		return "redirect:/books";
 	}
 
+	@PostMapping("/update-by-code")
+	public String updateByCode(@RequestParam String code, @RequestParam(required = false) String from,
+			HttpSession s, RedirectAttributes ra) {
+		Account a = (Account) s.getAttribute("currentUser");
+		if (a == null || !a.canManage()) return "redirect:/login";
+		try {
+			BorrowRecord r = borrows.updateByCode(code.trim());
+			String message;
+			if ("ACTIVE".equals(r.getStatus())) {
+				message = "Đã xác nhận giao sách.";
+			} else {
+				message = r.getFineAmount().signum() > 0
+						? "Đã trả sách. Tiền phạt: " + r.getFineAmount() + " VND"
+						: "Đã trả sách đúng hạn.";
+			}
+			ra.addFlashAttribute("success", "Phiếu #" + r.getId() + ": " + message);
+		} catch (RuntimeException e) {
+			ra.addFlashAttribute("error", e.getMessage());
+		}
+		return "history".equals(from) ? "redirect:/borrow/history" : "redirect:/borrow/active";
+	}
+
 	@PostMapping("/pickup/{id}")
 	public String pickup(@PathVariable Long id, @RequestParam String code, HttpSession s, RedirectAttributes ra) {
 		Account a = (Account) s.getAttribute("currentUser");

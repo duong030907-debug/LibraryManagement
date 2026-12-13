@@ -69,6 +69,7 @@ public class BorrowService {
 		if (records.stream().anyMatch(
 				r -> r.getAccountId().equals(aid) && r.getBookId().equals(bid) && ("ACTIVE".equals(r.getStatus()) || r.isPending())))
 			throw new IllegalStateException("Bạn đang mượn cuốn sách này rồi");
+		String pickupCode = newCode();
 		books.changeAvailableCopies(bid, -1);
 		BorrowRecord r = new BorrowRecord();
 		r.setId(nextId++);
@@ -76,7 +77,7 @@ public class BorrowService {
 		r.setBook(b);
 		r.setBorrowDate(LocalDate.now());
 		r.setStatus("PENDING");
-		r.setPickupCode(newCode());
+		r.setPickupCode(pickupCode);
 		r.setNotes(notes);
 		records.add(r);
 		return r;
@@ -86,11 +87,12 @@ public class BorrowService {
 		BorrowRecord r = require(id);
 		if (!r.isPending() || code == null || !code.equals(r.getPickupCode()))
 			throw new IllegalArgumentException("Mã lấy sách không hợp lệ");
+		String returnCode = newCode();
 		r.setStatus("ACTIVE");
 		r.setBorrowDate(LocalDate.now());
 		r.setDueDate(LocalDate.now().plusDays(BORROW_DAYS));
 		r.setPickupCode(null);
-		r.setReturnCode(newCode());
+		r.setReturnCode(returnCode);
 	}
 
 	public synchronized List<BorrowRecord> findPending() {
@@ -101,8 +103,42 @@ public class BorrowService {
 		return requestBorrow(a.getId(), b.getId(), null);
 	}
 
+	private final java.security.SecureRandom codeRandom = new java.security.SecureRandom();
+
 	private String newCode() {
-		return String.valueOf(10000 + new java.security.SecureRandom().nextInt(90000));
+		Set<String> used = new HashSet<>();
+		for (BorrowRecord r : records) {
+			if (r.getPickupCode() != null) used.add(r.getPickupCode());
+			if (r.getReturnCode() != null) used.add(r.getReturnCode());
+		}
+		if (used.size() >= 90000)
+			throw new IllegalStateException("Không còn mã giao dịch khả dụng");
+		String code;
+		do {
+			code = String.valueOf(10000 + codeRandom.nextInt(90000));
+		} while (used.contains(code));
+		return code;
+	}
+
+	public synchronized BorrowRecord updateByCode(String code) {
+		if (code == null || !code.matches("[0-9]{5}"))
+			throw new IllegalArgumentException("Vui lòng nhập mã gồm 5 chữ số");
+		BorrowRecord match = null;
+		for (BorrowRecord r : records) {
+			if ((r.isPending() && code.equals(r.getPickupCode()))
+					|| ("ACTIVE".equals(r.getStatus()) && code.equals(r.getReturnCode()))) {
+				if (match != null)
+					throw new IllegalStateException("Mã bị trùng. Vui lòng chọn phiếu mượn để xác nhận.");
+				match = r;
+			}
+		}
+		if (match == null)
+			throw new IllegalArgumentException("Mã không hợp lệ hoặc đã được sử dụng");
+		if (match.isPending()) {
+			confirmPickup(match.getId(), code);
+			return match;
+		}
+		return returnBook(match.getId(), code);
 	}
 
 	public synchronized BorrowRecord returnBook(Long id, String code) {
