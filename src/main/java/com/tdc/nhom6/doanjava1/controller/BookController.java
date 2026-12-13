@@ -49,19 +49,20 @@ public class BookController {
 		return "books/list";
 	}
 
-	@GetMapping("/{id}/reviews")
-	public String reviews(@PathVariable Long id, HttpSession s, Model m) {
+	@GetMapping({"/{id}/detail", "/{id}/reviews"})
+	public String detail(@PathVariable Long id, HttpSession s, Model m) {
 		Book book = books.findById(id);
 		if (book == null) return "redirect:/books";
 		Account a = (Account) s.getAttribute("currentUser");
 		List<Review> list = reviews.findByBook(id);
 		m.addAttribute("book", book);
+		m.addAttribute("alreadyBorrowed", a != null && borrows.findActiveBookIds(a.getId()).contains(id));
 		m.addAttribute("reviews", list);
 		m.addAttribute("average", list.stream().mapToInt(Review::getRating).average().orElse(0));
 		m.addAttribute("reviewCount", list.size());
 		m.addAttribute("canReview", reviews.canReview(a, id));
 		m.addAttribute("myReview", a == null ? null : reviews.findOwn(a.getId(), id));
-		return "books/reviews";
+		return "books/detail";
 	}
 
 	@PostMapping("/{id}/reviews")
@@ -75,7 +76,7 @@ public class BookController {
 		} catch (IllegalArgumentException e) {
 			ra.addFlashAttribute("error", e.getMessage());
 		}
-		return "redirect:/books/" + id + "/reviews";
+		return "redirect:/books/" + id + "/detail";
 	}
 
 	@GetMapping("/{id}/cover")

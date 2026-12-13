@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
-<c:set var="pageTitle" value="Bình luận và đánh giá" scope="request" />
+<c:set var="pageTitle" value="Chi tiết sách" scope="request" />
 <!DOCTYPE html>
 <html lang="vi" data-bs-theme="light">
 <head>
@@ -78,11 +78,44 @@
 
 
 <main class="main-container">
-    <div class="breadcrumb"><a href="${pageContext.request.contextPath}/books">Sách</a> / Đánh giá</div>
+    <div class="breadcrumb"><a href="${pageContext.request.contextPath}/books">Sách</a> / Chi tiết sách</div>
     <div class="page-heading"><div><h1><c:out value="${book.title}"/></h1><p><c:out value="${book.author}"/></p></div>
     <a class="button secondary" href="${pageContext.request.contextPath}/books">Quay lại kho sách</a></div>
     <c:if test="${not empty success}"><p class="notice" role="status"><c:out value="${success}"/></p></c:if>
     <c:if test="${not empty error}"><p class="notice" role="alert"><c:out value="${error}"/></p></c:if>
+    <section class="panel book-detail-panel">
+        <div class="book-detail-cover">
+            <c:choose>
+                <c:when test="${book.hasImage}">
+                    <img src="${not empty book.imagePath ? fn:escapeXml(book.imagePath) : pageContext.request.contextPath.concat('/books/').concat(book.id).concat('/cover')}" alt="${fn:escapeXml(book.title)}"/>
+                </c:when>
+                <c:otherwise><div class="book-cover forest"><div class="cover-title"><c:out value="${book.title}"/></div><div class="cover-subtitle"><c:out value="${book.author}"/></div></div></c:otherwise>
+            </c:choose>
+        </div>
+        <div class="book-detail-info">
+            <span class="genre-tag"><c:out value="${book.category}" default="Thư viện"/></span>
+            <h2>Thông tin sách</h2>
+            <dl class="book-detail-meta">
+                <dt>Mã sách</dt><dd>#${book.id}</dd>
+                <dt>Tác giả</dt><dd><c:out value="${book.author}"/></dd>
+                <dt>Nhà xuất bản</dt><dd><c:out value="${empty book.publisher ? 'Chưa cập nhật' : book.publisher}"/></dd>
+                <dt>Năm xuất bản</dt><dd><c:out value="${empty book.publishYear ? 'Chưa cập nhật' : book.publishYear}"/></dd>
+                <dt>Số lượng</dt><dd>${book.availableCopies}/${book.totalCopies} bản còn sẵn</dd>
+                <dt>Thời hạn mượn</dt><dd>14 ngày</dd>
+            </dl>
+            <h3>Mô tả</h3>
+            <p class="book-detail-description"><c:out value="${empty book.description ? 'Chưa có mô tả.' : book.description}"/></p>
+            <div class="book-detail-actions">
+                <c:choose>
+                    <c:when test="${alreadyBorrowed}"><button class="button primary" disabled>Đã đăng ký / đang mượn</button></c:when>
+                    <c:when test="${not book.available}"><button class="button primary" disabled>Tạm hết bản</button></c:when>
+                    <c:when test="${isLoggedIn}"><form method="post" action="${pageContext.request.contextPath}/borrow/request"><input type="hidden" name="bookId" value="${book.id}"/><button class="button primary" type="submit"><i class="bi bi-bookmark-plus"></i> Mượn sách</button></form></c:when>
+                    <c:otherwise><a class="button primary" href="${pageContext.request.contextPath}/login">Đăng nhập để mượn sách</a></c:otherwise>
+                </c:choose>
+                <c:if test="${canManage}"><a class="button secondary" href="${pageContext.request.contextPath}/books/edit/${book.id}">Sửa sách</a></c:if>
+            </div>
+        </div>
+    </section>
     <section class="panel" style="padding:24px;margin-bottom:20px">
         <h2>Bình luận và đánh giá</h2>
         <c:choose><c:when test="${reviewCount gt 0}">
