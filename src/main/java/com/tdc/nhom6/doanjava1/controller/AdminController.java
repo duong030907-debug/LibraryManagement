@@ -119,7 +119,12 @@ public class AdminController {
 	}
 
 	@GetMapping("/borrowing")
-	public String borrowingPage(@RequestParam(required = false) String keyword, HttpSession s, Model m) {
+	public String borrowingPage(HttpSession s, Model m) {
+		return searchBorrowing(null, s, m);
+	}
+
+	@PostMapping("/borrowing/search")
+	public String searchBorrowing(@RequestParam(required = false) String keyword, HttpSession s, Model m) {
 		if (!allowed(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("activeAdminPage", "borrowing");
