@@ -216,6 +216,27 @@ public class BorrowService {
 				}).collect(Collectors.toList());
 	}
 
+    public synchronized List<Map<String, Object>> weeklyBorrowCounts(YearMonth month) {
+        int weeks = (month.lengthOfMonth() + 6) / 7;
+        long[] counts = new long[weeks];
+        for (BorrowRecord r : records) {
+            LocalDate date = r.getBorrowDate();
+            if (!r.isPending() && date != null && YearMonth.from(date).equals(month))
+                counts[(date.getDayOfMonth() - 1) / 7]++;
+        }
+        long max = Math.max(1, Arrays.stream(counts).max().orElse(0));
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (int i = 0; i < weeks; i++) {
+            Map<String, Object> week = new HashMap<>();
+            week.put("label", "Tuần " + (i + 1));
+            week.put("days", (i * 7 + 1) + "–" + Math.min((i + 1) * 7, month.lengthOfMonth()));
+            week.put("count", counts[i]);
+            week.put("percent", Math.round(100.0 * counts[i] / max));
+            result.add(week);
+        }
+        return result;
+    }
+
 	public synchronized long countBorrowedThisMonth() {
 		return findAll().stream().filter(r -> !r.isPending() && YearMonth.from(r.getBorrowDate()).equals(YearMonth.now())).count();
 	}
