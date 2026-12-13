@@ -12,7 +12,9 @@ public class BorrowRecord {
 	private String status = "ACTIVE", notes;
 	private BigDecimal fineAmount = BigDecimal.ZERO;
 	private boolean finePaid;
-	private String pickupCode;
+	private String pickupCode, returnCode;
+	public String getReturnCode() { return returnCode; }
+	public void setReturnCode(String code) { returnCode = code; }
 
 	public String getPickupCode() { return pickupCode; }
 	public void setPickupCode(String code) { pickupCode = code; }

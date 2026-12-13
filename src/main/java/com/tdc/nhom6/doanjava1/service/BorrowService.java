@@ -53,6 +53,7 @@ public class BorrowService {
 			record.setFinePaid(notes.contains("thanh toán"));
 		}
 		if ("ACTIVE".equals(status) && book.getAvailableCopies() > 0) books.changeAvailableCopies(bookId, -1);
+		if ("ACTIVE".equals(status)) record.setReturnCode(newCode());
 		records.add(record);
 	}
 
@@ -75,7 +76,7 @@ public class BorrowService {
 		r.setBook(b);
 		r.setBorrowDate(LocalDate.now());
 		r.setStatus("PENDING");
-		r.setPickupCode(String.valueOf(10000 + new java.security.SecureRandom().nextInt(90000)));
+		r.setPickupCode(newCode());
 		r.setNotes(notes);
 		records.add(r);
 		return r;
@@ -89,6 +90,7 @@ public class BorrowService {
 		r.setBorrowDate(LocalDate.now());
 		r.setDueDate(LocalDate.now().plusDays(BORROW_DAYS));
 		r.setPickupCode(null);
+		r.setReturnCode(newCode());
 	}
 
 	public synchronized List<BorrowRecord> findPending() {
@@ -99,11 +101,17 @@ public class BorrowService {
 		return requestBorrow(a.getId(), b.getId(), null);
 	}
 
-	public synchronized BorrowRecord returnBook(Long id) {
+	private String newCode() {
+		return String.valueOf(10000 + new java.security.SecureRandom().nextInt(90000));
+	}
+
+	public synchronized BorrowRecord returnBook(Long id, String code) {
 		BorrowRecord r = require(id);
 		if (!"ACTIVE".equals(r.getStatus()))
 			throw new IllegalStateException("Phiếu mượn này đã được đóng");
+		if (code == null || !code.equals(r.getReturnCode())) throw new IllegalArgumentException("Mã trả sách không hợp lệ");
 		LocalDate today = LocalDate.now();
+		r.setReturnCode(null);
 		r.setReturnDate(today);
 		long days = Math.max(0, ChronoUnit.DAYS.between(r.getDueDate(), today));
 		r.setFineAmount(DAILY_FINE.multiply(BigDecimal.valueOf(days)));
@@ -113,12 +121,12 @@ public class BorrowService {
 		return r;
 	}
 
-	public synchronized void returnBook(Long id, Long aid) {
-		BorrowRecord r = require(id);
-		Account a = accounts.findById(aid);
-		if (a == null || (!r.getAccountId().equals(aid) && !a.canManage()))
-			throw new IllegalStateException("Bạn không có quyền trả sách này");
-		returnBook(id);
+	public synchronized List<BorrowRecord> search(Account account, boolean openOnly, String query) {
+		String q = query == null ? "" : query.trim().toLowerCase(Locale.ROOT).replaceFirst("^#", "");
+		return findAll().stream().filter(r -> account.canManage() || r.getAccountId().equals(account.getId()))
+			.filter(r -> !openOnly || r.isPending() || "ACTIVE".equals(r.getStatus()))
+			.filter(r -> q.isEmpty() || r.getBookTitle().toLowerCase(Locale.ROOT).contains(q) || r.getAccountName().toLowerCase(Locale.ROOT).contains(q) || r.getId().toString().equals(q) || q.equals(r.getPickupCode()) || q.equals(r.getReturnCode()))
+			.collect(Collectors.toList());
 	}
 
 

@@ -47,7 +47,7 @@
     </div>
   </div>
 </header>
-<main class="admin-shell">
+<main class="admin-shell"><c:if test="${not empty success}"><p class="notice" role="status"><c:out value="${success}"/></p></c:if><c:if test="${not empty error}"><p class="notice" role="alert" style="color:#b91c1c"><c:out value="${error}"/></p></c:if>
   <aside class="admin-sidebar">
     <div class="admin-sidebar-label">WORKSPACE</div>
     <a class="admin-side-link ${activeAdminPage eq 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/reports"><i class="bi bi-graph-up-arrow"></i><span>Thống kê &amp; Báo cáo</span></a>
@@ -82,8 +82,7 @@
 						<h3>Phiếu chờ lấy sách</h3>
 <c:forEach var="r" items="${pendingRecords}">
 <div class="card"><p><c:out value="${r.accountName}"/> — <c:out value="${r.bookTitle}"/></p>
-<form method="post" action="${pageContext.request.contextPath}/borrow/pickup/${r.id}">
-<input name="code" required pattern="[0-9]{5}" maxlength="5" placeholder="Mã lấy sách"/><button type="submit">Xác nhận giao sách</button></form></div>
+<form method="post" action="${pageContext.request.contextPath}/borrow/pickup/${r.id}" onsubmit="return openLoanCode(this,true)"><button class="button primary" type="submit">Giao sách</button></form></div>
 </c:forEach>
 <h3>Phiếu đang mượn / quá hạn</h3>
 						<table>
@@ -118,7 +117,7 @@
 										<td class="align-right"><form
 												action="${pageContext.request.contextPath}/admin/borrowing/${r.id}/delete" method="post"><button class="icon-button danger" type="submit" title="Xóa phiếu"><i class="bi bi-trash"></i></button></form><a class="text-button" href="${pageContext.request.contextPath}/admin/borrowing/${r.id}/edit">Sửa</a><form action="${pageContext.request.contextPath}/borrow/return/${r.id}"
 												method="post"
-												onsubmit="return confirm('Xác nhận đã nhận lại sách?')">
+												onsubmit="return openLoanCode(this,false)">
 												<button class="button primary" type="submit">Xác
 													nhận trả</button>
 											</form></td>
@@ -214,5 +213,6 @@
 		</footer>
 	</div>
 	<script src="${pageContext.request.contextPath}/static/app.js"></script>
-</body>
+<div class="modal-backdrop" id="loanCodeModal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="loanCodeTitle" style="max-width:420px;padding:24px"><h2 id="loanCodeTitle">Xác nhận</h2><form id="loanCodeForm" method="post"><label for="loanCode">Nhập mã 5 chữ số</label><input id="loanCode" name="code" required pattern="[0-9]{5}" maxlength="5" inputmode="numeric" autocomplete="off" style="width:100%;margin:12px 0"/><button type="button" class="button secondary" onclick="document.getElementById('loanCodeModal').classList.remove('open')">Hủy</button> <button class="button primary" type="submit">Xác nhận</button></form></section></div>
+<script>function openLoanCode(form, pickup){var modal=document.getElementById('loanCodeModal');document.getElementById('loanCodeTitle').textContent=pickup?'Xác nhận giao sách':'Xác nhận trả sách';document.getElementById('loanCodeForm').action=form.action;document.getElementById('loanCode').value='';modal.classList.add('open');document.getElementById('loanCode').focus();return false;}</script></body>
 </html>

@@ -27,22 +27,24 @@ public class BorrowController {
 	}
 
 	@GetMapping("/active")
-	public String active(HttpSession s, Model m) {
+	public String active(@RequestParam(required=false) String q, HttpSession s, Model m) {
 		Account a = (Account) s.getAttribute("currentUser");
 		if (a == null)
 			return "redirect:/login";
 		m.addAttribute("account", a);
-		m.addAttribute("records", a.canManage() ? borrows.findActive() : borrows.findOpenByAccount(a.getId()));
+		m.addAttribute("records", borrows.search(a, true, q));
+		m.addAttribute("q", q);
 		return "borrow/active";
 	}
 
 	@GetMapping("/history")
-	public String history(HttpSession s, Model m) {
+	public String history(@RequestParam(required=false) String q, HttpSession s, Model m) {
 		Account a = (Account) s.getAttribute("currentUser");
 		if (a == null)
 			return "redirect:/login";
 		m.addAttribute("account", a);
-		m.addAttribute("records", borrows.findByAccount(a.getId()));
+		m.addAttribute("records", borrows.search(a, false, q));
+		m.addAttribute("q", q);
 		return "borrow/history";
 	}
 
@@ -57,6 +59,7 @@ public class BorrowController {
 		m.addAttribute("account", a);
 		m.addAttribute("record", r);
 		m.addAttribute("showPickupCode", r.isPending() && r.getAccountId().equals(a.getId()));
+		m.addAttribute("showReturnCode", "ACTIVE".equals(r.getStatus()) && r.getAccountId().equals(a.getId()));
 		return "borrow/detail";
 	}
 
@@ -96,16 +99,16 @@ public class BorrowController {
 			borrows.confirmPickup(id, code);
 			ra.addFlashAttribute("success", "Đã xác nhận giao sách.");
 		} catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
-		return "redirect:/admin/borrowing";
+		return "redirect:/borrow/active";
 	}
 
 	@PostMapping("/return/{id}")
-	public String returnBook(@PathVariable Long id, HttpSession s, RedirectAttributes ra) {
+	public String returnBook(@PathVariable Long id, @RequestParam(required=false) String code, HttpSession s, RedirectAttributes ra) {
 		Account a = (Account) s.getAttribute("currentUser");
 		if (a == null || !a.canManage())
 			return "redirect:/login";
 		try {
-			BorrowRecord r = borrows.returnBook(id);
+			BorrowRecord r = borrows.returnBook(id, code);
 			ra.addFlashAttribute("success",
 					r.getFineAmount().signum() > 0 ? "Đã trả sách. Tiền phạt: " + r.getFineAmount() + " VND"
 							: "Đã trả sách đúng hạn.");
@@ -131,16 +134,7 @@ public class BorrowController {
 	}
 
 	@PostMapping("/{recordId}/return")
-	public String legacyReturn(@PathVariable Long recordId, HttpSession s, RedirectAttributes ra) {
-		Account a = (Account) s.getAttribute("currentUser");
-		if (a == null)
-			return "redirect:/login";
-		try {
-			borrows.returnBook(recordId, a.getId());
-			ra.addFlashAttribute("success", "Đã trả sách!");
-		} catch (RuntimeException e) {
-			ra.addFlashAttribute("error", e.getMessage());
-		}
-		return "redirect:/borrow/history";
+	public String legacyReturn(@PathVariable Long recordId, @RequestParam(required=false) String code, HttpSession s, RedirectAttributes ra) {
+		return returnBook(recordId, code, s, ra);
 	}
 }
