@@ -92,7 +92,7 @@
 				<div>
 					<div class="eyebrow">GÓC ĐỌC CỦA BẠN</div>
 					<h1>Sách đang mượn</h1>
-					<p>Tiếp tục hành trình đọc và đừng quên trả sách đúng hạn.</p>
+					<p>Danh sách các sách bạn đang mượn và chờ nhận.</p>
 				</div>
 				<a href="${pageContext.request.contextPath}/borrow/history"
 					class="button secondary"> <i class="bi bi-clock-history"></i>
@@ -247,7 +247,7 @@
 				<div class="empty-state panel">
 					<i class="bi bi-book"></i>
 					<h3>Chưa có cuốn sách nào đang được mượn</h3>
-					<p>Khám phá kho sách và chọn một cuốn sách yêu thích.</p>
+					<p>Bạn có thể tìm và mượn sách ở mục Sách.</p>
 					<a href="${pageContext.request.contextPath}/books"
 						class="button primary"> Xem danh sách sách </a>
 				</div>

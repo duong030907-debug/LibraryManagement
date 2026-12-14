@@ -87,8 +87,7 @@
 				<div>
 					<div class="eyebrow">THƯ VIỆN TRỰC TUYẾN</div>
 					<h1>Tài liệu số</h1>
-					<p>Kho tài liệu học tập và nghiên cứu, luôn sẵn sàng để khám
-						phá.</p>
+					<p>Danh sách tài liệu học tập và nghiên cứu của thư viện.</p>
 				</div>
 				<c:if test="${isLoggedIn}">
 					<a href="${pageContext.request.contextPath}/documents/upload"
@@ -204,7 +203,7 @@
 				<div class="empty-state panel">
 					<i class="bi bi-file-earmark-text"></i>
 					<h3>Chưa có tài liệu số nào</h3>
-					<p>Hãy là người đầu tiên chia sẻ tài liệu hữu ích lên thư viện.</p>
+					<p>Hiện chưa có tài liệu nào.</p>
 					<c:if test="${isLoggedIn}">
 						<a href="${pageContext.request.contextPath}/documents/upload"
 							class="button primary"> <i class="bi bi-cloud-arrow-up"></i>

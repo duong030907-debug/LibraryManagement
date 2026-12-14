@@ -24,14 +24,14 @@ public class ReviewService {
         seed(2L, 2L, 10, "Câu chuyện nhẹ nhàng, rất đáng đọc.");
         seed(4L, 2L, 8, "Nội dung gần gũi và gợi nhiều kỷ niệm.");
         seed(4L, 3L, 7, "Ví dụ thực tế nhưng cần đọc chậm để hiểu.");
-        seed(5L, 3L, 2, "[Demo] Đéo hiểu phần ví dụ này.");
+        seed(5L, 3L, 2, "Đéo hiểu phần ví dụ này.");
         seed(6L, 4L, 9, "Sách giải thích các khái niệm khoa học rất thú vị.");
         seed(7L, 1L, 8, "Có nhiều bài học giao tiếp hữu ích.");
         seed(8L, 5L, 9, "Giáo trình thuật toán đầy đủ, phù hợp ôn tập.");
-        seed(9L, 6L, 3, "[Demo] VCL, phần này quá khó đọc.");
+        seed(9L, 6L, 3, "VCL, phần này quá khó đọc.");
         seed(10L, 7L, 8, "Nhiều lời khuyên thực tế dành cho lập trình viên.");
         seed(11L, 10L, 10, "Các thói quen nhỏ được trình bày rất dễ áp dụng.");
-        seed(12L, 11L, 4, "[Demo] This chapter is bullshit.");
+        seed(12L, 11L, 4, "Phần này viết tệ thật, bullshit.");
         seed(13L, 13L, 9, "Một câu chuyện ngắn nhưng rất ý nghĩa.");
     }
 

@@ -14,7 +14,6 @@ public class BookService {
 	private final AtomicLong ids = new AtomicLong();
 
 	public BookService() {
-		// Demo borrowing records refer to the first five books by ID.
 		seed("How to Win Friends and Influence People", "Dale Carnegie", "Kỹ năng",
 				"Những nguyên tắc giao tiếp và xây dựng quan hệ.", 8, "Pocket Books", "9780671027032");
 		seed("Cho Tôi Xin Một Vé Đi Tuổi Thơ", "Nguyễn Nhật Ánh", "Tiểu thuyết",

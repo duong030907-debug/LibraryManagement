@@ -22,7 +22,7 @@ public class FeedbackService {
 
     private void seed(String title, String content, boolean resolved) {
         Feedback f = new Feedback(nextId++, title, content);
-        if (resolved) f.setHandledBy("Library Administrator");
+        if (resolved) f.setHandledBy("Quản trị viên thư viện");
         items.add(0, f);
     }
 

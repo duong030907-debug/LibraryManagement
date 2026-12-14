@@ -65,7 +65,7 @@
 					<div>
 						<span class="eyebrow">LIBRARY CONTROL CENTER</span>
 						<h1>${empty editBook ? 'Thêm sách mới' : 'Chỉnh sửa sách'}</h1>
-						<p>${empty editBook ? 'Nhập thông tin để thêm đầu sách vào thư viện.' : 'Cập nhật thông tin đầu sách trong thư viện.'}</p>
+						<p>${empty editBook ? 'Nhập thông tin để thêm sách mới.' : 'Cập nhật thông tin sách.'}</p>
 					</div>
 					<span class="pill blue"><i class="bi bi-shield-check"></i> ${account.role}</span>
 				</div>
@@ -73,7 +73,7 @@
                 <c:if test="${not empty error}"><p class="notice" role="alert"><c:out value="${error}"/></p></c:if>
                 <section class="admin-section">
 					<div class="admin-section-head">
-						<div><div class="eyebrow">THÔNG TIN SÁCH</div><h2>Thông tin đầu sách</h2></div>
+						<div><div class="eyebrow">THÔNG TIN SÁCH</div><h2>Chi tiết sách</h2></div>
 						<a class="button secondary" href="${pageContext.request.contextPath}/admin/books"><i class="bi bi-arrow-left"></i> Về danh mục</a>
 					</div>
 					<div class="admin-panel" style="max-width:900px">

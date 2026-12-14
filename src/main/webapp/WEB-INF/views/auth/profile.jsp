@@ -86,7 +86,7 @@
 				<div>
 					<div class="eyebrow">TÀI KHOẢN CỦA BẠN</div>
 					<h1>Thông tin tài khoản</h1>
-					<p>Thông tin cá nhân và quyền truy cập của bạn.</p>
+					<p>Thông tin tài khoản và vai trò của bạn.</p>
 				</div>
 			</div>
 

@@ -87,7 +87,7 @@
 				<div>
 					<div class="eyebrow">THÔNG TIN MƯỢN TRẢ</div>
 					<h1>Chi tiết phiếu mượn #${record.id}</h1>
-					<p>Thông tin chi tiết về lượt mượn sách và trạng thái hoàn trả.</p>
+					<p>Thông tin chi tiết về phiếu mượn và tình trạng trả sách.</p>
 				</div>
 				<a href="${pageContext.request.contextPath}/borrow/history"
 					class="button secondary"> <i class="bi bi-arrow-left"></i> Quay

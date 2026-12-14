@@ -93,7 +93,7 @@
 				<div>
 					<div class="eyebrow">MỖI TRANG SÁCH, MỘT THẾ GIỚI MỚI</div>
 					<h1>Khám phá kho sách</h1>
-					<p>Tìm cuốn sách tiếp theo, mở ra những chân trời tri thức mới.</p>
+					<p>Tìm kiếm và đăng ký mượn sách trong thư viện.</p>
 				</div>
 				<c:if
 					test="${canManage}">
@@ -110,7 +110,7 @@
 					</span>
 					<div>
 						<strong>Tri thức luôn ở quanh bạn</strong>
-						<p>Một cuốn sách hay có thể thay đổi cả một hành trình.</p>
+						<p>Tra cứu nhanh theo tên sách, tác giả hoặc thể loại.</p>
 					</div>
 				</div>
 				<div class="summary-stat">

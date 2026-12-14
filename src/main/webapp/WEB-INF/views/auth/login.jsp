@@ -51,7 +51,7 @@
 				</a>
 
 				<h1>Chào mừng trở lại</h1>
-				<p>Đăng nhập để tiếp tục khám phá thế giới sách.</p>
+				<p>Đăng nhập để sử dụng các chức năng của thư viện.</p>
 
 				<form action="${pageContext.request.contextPath}/login"
 					method="post">

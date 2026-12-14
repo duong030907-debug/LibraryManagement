@@ -7,8 +7,6 @@ import java.util.regex.Pattern;
 public final class ReviewFilter {
     private ReviewFilter() {}
 
-    // Match whole words/phrases, not substrings of innocent words.
-    // Keep accents for profanity to avoid conflating ordinary Vietnamese words.
     private static final Pattern PROFANITY = Pattern.compile(
         "(?<![\\p{L}\\p{N}\\p{M}])(?:địt|đụ|đéo|đếch|lồn|cặc|buồi|đĩ|chó chết|"
         + "địt mẹ|đụ má|đụ mẹ|đù má|đmm|đm|dmm|dm|vcl|vl|"

@@ -14,7 +14,7 @@ public class AccountService {
 	private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
 	public AccountService() {
-		Account a = new Account(ids.incrementAndGet(), "admin", encoder.encode("admin123"), "Library Administrator",
+		Account a = new Account(ids.incrementAndGet(), "admin", encoder.encode("admin123"), "Quản trị viên thư viện",
 				"ADMIN");
 		a.setEmail("admin@library.local");
 		accounts.put(a.getId(), a);
@@ -34,7 +34,6 @@ public class AccountService {
 		seedAccount("student10", "student123", "Lý Thanh Tùng", "thanhtung@library.local", "STUDENT");
 		seedAccount("student11", "student123", "Phan Minh Châu", "minhchau@library.local", "STUDENT");
 		seedAccount("student12", "student123", "Vũ Nhật Quang", "nhatquang@library.local", "STUDENT");
-		// Demo inactive account; no active loans.
 		accounts.get(ids.get()).setActive(false);
 	}
 

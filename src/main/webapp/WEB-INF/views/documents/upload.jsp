@@ -86,7 +86,7 @@
 				<div>
 					<div class="eyebrow">THƯ VIỆN TRỰC TUYẾN</div>
 					<h1>Upload tài liệu số</h1>
-					<p>Chia sẻ tài nguyên học tập và nghiên cứu với cộng đồng.</p>
+					<p>Tải lên tài liệu học tập và nghiên cứu.</p>
 				</div>
 				<a href="${pageContext.request.contextPath}/documents"
 					class="button secondary"> <i class="bi bi-arrow-left"></i> Quay

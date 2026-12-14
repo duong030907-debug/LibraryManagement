@@ -78,7 +78,7 @@
 						<div>
 							<div class="eyebrow">DANH MỤC SÁCH</div>
 							<h2>Danh mục hiện có</h2>
-							<p>Toàn bộ đầu sách đang được quản lý trong hệ thống.</p>
+							<p>Danh sách các sách hiện có trong thư viện.</p>
 						</div>
 						<span class="pill blue">${fn:length(books)} đầu sách</span>
 					</div>
@@ -104,7 +104,7 @@
 										</div></td>
 									</tr>
 									</c:forEach>
-									<c:if test="${empty books}"><tr><td colspan="5" class="admin-empty">${empty keyword ? 'Chưa có sách. Hãy thêm đầu sách đầu tiên.' : 'Không tìm thấy sách phù hợp.'}</td></tr></c:if>
+									<c:if test="${empty books}"><tr><td colspan="5" class="admin-empty">${empty keyword ? 'Chưa có sách nào.' : 'Không tìm thấy sách phù hợp.'}</td></tr></c:if>
 								</tbody>
 							</table>
 						</div>

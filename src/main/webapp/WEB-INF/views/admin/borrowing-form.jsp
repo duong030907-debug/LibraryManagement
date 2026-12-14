@@ -65,7 +65,7 @@
 					<div>
 						<span class="eyebrow">LIBRARY CONTROL CENTER</span>
 						<h1>Phiếu Mượn</h1>
-						<p>${empty editBook ? 'Nhập thông tin để thêm đầu sách vào thư viện.' : 'Cập nhật thông tin đầu sách trong thư viện.'}</p>
+						<p>${empty editBorrow ? 'Chọn người mượn và sách để tạo phiếu mượn.' : 'Cập nhật hạn trả và ghi chú của phiếu mượn.'}</p>
 					</div>
 					<span class="pill blue"><i class="bi bi-shield-check"></i> ${account.role}</span>
 				</div>

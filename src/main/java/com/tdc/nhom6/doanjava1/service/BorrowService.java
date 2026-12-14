@@ -33,7 +33,7 @@ public class BorrowService {
 		seedRecord(2L, 3L, today.minusDays(40), today.minusDays(26), today.minusDays(28), "RETURNED", "Lịch sử mượn");
 		seedRecord(3L, 1L, today.minusDays(5), today.plusDays(9), null, "ACTIVE", "Đang mượn");
 
-		// Open loans, including both overdue and pending pickup.
+		// Phiếu đang mở (quá hạn và chờ lấy)
 		seedRecord(2L, 6L, today.minusDays(19), today.minusDays(5), null, "ACTIVE", "Quá hạn");
 		seedRecord(7L, 8L, today.minusDays(1), today.plusDays(13), null, "ACTIVE", "Đang mượn");
 		seedRecord(8L, 10L, today.minusDays(17), today.minusDays(3), null, "ACTIVE", "Quá hạn");
@@ -44,7 +44,7 @@ public class BorrowService {
 		requestBorrow(11L, 14L, "Chờ lấy sách - bản cuối cùng");
 		requestBorrow(12L, 13L, "Chờ lấy sách");
 
-		// Completed loans make the demo reviewers eligible to rate the books.
+		// Phiếu đã trả để tạo dữ liệu đánh giá mẫu
 		seedRecord(2L, 2L, today.minusDays(9), today.plusDays(5), today.minusDays(2), "RETURNED", "Đã trả đúng hạn");
 		seedRecord(4L, 3L, today.minusDays(11), today.plusDays(3), today.minusDays(3), "RETURNED", "Đã trả đúng hạn");
 		seedRecord(5L, 3L, today.minusDays(24), today.minusDays(10), today.minusDays(6), "RETURNED_LATE", "Chưa thanh toán");
@@ -56,7 +56,7 @@ public class BorrowService {
 		seedRecord(12L, 11L, today.minusDays(12), today.plusDays(2), today.minusDays(4), "RETURNED", "Đã trả đúng hạn");
 		seedRecord(13L, 13L, today.minusDays(12), today.plusDays(2), today.minusDays(3), "RETURNED", "Đã trả đúng hạn");
 
-		// Keep the current month and three past months populated on any startup date.
+		// Dữ liệu thống kê cho tháng hiện tại và 3 tháng trước
 		seedRecord(13L, 4L, today, today.plusDays(14), today, "RETURNED", "Đã trả trong ngày");
 		for (int month = 1; month <= 3; month++) {
 			YearMonth period = YearMonth.from(today).minusMonths(month);

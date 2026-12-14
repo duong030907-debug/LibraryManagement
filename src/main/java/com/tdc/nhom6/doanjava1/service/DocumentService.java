@@ -41,7 +41,6 @@ public class DocumentService {
 	}
 
 	private byte[] createDemoPdf(String title, String description) {
-		// The built-in PDF font is ASCII-only; transliterate demo text before computing offsets.
 		String safeTitle = pdfText(title);
 		String safeDescription = pdfText(description);
 		String stream = "BT /F1 16 Tf 50 780 Td (" + safeTitle + ") Tj /F1 11 Tf 0 -28 Td (" + safeDescription + ") Tj ET";
