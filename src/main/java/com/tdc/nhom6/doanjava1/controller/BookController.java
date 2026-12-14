@@ -5,6 +5,7 @@ import com.tdc.nhom6.doanjava1.service.*;
 import javax.servlet.http.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -101,16 +102,20 @@ public class BookController {
 	}
 
 	@PostMapping({"", "/add"})
-	public String addPost(@ModelAttribute Book b, HttpSession s, RedirectAttributes ra) {
+	public String addPost(@ModelAttribute Book b, BindingResult binding, HttpSession s, RedirectAttributes ra) {
 		if (!manager(s))
 			return "redirect:/books";
+		b.setId(null);
 		try {
+			if (binding.hasErrors()) throw new IllegalArgumentException("Năm xuất bản hoặc số lượng bản không hợp lệ.");
 			books.save(b);
 			ra.addFlashAttribute("success", "Đã thêm sách '" + b.getTitle() + "'!");
-		} catch (RuntimeException e) {
+			return "redirect:/books";
+		} catch (IllegalArgumentException e) {
 			ra.addFlashAttribute("error", e.getMessage());
+			ra.addFlashAttribute("newBook", b);
+			return "redirect:/admin/books/new";
 		}
-		return "redirect:/books";
 	}
 
 	@GetMapping({ "/edit/{id}", "/{id}/edit" })

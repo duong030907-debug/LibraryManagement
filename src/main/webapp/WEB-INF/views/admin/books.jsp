@@ -73,6 +73,8 @@
 						<span class="pill blue"><i class="bi bi-shield-check"></i> ${account.role}</span>
 					</div>
 				</div>
+				<c:if test="${not empty success}"><p class="notice" role="status"><c:out value="${success}"/></p></c:if>
+				<c:if test="${not empty error}"><p class="notice" role="alert"><c:out value="${error}"/></p></c:if>
 				<section id="books" class="admin-section">
 					<div class="admin-section-head">
 						<div>

@@ -5,6 +5,7 @@ import com.tdc.nhom6.doanjava1.service.*;
 import javax.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.*;
@@ -104,6 +105,7 @@ public class AdminController {
 		if (!allowed(s)) return "redirect:/login";
 		loadAdminData(current(s), m);
 		m.addAttribute("editBook", null);
+		if (!m.containsAttribute("newBook")) m.addAttribute("newBook", new Book());
 		m.addAttribute("activeAdminPage", "books");
 		return "admin/book-form";
 	}
@@ -267,11 +269,19 @@ public class AdminController {
 	}
 
 	@PostMapping("/books/create")
-	public String createBook(@ModelAttribute Book book, HttpSession s, RedirectAttributes ra) {
+	public String createBook(@ModelAttribute Book book, BindingResult binding, HttpSession s, RedirectAttributes ra) {
 		if (!allowed(s)) return "redirect:/login";
-		try { books.save(book); ra.addFlashAttribute("success", "Đã thêm sách."); }
-		catch (RuntimeException e) { ra.addFlashAttribute("error", e.getMessage()); }
-		return "redirect:/admin/books";
+		book.setId(null);
+		try {
+			if (binding.hasErrors()) throw new IllegalArgumentException("Năm xuất bản hoặc số lượng bản không hợp lệ.");
+			books.save(book);
+			ra.addFlashAttribute("success", "Đã thêm sách.");
+			return "redirect:/admin/books";
+		} catch (IllegalArgumentException e) {
+			ra.addFlashAttribute("error", e.getMessage());
+			ra.addFlashAttribute("newBook", book);
+			return "redirect:/admin/books/new";
+		}
 	}
 
 	@PostMapping("/books/{id}/update")
