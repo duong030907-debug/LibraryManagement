@@ -77,17 +77,18 @@
 						<a class="button secondary" href="${pageContext.request.contextPath}/admin/books"><i class="bi bi-arrow-left"></i> Về danh mục</a>
 					</div>
 					<div class="admin-panel" style="max-width:900px">
+						<c:set var="formBook" value="${empty editBook ? newBook : editBook}" />
 						<form action="${pageContext.request.contextPath}${empty editBook ? '/admin/books/create' : '/admin/books/'.concat(editBook.id).concat('/update')}" method="post" class="edit-form">
 							<div class="admin-form-grid">
-								<label class="wide">Tên sách *<input name="title" required value="${fn:escapeXml(editBook.title)}" placeholder="Tên sách" /></label>
-								<label>Tác giả *<input name="author" required value="${fn:escapeXml(editBook.author)}" placeholder="Tác giả" /></label>
-								<label>Thể loại<input name="category" value="${fn:escapeXml(editBook.category)}" placeholder="Thể loại" /></label>
-								<label>ISBN-13<input type="text" name="isbn" maxlength="25" required value="${fn:escapeXml(editBook.isbn)}" placeholder="Nhập ISBN trên sách" /></label>
-								<label>Nhà xuất bản<input name="publisher" value="${fn:escapeXml(editBook.publisher)}" /></label>
-								<label>Năm xuất bản<input type="number" name="publishYear" value="${editBook.publishYear}" /></label>
-								<label>Số lượng bản *<input type="number" name="totalCopies" min="1" required value="${empty editBook.totalCopies ? 1 : editBook.totalCopies}" /></label>
-								<label class="wide">Đường dẫn ảnh bìa<input type="url" name="imagePath" value="${fn:escapeXml(editBook.imagePath)}" placeholder="https://example.com/book-cover.jpg" /><small class="field-help">Để trống để dùng bìa mặc định.</small></label>
-								<label class="wide">Mô tả<textarea name="description" rows="4"><c:out value="${editBook.description}" /></textarea></label>
+								<label class="wide">Tên sách *<input name="title" required value="${fn:escapeXml(formBook.title)}" placeholder="Tên sách" /></label>
+								<label>Tác giả *<input name="author" required value="${fn:escapeXml(formBook.author)}" placeholder="Tác giả" /></label>
+								<label>Thể loại<input name="category" value="${fn:escapeXml(formBook.category)}" placeholder="Thể loại" /></label>
+								<label>ISBN-13 *<input type="text" name="isbn" maxlength="25" required value="${fn:escapeXml(formBook.isbn)}" placeholder="978-..." /><small class="field-help">Nhập ISBN-13 hợp lệ, gồm 13 chữ số. Có thể dùng dấu gạch ngang; ISBN không được trùng.</small></label>
+								<label>Nhà xuất bản<input name="publisher" value="${fn:escapeXml(formBook.publisher)}" /></label>
+								<label>Năm xuất bản<input type="number" name="publishYear" value="${formBook.publishYear}" /></label>
+								<label>Số lượng bản *<input type="number" name="totalCopies" min="1" required value="${empty formBook.totalCopies ? 1 : formBook.totalCopies}" /></label>
+								<label class="wide">Đường dẫn ảnh bìa<input type="url" name="imagePath" value="${fn:escapeXml(formBook.imagePath)}" placeholder="https://example.com/book-cover.jpg" /><small class="field-help">Để trống để dùng bìa mặc định.</small></label>
+								<label class="wide">Mô tả<textarea name="description" rows="4"><c:out value="${formBook.description}" /></textarea></label>
 							</div>
 							<div class="form-actions">
 								<a class="button secondary" href="${pageContext.request.contextPath}/admin/books">Hủy</a>
